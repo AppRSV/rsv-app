@@ -1,7 +1,7 @@
 {
-  "name": "RSV",
+  "name": "RSV · Control de Gestión DSP",
   "short_name": "RSV",
-  "description": "Control de móviles de la Red de Seguridad Vecinal, Municipalidad de San Ramón",
+  "description": "Control de gestión de la Dirección de Seguridad Pública y la Red de Seguridad Vecinal, Municipalidad de San Ramón",
   "lang": "es-CL",
   "start_url": "./",
   "scope": "./",

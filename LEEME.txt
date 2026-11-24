@@ -1,0 +1,26 @@
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.0
+================================================
+
+Archivos de esta carpeta (súbelos TODOS a la raíz del repositorio rsv-app en GitHub):
+  index.html, rsv.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, logo-sr.png, logo-rsv.jpg
+  (el app.js de la etapa 1 ya no se usa; puedes borrarlo)
+
+PASOS
+1. Supabase → SQL Editor → New query → pega etapa2_app_completa.sql → Run.
+   Al final debe mostrar una tabla vacía (col / count).
+2. Supabase → Authentication → URL Configuration → Site URL: la dirección de la app
+   (ej. https://apprsv.github.io/rsv-app/). Sirve para los correos de "olvidé mi contraseña".
+3. GitHub → repositorio rsv-app → Add file → Upload files → arrastra los archivos → Commit.
+   Espera 1-2 minutos y abre la dirección de la app.
+4. Entra con tu cuenta de coordinador (la de la etapa 1).
+5. En el prototipo (claude.ai) → pestaña Espacio → "Descargar datos_rsv.json".
+6. En la app nueva → botón "Cuentas" (abajo a la derecha) → Importar datos → elige ese archivo.
+   Recarga la página: aparecen flota, inspectores, puntos, planilla, requerimientos, etc.
+7. En "Numeración" (Configurar planilla) revisa que el último número esté bien.
+8. Cada persona crea su cuenta en la pantalla de ingreso; tú la activas en "Cuentas".
+   Después de que entre una vez, le asignas su rol de trabajo como siempre
+   (Flota y inspectores → Ajustes → teléfonos y roles).
+
+PENDIENTE PARA PRÓXIMAS VERSIONES
+- Correos automáticos (comprobantes de cargo, alertas VIF, informes): todavía no se envían desde la app propia.
+- Las fotos antiguas de puntos fijos quedan en el prototipo; las nuevas se guardan en Supabase.
