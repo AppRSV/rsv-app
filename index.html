@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=1.0"></script>
+<script src="rsv.js?v=1.1"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -427,6 +427,27 @@ tr.editing td{background:var(--accent-soft)}
 .ruco-seg{display:flex;gap:6px}.ruco-seg button{flex:1;border:1px solid #cfc6d8;background:#fff;border-radius:8px;padding:7px 0;font-weight:600;cursor:pointer;color:var(--ink)}.ruco-seg button.on{background:#2f7fbf;color:#fff;border-color:#2f7fbf}
 .ruco-num{display:flex;align-items:center;gap:10px}.ruco-num button{width:36px;height:36px;border:1px solid #cfc6d8;border-radius:8px;background:#fff;font-weight:700;font-size:16px;cursor:pointer}.ruco-num b{font-family:var(--f-mono);font-size:20px;min-width:26px;text-align:center}
 .pl-ruco{grid-column:1/-1}
+.ins-fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.ins-tabs{display:flex;width:fit-content;max-width:100%}.ins-tb select{width:auto}
+.ins-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.ins-tabs{margin-bottom:12px;flex-wrap:wrap}
+.ins-card{background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;max-width:760px;margin-bottom:10px}.ins-card h3{margin:0;color:var(--deep);font-size:18px}
+.ins-l{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}.ins-l input,.ins-l select,.ins-l textarea{width:100%}
+.ins-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.ins-tipos button{border:1px solid #cfc6d8;background:#fff;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;text-align:left;color:var(--ink)}.ins-tipos button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ins-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px;font-weight:500;color:var(--ink)}
+.ins-pend{display:flex;gap:8px;align-items:center;font-size:14px}.ins-pbox{border:1px solid #f0c58c;background:var(--warn-bg);border-radius:10px;padding:10px;display:grid;gap:8px}
+.ins-t{background:var(--surface,#fff);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;margin:6px 0}.ins-t.atr{border-left-color:var(--danger)}.ins-t.central{border-left-color:#6b4078}
+.ins-th{width:100%;display:flex;gap:10px;align-items:center;background:none;border:0;padding:9px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;flex-wrap:wrap}.ins-tt{flex:1;min-width:200px;display:grid}.ins-tt .muted{font-size:12.5px}
+.ins-tb{padding:0 12px 10px 36px;display:grid;gap:6px}.ins-tb textarea{width:100%}
+.sem-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.sem-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sem-nav b{font-size:15px}
+.sem-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}@media(max-width:1100px){.sem-kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.sem-kpis{grid-template-columns:repeat(2,1fr)}}
+.sem-k{background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sem-k b{font-family:var(--f-display);font-size:32px;line-height:1;display:block}.sem-k>span{color:var(--muted);font-size:12.5px}
+.sem-d{font-size:12.5px;font-weight:600;margin-top:2px}.sem-d.up{color:#0e7a49}.sem-d.dn{color:#b42318}.sem-d.nt{color:var(--muted)}
+.sem-al{background:var(--surface,#fff);border:1px solid var(--line);border-left:5px solid #dc3c3d;border-radius:12px;padding:10px 14px;margin-bottom:12px}.sem-al.ok{border-left-color:#0aac23}.sem-al h3{font-size:17px;color:var(--deep);margin:0 0 4px}
+.sem-al ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3px 24px}@media(max-width:800px){.sem-al ul{grid-template-columns:1fr}}.sem-al li{font-size:13.5px}.sem-al i{font-style:normal;font-weight:700;margin-right:6px}.sem-al i.crit{color:#dc3c3d}.sem-al i.warn{color:#c98a00}
+.sem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:1100px){.sem-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){.sem-grid{grid-template-columns:1fr}}
+.sem-p{background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.sem-p h3{font-size:17px;color:var(--deep);margin:0}.sem-q{color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.sem-lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 4px}.sem-lg span{display:inline-flex;align-items:center;gap:5px}.sem-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#sem-root svg .sx{fill:var(--muted);font-size:11px;font-family:var(--f-body)}#sem-root svg .sv{fill:var(--ink);font-size:11px;font-weight:600;font-family:var(--f-body)}
+@media print{body.print-sem header, body.print-sem nav.tabs, body.print-sem section:not(#view-semana), body.print-sem .modo-sw, body.print-sem #toast, body.print-sem .sem-head .btn{display:none!important}body.print-sem #view-semana{display:block!important}body.print-sem .sem-grid{grid-template-columns:1fr 1fr}body.print-sem .sem-p,body.print-sem .sem-k{break-inside:avoid}}
 .nro{display:inline-block;font-family:var(--f-mono);font-size:12.5px;font-weight:700;background:var(--deep);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
 .pl-nro{white-space:nowrap;font-weight:700}
 .nro-aviso{background:#e3f4ea;border:1px solid #9fd3b4;color:#0e5a37;border-radius:10px;padding:10px 14px;margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}.nro-aviso.warn{background:var(--warn-bg);border-color:#f0c58c;color:var(--warn)}.nro-big{font-family:var(--f-mono);font-size:22px}
@@ -655,6 +676,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 
   <nav class="tabs" role="tablist">
     <button role="tab" id="tab-tablero" data-tab="tablero" aria-selected="true">Tablero</button>
+    <button role="tab" id="tab-semana" data-tab="semana" aria-selected="false" hidden>Resumen semanal</button>
     <button role="tab" id="tab-reqs" data-tab="reqs" aria-selected="false">Requerimientos <span class="tab-badge" id="reqs-badge" hidden></span></button>
     <button role="tab" id="tab-historial" data-tab="historial" aria-selected="false">Historial</button>
     <button role="tab" id="tab-ajustes" data-tab="ajustes" aria-selected="false">Flota y inspectores</button>
@@ -663,6 +685,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
     <button role="tab" id="tab-planilla" data-tab="planilla" aria-selected="false" hidden>Planilla central</button>
     <button role="tab" id="tab-turnos" data-tab="turnos" aria-selected="false" hidden>Turnos</button>
     <button role="tab" id="tab-deptos" data-tab="deptos" aria-selected="false" hidden>Departamentos DSP</button>
+    <button role="tab" id="tab-inspdep" data-tab="inspdep" aria-selected="false" hidden>Inspección</button>
     <button role="tab" id="tab-programas" data-tab="programas" aria-selected="false" hidden>Programas DSP</button>
     <button role="tab" id="tab-vif" data-tab="vif" aria-selected="false" hidden>Visita de apoyo · Centro de la Mujer</button>
     <button role="tab" id="tab-espacio" data-tab="espacio" aria-selected="false" hidden>Espacio</button>
@@ -770,6 +793,9 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
       </div>
     </div>
   </section>
+
+  <section id="view-semana" hidden><div id="sem-root"></div></section>
+  <section id="view-inspdep" hidden><div id="ins-root"></div></section>
 
   <section id="view-puntos" hidden>
     <h2 class="sec-h">Puntos fijos</h2>
@@ -996,16 +1022,18 @@ setInterval(tick,1000); setInterval(tickDur,30000); tick();
 
 /* ---------- pestañas ---------- */
 function showTab(name){
-  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','reqs','historial','puntos','mant','planilla','turnos','deptos','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
+  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
   $('#view-insp').hidden=true;
-  const perm = S.isOwner ? null : S.rol==='vif' ? ['vif'] : S.miDepto ? ['deptos'] : S.miPrg ? ['programas'] : (S.rol==='jefatura' ? ['tablero','reqs','historial','puntos','deptos','programas'] : S.rol==='supervisor' ? ['tablero','reqs','historial'] : ['tablero','reqs','planilla']);
+  const perm = S.isOwner ? null : S.rol==='vif' ? ['vif'] : S.rol==='insp_func' ? ['inspdep'] : S.miDepto ? (S.miDepto.id==='insp'?['deptos','inspdep']:['deptos']) : S.miPrg ? ['programas'] : (S.rol==='jefatura' ? ['tablero','semana','reqs','historial','puntos','deptos','inspdep','programas'] : S.rol==='supervisor' ? ['tablero','reqs','historial'] : ['tablero','reqs','planilla']);
   if(perm && !perm.includes(name)) name=perm[0];
   $('nav.tabs').hidden = !!perm && perm.length<2;
-  if(perm) ['tablero','reqs','historial','puntos','mant','planilla','turnos','deptos','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
-  ['tablero','reqs','historial','puntos','mant','planilla','turnos','deptos','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
+  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
+  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
   try{ localStorage.setItem('cm-tab',name); }catch(e){}
   if(name==='historial' && !S.histUnsub) subscribeHist();
   if(name==='historial') gaCargar();
+  if(name==='semana') semCargar();
+  if(name==='inspdep'){ insSubscribe(); renderIns(); }
   if(name==='espacio' && !S.esp.counts && !S.esp.cargando) cargarEspacio();
   if(name==='deptos' && verDeptos()) renderDeptos();
   if(name==='programas' && verPrg()) renderProgramas();
@@ -1056,6 +1084,7 @@ function aplicarRol(){
   S.miPrg = PROGRAMAS.find(d=>d.rol===S.rol) || null;
   if(S.miPrg){ document.body.classList.add('rol-depto'); try{ showTab('programas'); renderProgramas(); }catch(_){} return; }
   if(S.rol==='vif'){ document.body.classList.add('rol-depto'); try{ showTab('vif'); vifSubscribe(); renderVif(); }catch(_){} return; }
+  if(S.rol==='insp_func'){ document.body.classList.add('rol-depto'); try{ showTab('inspdep'); insSubscribe(); renderIns(); }catch(_){} return; }
   if(S.miDepto){ document.body.classList.add('rol-depto'); try{ showTab('deptos'); renderDeptos(); }catch(_){} return; }
   S.rolInsp = S.rol==='telefono';
   if(t && S.rolInsp){ S.modoInsp=true; if(t.movilId){ S.inspMovil=t.movilId; S.inspFijo=true; } document.body.classList.add('modo-insp','rol-insp'); try{ showTab('tablero'); renderInsp(); }catch(_){} }
@@ -1068,17 +1097,17 @@ function renderVerComo(){
   const sel=$('#ver-como'); if(!sel) return;
   sel.hidden = !(S.isOwner || S.preview) || !!S.preview || S.modoInsp;
   if(sel.dataset.ok) return; sel.dataset.ok='1';
-  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
+  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Inspección"><option value="insp_func">Funcionario de Inspección</option></optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
   sel.addEventListener('change',()=>{ if(sel.value) verComo(sel.value); });
 }
 function verComo(rol){
-  const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol);
+  const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol);
   S.preview=rol; S.isOwner=false; S.rol=rol; S.miDepto=DEPTOS.find(d=>d.rol===rol)||null; S.miPrg=PROGRAMAS.find(d=>d.rol===rol)||null; S.miId=S.miId||'coordinacion-vista-previa';
   document.body.classList.add('rol-depto');
   const bar=$('#prev-bar'); bar.hidden=false; bar.innerHTML=`👁 Estás viendo la app como <b>${esc(nom)}</b>. Lo que hagas aquí se guarda de verdad. <button class="btn small" id="prev-salir">Volver a mi vista</button>`;
   $('#prev-salir').addEventListener('click',()=>location.reload());
   $('#ver-como').hidden=true;
-  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(S.miDepto){ showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
+  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(rol==='insp_func'){ insSubscribe(); showTab('inspdep'); renderIns(); } else if(S.miDepto){ showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -1158,7 +1187,7 @@ const opDe = r => r.opId ? S.ops.find(o=>o.id===r.opId && o.estado==='programado
 const opFH = o => { const d=new Date(o.ms); return `${d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')} ${ddmm(o.fecha)} · ${o.hora}`; };
 const opPuede = () => S.canWrite && (S.isOwner || (S.miDepto && S.miDepto.id==='esp'));
 const verPrg = () => S.isOwner || S.rol==='jefatura' || !!S.miPrg;
-const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
+const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
 S.telRolSel={};
 const PL_DERIV={}; // tipo de requerimiento -> unidad sugerida (configurable desde "Configurar planilla")
 const sugDe = t => PL_DERIV[t]!==undefined ? PL_DERIV[t] : ((DEPTOS.find(d=>d.cat===t)||{}).nombre||'');
@@ -1209,7 +1238,13 @@ function shiftBlock(m, shifts){
   }).join('')}</div>`;
 }
 
+// Mientras una lista desplegable de una tarjeta está abierta, no se redibuja el tablero (si no, la lista se cierra sola)
+S.selAbierta=false; S.tabPend=false;
+document.addEventListener('focusin', e=>{ if(e.target.tagName==='SELECT' && e.target.closest && e.target.closest('#cards')) S.selAbierta=true; });
+document.addEventListener('change', e=>{ if(e.target.tagName==='SELECT' && e.target.closest && e.target.closest('#cards')) S.selAbierta=false; }, true);
+document.addEventListener('focusout', e=>{ if(e.target.tagName==='SELECT' && e.target.closest && e.target.closest('#cards')){ S.selAbierta=false; if(S.tabPend) setTimeout(()=>renderTablero(),0); } });
 function renderTablero(){
+  if(S.selAbierta){ S.tabPend=true; return; } S.tabPend=false;
   const cards=$('#cards'), open=openMap(), now=Date.now(), shifts=activeShifts(now);
   S.shiftSig=shifts.map(s=>s.key).join('|');
   const activo = m => {
@@ -2565,8 +2600,8 @@ async function cargarEspacio(){
   S.esp.cargando=false; renderEspacio();
 }
 function meter(usado, max, color){ const pct=max?Math.min(100,usado/max*100):0; return `<div class="bar" style="height:10px;margin:6px 0"><span style="width:${pct}%;background:${pct>85?'var(--danger,#b42318)':pct>65?'#d9a514':(color||'var(--accent)')}"></span></div>`; }
-const EXP_COLS=['moviles','conductores','motivos','centralistas','guardias','equipos','mant','fallas','docs','plan','km','puntos','planilla','mixtas','plancol','turnos','registros','asignaciones','pfReg','pfCierre','reqs','guardAsis','estado','vifCasos','vifCfg','vifReg','plcfg','numeracion','rucos','operativos'];
-const EXP_TIEMPO={registros:'salidaMs', pfReg:'inicioMs', reqs:'ms', asignaciones:'finMs', pfCierre:'ms', guardAsis:'ms', vifReg:'inicioMs'};
+const EXP_COLS=['moviles','conductores','motivos','centralistas','guardias','equipos','mant','fallas','docs','plan','km','puntos','planilla','mixtas','plancol','turnos','registros','asignaciones','pfReg','pfCierre','reqs','guardAsis','estado','vifCasos','vifCfg','vifReg','plcfg','numeracion','rucos','operativos','insBit','insTareas','insCfg'];
+const EXP_TIEMPO={insBit:'ms', registros:'salidaMs', pfReg:'inicioMs', reqs:'ms', asignaciones:'finMs', pfCierre:'ms', guardAsis:'ms', vifReg:'inicioMs'};
 async function exportarApp(){
   if(!S.isOwner || S.expBusy) return; S.expBusy=true; const out={}; let n=0;
   try{
@@ -4856,7 +4891,305 @@ document.addEventListener('submit', e=>{
   toast(n+' agregado.');
 });
 
-function renderAll(){ try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
+/* ---------- Inspección: bitácora diaria y tablero de tareas del equipo ---------- */
+const INS_DEF={
+  funcionarios:['Daniela Garay R.','Karla Espinoza C.','Alejandra Pino F.','Matías Valencia C.','Luis Saez M.','Julia Toro S.'],
+  administrativa:['Capacitación Seremi','Memo','Actualización Planillas','Actualización Pagos','Partes','Fotos','Atención Público'],
+  feria:['Alpatacal','Ext. Alpatacal','Alvear','Ext. Alvear','Ext. Parroquia Mayo','Barros Luco','Ext. Barros Luco','Fernández Albano','Ext. Parag-Urug','Bolivia','Ext. Bolivia','Ext. Pac','La Bandera','Ext. Juan Williams','Sargento Candelaria','Ext. Sargento Candelaria','Ext. Galvarino','Persa Santa Ana','Mayo','Ext. Bol-Vesp'],
+  comercio:['Ferretería','Carnicería','Farmacia','Botillería','Almacén','Mueblería','Taller Automotriz','Peluquería/ Barbería','Comida Rápida'],
+  criticos:['Padre Hurtado','25 Sta. Rosa','Barrio Comercial'],
+  industria:['Amasandería','Barraca de Fierro','Panadería Almacén Rotisería','Reparadora de Calzados y Accesorios','Taller Mecánico','Taller de Pintura','Taller de Tapicería','Taller de Soldadura','Taller de Muebles','Taller de Desabolladura','Taller de Hojalatería','Taller de Metales, Madera y Servicios','Imprenta y Servicios Gráficos','Electricidad de Automóviles','Fabrica de Gomas','Amasandería Carnicería Almacén Verduras','Fabrica Artículos Médicos'],
+  ambiental:['Denuncia'],
+  denuncia:['OIRS','Central RSV','Patentes Comerciales','Directora','Vecinos','Coordinadora Inspección E.A'],
+  resultado:['Sin observaciones','Notificación','Infracción','Parte cursado','Clausura','Otro']};
+const INS_TIPOS=[['administrativa','Administrativa','multi'],['feria','Fiscalización Feria'],['comercio','Fiscalización Comercio Establecido'],['criticos','Fiscalización Puntos Críticos'],['industria','Fiscalización Industria'],['ambiental','Fiscalización Infraestructura Ambiental'],['denuncia','Denuncia Espontánea']];
+const insTipoNom = k => (INS_TIPOS.find(t=>t[0]===k)||[])[1] || k;
+S.ins={sub:false, cfg:null, bit:[], tar:[], vista:'reg', f:{}, tf:'todas', abierta:null, nota:{}, dia:null, busy:false, rango:'mes', listas:false, ldraft:null};
+const insL = k => ((S.ins.cfg&&S.ins.cfg.listas&&S.ins.cfg.listas[k])||INS_DEF[k]);
+const insJefe = () => S.isOwner || (S.miDepto && S.miDepto.id==='insp');
+const verIns = () => S.isOwner || S.rol==='insp_func' || (S.miDepto && S.miDepto.id==='insp') || S.rol==='jefatura';
+const insYo = () => { const c=S.ins.cfg&&S.ins.cfg.cuentas||{}; return (S.miId && c[S.miId]) || (S.isOwner?'Coordinación RSV':'') ; };
+function insSubscribe(){ if(S.ins.sub || !S.db || !verIns()) return; S.ins.sub=true;
+  S.db.doc('insCfg/main').onSnapshot(d=>{ S.ins.cfg=d.exists?d.data():null; renderIns(); }, ()=>{});
+  S.db.collection('insBit').where('ms','>=',Date.now()-62*86400000).onSnapshot(s=>{ S.ins.bit=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ms-a.ms); renderIns(); }, ()=>{});
+  S.db.collection('insTareas').where('activa','==',true).onSnapshot(s=>{ S.ins.tarA=s.docs.map(d=>({id:d.id,...d.data()})); renderIns(); }, ()=>{});
+  S.db.collection('insTareas').where('ms','>=',Date.now()-62*86400000).onSnapshot(s=>{ S.ins.tarR=s.docs.map(d=>({id:d.id,...d.data()})); renderIns(); }, ()=>{}); }
+const insTareas = () => { const M={}; [...(S.ins.tarR||[]), ...(S.ins.tarA||[])].forEach(t=>M[t.id]=t); return Object.values(M); };
+const insReqs = () => (S.reqs||[]).filter(r=>r.unidad===DEPTOS[1].nombre && !depResuelto(r));
+function insFormHtml(){
+  const f=S.ins.f, tipo=f.tipo, L=tipo?insL(tipo):[];
+  const det = !tipo ? '' : tipo==='administrativa'
+    ? `<label class="ins-l">Actividades (puedes marcar varias)<div class="ins-chk">${L.map(o=>`<label><input type="checkbox" data-ins-adm="${esc(o)}" ${(f.adm||[]).includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}<label><input type="checkbox" data-ins-adm="Otro" ${(f.adm||[]).includes('Otro')?'checked':''}> Otro</label></div></label>`
+    : tipo==='denuncia' ? `<label class="ins-l">Origen de la denuncia<select id="ins-det"><option value="">Elige…</option>${[...L,'Otro'].map(o=>`<option ${f.det===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`
+    : `<label class="ins-l">${tipo==='feria'?'Feria':tipo==='criticos'?'Punto crítico':tipo==='ambiental'?'Tipo':'Rubro'}<select id="ins-det"><option value="">Elige…</option>${[...L,...(tipo==='ambiental'||tipo==='feria'||tipo==='criticos'?[]:['Otro'])].map(o=>`<option ${f.det===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  const otro = (f.det==='Otro' || (f.adm||[]).includes('Otro')) ? `<label class="ins-l">¿Cuál?<input type="text" id="ins-otro" value="${esc(f.otro||'')}"></label>` : '';
+  return `<div class="ins-card"><h3>Registrar en la bitácora</h3>
+    <div class="ins-tipos">${INS_TIPOS.map(([k,n])=>`<button type="button" data-ins-tipo="${k}" class="${tipo===k?'on':''}">${esc(n)}</button>`).join('')}</div>
+    ${tipo?`${det}${otro}
+    ${tipo!=='administrativa'?`<label class="ins-l">Dirección o local<input type="text" id="ins-dir" value="${esc(f.dir||'')}" placeholder="Ej.: Feria Alpatacal puesto 45 · Gran Avenida 8520"></label>
+    <label class="ins-l">Resultado<select id="ins-res"><option value="">Elige…</option>${insL('resultado').map(o=>`<option ${f.res===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`:''}
+    <label class="ins-l">Observación<textarea id="ins-obs" rows="2" placeholder="Qué se hizo, qué se encontró">${esc(f.obs||'')}</textarea></label>
+    ${S.assets?`<label class="foto-btn" style="margin:4px 0"><input type="file" accept="image/*" id="ins-foto" hidden>${f.subiendo?'Subiendo foto…':f.fotos&&f.fotos.length?'✓ Foto agregada · agregar otra':'Agregar foto (opcional)'}</label>${fotosHtml(f.fotos)}`:''}
+    <label class="ins-pend"><input type="checkbox" id="ins-pend" ${f.pend?'checked':''}> <b>Queda pendiente</b> para continuarla (yo u otro compañero)</label>
+    ${f.pend?`<div class="ins-pbox"><label class="ins-l">¿Qué falta?<input type="text" id="ins-pnota" value="${esc(f.pnota||'')}" placeholder="Ej.: volver el jueves a verificar la regularización"></label>
+      <div class="op-fl"><label>Plazo<input type="date" id="ins-plazo" value="${esc(f.plazo||'')}"></label><label>Asignar a<select id="ins-asig"><option value="">Equipo (sin asignar)</option>${insL('funcionarios').map(n=>`<option ${f.asig===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label><label>Prioridad<select id="ins-prio"><option value="normal">Normal</option><option value="alta" ${f.prio==='alta'?'selected':''}>Alta</option></select></label></div></div>`:''}
+    <div class="req-acts"><button class="btn primary insp-big" data-ins="guardar" ${S.ins.busy?'disabled':''}>Guardar registro</button><button class="btn" data-ins="limpiar">Limpiar</button></div>`:'<p class="note">Elige el tipo de actividad.</p>'}</div>`;
+}
+function insTareaHtml(t){
+  const ab=S.ins.abierta===t.id, yo=insYo(), atr=t.plazo && t.plazo<toDateInput(Date.now()), H=(t.hist||[]);
+  const est = t.estado==='resuelta' ? '<span class="tag t-ok">Resuelta</span>' : t.tomadaPor ? `<span class="tag t-blue">Tomada por ${esc(t.tomadaPor)}</span>` : '<span class="tag t-warn">Pendiente del equipo</span>';
+  return `<div class="ins-t${atr&&t.estado!=='resuelta'?' atr':''}${t.prio==='alta'?' alta':''}"><button class="ins-th" data-ins="abrir" data-id="${t.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>${esc(t.titulo||'Tarea')}</b><span class="muted">${esc(t.dir||'')}${t.asig?` · asignada a ${esc(t.asig)}`:''}${t.plazo?` · plazo ${ddmm(t.plazo)}${atr&&t.estado!=='resuelta'?' (atrasada)':''}`:''}</span></span>${t.prio==='alta'?'<span class="tag t-bad">Alta</span>':''}${est}</button>
+    ${ab?`<div class="ins-tb">${t.det?`<p style="margin:0 0 6px">${esc(t.det)}</p>`:''}${fotosHtml(t.fotos)}
+      <ol class="dep-hist">${H.map(h=>`<li><span class="mono">${fFH(h.ms)}</span><span><b>${esc(h.por||'')}</b> · ${esc(h.acc)}${h.nota?': '+esc(h.nota):''}</span></li>`).join('')}</ol>
+      ${t.estado!=='resuelta' && S.canWrite && S.rol!=='jefatura' ? `<textarea rows="2" data-ins-nota="${t.id}" placeholder="Avance o lo que hiciste">${esc(S.ins.nota[t.id]||'')}</textarea>
+      <div class="req-acts">${t.tomadaPor!==yo?`<button class="btn small" data-ins="tomar" data-id="${t.id}">Tomar</button>`:''}<button class="btn small primary" data-ins="resolver" data-id="${t.id}">Resolver</button><button class="btn small" data-ins="dejar" data-id="${t.id}">Dejar para el siguiente</button>
+        ${insJefe()?`<select data-ins-reasig="${t.id}"><option value="">Asignar a…</option><option value="_equipo">Equipo (sin asignar)</option>${insL('funcionarios').map(n=>`<option>${esc(n)}</option>`).join('')}</select>`:''}</div>`:''}</div>`:''}</div>`;
+}
+function insReqHtml(r){
+  const ab=S.ins.abierta==='r_'+r.id;
+  return `<div class="ins-t central"><button class="ins-th" data-ins="abrir" data-id="r_${r.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>${nroTag(r)}${esc(r.tipo||'Requerimiento')}</b><span class="muted">${esc(r.dir||'')} · derivado por la central hace ${dias(r.derivMs||r.ms)}${r.insTomadaPor?` · tomado por ${esc(r.insTomadaPor)}`:''}</span></span><span class="tag t-violet">Central</span></button>
+    ${ab?`<div class="ins-tb"><p style="margin:0 0 6px">${esc(r.det||'')}</p>${r.nom||r.tel?`<div class="req-meta">Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}</div>`:''}
+      ${S.canWrite && S.rol!=='jefatura'?`<textarea rows="2" data-ins-nota="r_${r.id}" placeholder="Qué se hizo (queda como respuesta del departamento)">${esc(S.ins.nota['r_'+r.id]||'')}</textarea>
+      <div class="req-acts">${r.insTomadaPor!==insYo()?`<button class="btn small" data-ins="rtomar" data-id="${r.id}">Tomar</button>`:''}<button class="btn small primary" data-ins="rresolver" data-id="${r.id}">Resolver</button></div>`:''}</div>`:''}</div>`;
+}
+function insResumenHtml(){
+  const now=Date.now(), d0=S.ins.rango==='semana'?lunesDe(now):startOfDay(new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime());
+  const B=S.ins.bit.filter(b=>b.ms>=d0), T=insTareas();
+  const cnt=(arr,fn)=>{ const o={}; arr.forEach(x=>{ [].concat(fn(x)||[]).forEach(k=>{ if(k) o[k]=(o[k]||0)+1; }); }); return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
+  const tabla=(tit,rows)=>`<div class="sem-p"><h3>${tit}</h3>${rows.length?`<table class="cum-t" style="min-width:0"><tbody>${rows.slice(0,12).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="mono" style="text-align:right">${v}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sin registros.</p>'}</div>`;
+  const tc=T.filter(t=>t.ms>=d0), tr=T.filter(t=>t.resueltaMs>=d0), ta=T.filter(t=>t.estado!=='resuelta' && t.plazo && t.plazo<toDateInput(now));
+  return `<div style="margin-bottom:10px"><div class="dep-vis" style="margin:0">${[['mes','Este mes'],['semana','Esta semana']].map(([k,t])=>`<button data-ins="rango" data-r="${k}" class="${S.ins.rango===k?'on':''}">${t}</button>`).join('')}</div></div>
+    <div class="an-kpis"><div><b>${B.length}</b><span>registros en la bitácora</span></div><div><b>${B.filter(b=>b.tipo!=='administrativa').length}</b><span>fiscalizaciones y denuncias</span></div><div><b>${B.filter(b=>['Notificación','Infracción','Parte cursado','Clausura'].includes(b.res)).length}</b><span>con notificación, infracción, parte o clausura</span></div><div><b>${tc.length}</b><span>tareas creadas</span></div><div><b>${tr.length}</b><span>tareas resueltas</span></div><div><b class="${ta.length?'col-over':''}">${ta.length}</b><span>tareas atrasadas</span></div></div>
+    <div class="sem-grid" style="margin-top:12px">${tabla('Por tipo de actividad',cnt(B,b=>insTipoNom(b.tipo)))}${tabla('Por funcionario',cnt(B,b=>b.func))}${tabla('Por resultado',cnt(B.filter(b=>b.res),b=>b.res))}
+      ${tabla('Ferias fiscalizadas',cnt(B.filter(b=>b.tipo==='feria'),b=>b.det))}${tabla('Rubros (comercio e industria)',cnt(B.filter(b=>b.tipo==='comercio'||b.tipo==='industria'),b=>b.det==='Otro'?(b.otro||'Otro'):b.det))}${tabla('Origen de denuncias',cnt(B.filter(b=>b.tipo==='denuncia'),b=>b.det))}</div>
+    <div style="margin-top:10px"><button class="btn" data-ins="xlsx">Descargar Excel (bitácora y tareas)</button></div>`;
+}
+function insListasHtml(){
+  const D=S.ins.ldraft||(S.ins.ldraft=Object.fromEntries(Object.keys(INS_DEF).map(k=>[k,insL(k).join('\n')])));
+  const nom={funcionarios:'Funcionarios',administrativa:'Administrativa',feria:'Ferias',comercio:'Comercio establecido',criticos:'Puntos críticos',industria:'Industria',ambiental:'Infraestructura ambiental',denuncia:'Origen de denuncias',resultado:'Resultados'};
+  return `<p class="note">Una opción por línea. "Otro" se agrega solo donde corresponde.</p><div class="plc-grid">${Object.keys(INS_DEF).map(k=>`<label class="plc-l">${nom[k]}<textarea data-ins-lista="${k}" rows="${Math.min(10,D[k].split('\n').length+1)}">${esc(D[k])}</textarea></label>`).join('')}</div>
+    <div class="req-acts"><button class="btn primary" data-ins="listas-guardar">Guardar listas</button><button class="btn" data-ins="listas-def">Volver a las listas originales</button></div>`;
+}
+function renderIns(){
+  const tab=$('#tab-inspdep'); if(tab) tab.hidden=!verIns();
+  const root=$('#ins-root'); if(!root || !verIns() || $('#view-inspdep').hidden) return;
+  const ae=document.activeElement; if(ae && root.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type!=='checkbox' && ae.type!=='file') return;
+  const yo=insYo(), lect=S.rol==='jefatura';
+  if(!yo && !lect){ root.innerHTML=`<div class="ins-card" style="max-width:460px"><h3>¿Quién eres?</h3><p class="note">Elige tu nombre una sola vez; quedará asociado a tu cuenta.</p><select id="ins-quien"><option value="">Elige tu nombre…</option>${insL('funcionarios').map(n=>`<option>${esc(n)}</option>`).join('')}</select><div class="req-acts"><button class="btn primary" data-ins="quien">Guardar</button></div></div>`; return; }
+  const T=insTareas().filter(t=>t.estado!=='resuelta'), RQ=insReqs();
+  const mias=T.filter(t=>t.asig===yo || t.tomadaPor===yo), equipo=T.filter(t=>!t.asig && !t.tomadaPor);
+  const V=S.ins.vista==='reg'&&lect?'pend':S.ins.vista;
+  const tabs=[...(lect?[]:[['reg','Registrar']]),['pend',`Pendientes del equipo (${T.length+RQ.length})`],['bit','Bitácora'],...(insJefe()||lect?[['res','Resumen']]:[]),...(insJefe()?[['listas','Listas']]:[])];
+  let body='';
+  if(V==='reg') body=insFormHtml();
+  if(V==='pend'){ const f=S.ins.tf, L=(f==='mias'?mias:f==='equipo'?equipo:T).sort((a,b)=>(b.prio==='alta')-(a.prio==='alta') || (a.plazo||'9999').localeCompare(b.plazo||'9999') || a.ms-b.ms);
+    body=`<div class="ins-fbar"><div class="dep-vis" style="margin:0">${[['todas','Todas'],['mias',`Mías (${mias.length})`],['equipo',`Sin asignar (${equipo.length})`]].map(([k,t])=>`<button data-ins="tf" data-f="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
+      ${!lect?`<button class="btn small" data-ins="nueva">＋ Nueva tarea</button>`:''}</div>
+      ${S.ins.nueva?`<div class="ins-card"><label class="ins-l">Tarea<input type="text" id="int-tit" value="${esc(S.ins.nueva.tit||'')}" placeholder="Ej.: Fiscalizar comercio ambulante en Feria Bolivia"></label><label class="ins-l">Dirección o local<input type="text" id="int-dir" value="${esc(S.ins.nueva.dir||'')}"></label><label class="ins-l">Detalle<textarea id="int-det" rows="2">${esc(S.ins.nueva.det||'')}</textarea></label>
+        <div class="op-fl"><label>Plazo<input type="date" id="int-plazo" value="${esc(S.ins.nueva.plazo||'')}"></label><label>Asignar a<select id="int-asig"><option value="">Equipo (sin asignar)</option>${insL('funcionarios').map(n=>`<option ${S.ins.nueva.asig===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label><label>Prioridad<select id="int-prio"><option value="normal">Normal</option><option value="alta" ${S.ins.nueva.prio==='alta'?'selected':''}>Alta</option></select></label></div>
+        <div class="req-acts"><button class="btn primary" data-ins="nueva-ok">Crear tarea</button><button class="btn" data-ins="nueva-no">Cancelar</button></div></div>`:''}
+      ${f==='todas'&&RQ.length?`<div class="op-q">Derivados por la central · ${RQ.length}</div>${RQ.map(insReqHtml).join('')}`:''}
+      <div class="op-q">Tareas del equipo · ${L.length}</div>${L.map(insTareaHtml).join('')||'<p class="note">No hay tareas pendientes. 👍</p>'}
+      ${(()=>{ const R=insTareas().filter(t=>t.estado==='resuelta').sort((a,b)=>(b.resueltaMs||0)-(a.resueltaMs||0)).slice(0,20); return R.length?`<details class="req-det"><summary>Resueltas recientes (${R.length})</summary>${R.map(insTareaHtml).join('')}</details>`:''; })()}`; }
+  if(V==='bit'){ const dia=S.ins.dia||toDateInput(Date.now()), d0=fromDate(dia), B=S.ins.bit.filter(b=>b.ms>=d0 && b.ms<d0+86400000);
+    body=`<div class="op-fl" style="margin:0 0 8px"><label>Día<input type="date" id="ins-dia" value="${esc(dia)}"></label><span class="note">${B.length} registro${B.length===1?'':'s'}</span></div>
+      ${B.length?`<div class="tablewrap"><table class="cum-t"><thead><tr><th>Hora</th><th>Funcionario</th><th>Actividad</th><th>Detalle</th><th>Dirección</th><th>Resultado</th><th>Observación</th></tr></thead><tbody>${B.map(b=>`<tr><td class="mono">${fmtHora(b.ms)}</td><td>${esc(b.func||'')}</td><td>${esc(insTipoNom(b.tipo))}</td><td>${esc([].concat(b.det||[]).join(', '))}${b.otro?' · '+esc(b.otro):''}</td><td>${esc(b.dir||'')}</td><td>${esc(b.res||'')}${b.tareaId?' <span class="tag t-warn">pendiente</span>':''}</td><td><div class="pl-det">${esc(b.obs||'')}</div>${fotosHtml(b.fotos)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Sin registros ese día.</p>'}`; }
+  if(V==='res') body=insResumenHtml();
+  if(V==='listas') body=insListasHtml();
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Inspección · bitácora y tareas</h2>${yo?`<span class="muted">${esc(yo)}${insJefe()&&!S.isOwner?' · jefatura del departamento':''}</span>`:''}</div>
+    <div class="dep-vis ins-tabs">${tabs.map(([k,t])=>`<button data-ins="vista" data-v="${k}" class="${V===k?'on':''}">${t}</button>`).join('')}</div>${body}`;
+}
+const insHist = (acc, nota) => ({ms:Date.now(), por:insYo()||'—', acc, ...(nota?{nota}:{})});
+document.addEventListener('input', e=>{ const t=e.target; if(!t.closest || !t.closest('#ins-root')) return; const f=S.ins.f, id=t.id;
+  const mp={'ins-otro':'otro','ins-dir':'dir','ins-obs':'obs','ins-pnota':'pnota'}; if(mp[id]) f[mp[id]]=t.value;
+  if(t.dataset.insNota) S.ins.nota[t.dataset.insNota]=t.value;
+  if(t.dataset.insLista) S.ins.ldraft[t.dataset.insLista]=t.value;
+  const mn={'int-tit':'tit','int-dir':'dir','int-det':'det'}; if(mn[id] && S.ins.nueva) S.ins.nueva[mn[id]]=t.value; });
+document.addEventListener('change', async e=>{ const t=e.target; if(!t.closest || !t.closest('#ins-root')) return; const f=S.ins.f, id=t.id;
+  if(id==='ins-det'){ f.det=t.value; t.blur(); renderIns(); }
+  if(t.dataset.insAdm){ f.adm=f.adm||[]; if(t.checked) f.adm.push(t.dataset.insAdm); else f.adm=f.adm.filter(x=>x!==t.dataset.insAdm); renderIns(); }
+  if(id==='ins-res') f.res=t.value; if(id==='ins-plazo') f.plazo=t.value; if(id==='ins-asig') f.asig=t.value; if(id==='ins-prio') f.prio=t.value;
+  if(id==='ins-pend'){ f.pend=t.checked; renderIns(); }
+  if(id==='ins-dia'){ S.ins.dia=t.value; t.blur(); renderIns(); }
+  if(S.ins.nueva){ if(id==='int-plazo') S.ins.nueva.plazo=t.value; if(id==='int-asig') S.ins.nueva.asig=t.value; if(id==='int-prio') S.ins.nueva.prio=t.value; }
+  if(id==='ins-foto' && t.files[0]){ f.subiendo=true; renderIns(); try{ const blob=await comprimirFoto(t.files[0]); const up=await S.assets.upload(blob,{type:'image/jpeg'}); f.fotos=[...(f.fotos||[]), up.id]; }catch(err){ toast(typeof fotoErrTxt==='function'?fotoErrTxt(err):'No se pudo subir la foto.', true); } f.subiendo=false; renderIns(); }
+  if(t.dataset.insReasig){ const tk=insTareas().find(x=>x.id===t.dataset.insReasig), v=t.value; if(!tk||!v) return; t.blur();
+    try{ await S.db.doc('insTareas/'+tk.id).update({asig:v==='_equipo'?'':v, tomadaPor:v==='_equipo'?'':v, hist:[...(tk.hist||[]), insHist(v==='_equipo'?'la deja para el equipo':'asigna a '+v)]}); toast('Tarea asignada.'); }catch(err){ fail(err); } } });
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#ins-root [data-ins]'); if(!b) return; const a=b.dataset.ins, f=S.ins.f, now=Date.now(), yo=insYo();
+  if(a==='vista'){ S.ins.vista=b.dataset.v; S.ins.abierta=null; return renderIns(); }
+  if(a==='tf'){ S.ins.tf=b.dataset.f; return renderIns(); }
+  if(a==='rango'){ S.ins.rango=b.dataset.r; return renderIns(); }
+  if(a==='abrir'){ S.ins.abierta=S.ins.abierta===b.dataset.id?null:b.dataset.id; return renderIns(); }
+  if(a==='nueva'){ S.ins.nueva={}; return renderIns(); } if(a==='nueva-no'){ S.ins.nueva=null; return renderIns(); }
+  if(a==='limpiar'){ S.ins.f={}; return renderIns(); }
+  if(a==='xlsx') return insExcel();
+  if(a==='listas-def'){ S.ins.ldraft=Object.fromEntries(Object.keys(INS_DEF).map(k=>[k,INS_DEF[k].join('\n')])); toast('Restaurado en el borrador. Toca "Guardar listas".'); return renderIns(); }
+  if(!S.canWrite) return;
+  b.disabled=true;
+  try{
+    if(a==='quien'){ const v=($('#ins-quien')||{}).value; if(!v){ b.disabled=false; return toast('Elige tu nombre.', true); } const c=(S.ins.cfg||{}); await S.db.doc('insCfg/main').set({...c, cuentas:{...(c.cuentas||{}), [S.miId||'yo']:v}}); }
+    if(a==='tipo'){} 
+    if(a==='guardar'){
+      if(!f.tipo) throw {msg:'Elige el tipo de actividad.'};
+      if(f.tipo==='administrativa' ? !(f.adm||[]).length : !f.det) throw {msg:f.tipo==='administrativa'?'Marca al menos una actividad.':'Completa el detalle de la actividad.'};
+      if((f.det==='Otro'||(f.adm||[]).includes('Otro')) && !(f.otro||'').trim()) throw {msg:'Escribe cuál es la otra actividad.'};
+      if(f.pend && !(f.pnota||'').trim()) throw {msg:'Escribe qué queda pendiente.'};
+      const id=nuevoId(), det=f.tipo==='administrativa'?f.adm:f.det, titulo=`${insTipoNom(f.tipo)} · ${[].concat(det).join(', ')}${f.otro?' ('+f.otro+')':''}`;
+      let tareaId=null;
+      if(f.pend){ tareaId=nuevoId(); await S.db.doc('insTareas/'+tareaId).set({ms:now, activa:true, estado:'pendiente', titulo, dir:(f.dir||'').trim(), det:(f.pnota||'').trim(), plazo:f.plazo||'', asig:f.asig||'', tomadaPor:f.asig||'', prio:f.prio||'normal', creadaPor:yo, fotos:f.fotos||[], bitId:id, hist:[insHist('crea la tarea desde la bitácora', (f.pnota||'').trim())]}); }
+      await S.db.doc('insBit/'+id).set({ms:now, fecha:toDateInput(now), func:yo, porId:S.miId||'', tipo:f.tipo, det, otro:(f.otro||'').trim(), dir:(f.dir||'').trim(), res:f.res||'', obs:(f.obs||'').trim(), fotos:f.fotos||[], ...(tareaId?{tareaId}:{})});
+      S.ins.f={}; toast(tareaId?'Registro guardado y tarea pendiente creada.':'Registro guardado en la bitácora.'); }
+    if(a==='nueva-ok'){ const n=S.ins.nueva||{}; if(!(n.tit||'').trim()) throw {msg:'Escribe la tarea.'}; const id=nuevoId();
+      await S.db.doc('insTareas/'+id).set({ms:now, activa:true, estado:'pendiente', titulo:n.tit.trim(), dir:(n.dir||'').trim(), det:(n.det||'').trim(), plazo:n.plazo||'', asig:n.asig||'', tomadaPor:n.asig||'', prio:n.prio||'normal', creadaPor:yo, hist:[insHist('crea la tarea'+(n.asig?' y la asigna a '+n.asig:''))]}); S.ins.nueva=null; toast('Tarea creada.'); }
+    const tk=insTareas().find(x=>x.id===b.dataset.id), nota=(S.ins.nota[b.dataset.id]||'').trim();
+    if(a==='tomar' && tk){ await S.db.doc('insTareas/'+tk.id).update({tomadaPor:yo, asig:yo, hist:[...(tk.hist||[]), insHist('toma la tarea', nota)]}); delete S.ins.nota[tk.id]; toast('Tarea tomada.'); }
+    if(a==='resolver' && tk){ if(!nota) throw {msg:'Escribe qué se hizo para resolverla.'}; await S.db.doc('insTareas/'+tk.id).update({estado:'resuelta', activa:false, resueltaMs:now, resueltaPor:yo, hist:[...(tk.hist||[]), insHist('la resuelve', nota)]}); delete S.ins.nota[tk.id]; S.ins.abierta=null; toast('Tarea resuelta.'); }
+    if(a==='dejar' && tk){ if(!nota) throw {msg:'Escribe el avance y qué falta, para quien la continúe.'}; await S.db.doc('insTareas/'+tk.id).update({tomadaPor:'', asig:'', hist:[...(tk.hist||[]), insHist('la deja para el siguiente', nota)]}); delete S.ins.nota[tk.id]; toast('Tarea devuelta al equipo con tu nota.'); }
+    const r=(S.reqs||[]).find(x=>x.id===b.dataset.id), rn=(S.ins.nota['r_'+b.dataset.id]||'').trim();
+    if(a==='rtomar' && r){ await S.db.doc('reqs/'+r.id).update({insTomadaPor:yo, insTomadaMs:now, deptoEstado:'proceso', ...(r.deptoProcMs?{}:{deptoProcMs:now})}); toast('Requerimiento tomado.'); }
+    if(a==='rresolver' && r){ if(!rn) throw {msg:'Escribe qué se hizo.'};
+      const upd = esVerificable(r) ? {deptoEstado:'resuelto', deptoResMs:now, estado:'verificar', verifDesde:now, deptoNota:rn, deptoPor:yo}
+        : {deptoEstado:'resuelto', deptoResMs:now, estado:'cerrado', cierreMs:now, cierrePor:DEPTOS[1].nombre, deptoNota:rn, deptoPor:yo};
+      await S.db.doc('reqs/'+r.id).update(upd); delete S.ins.nota['r_'+r.id]; S.ins.abierta=null; toast(`${nroDe(r)?'N° '+nroDe(r):'Requerimiento'} resuelto.`); }
+    if(a==='listas-guardar'){ const listas={}; for(const k of Object.keys(INS_DEF)){ const L=[...new Set(String(S.ins.ldraft[k]||'').split('\n').map(x=>x.trim()).filter(Boolean))].filter(x=>x!=='Otro'); if(!L.length) throw {msg:'Ninguna lista puede quedar vacía.'}; listas[k]=L; }
+      await S.db.doc('insCfg/main').set({...(S.ins.cfg||{}), listas, editadoMs:now}); S.ins.ldraft=null; toast('Listas guardadas.'); }
+  }catch(err){ if(err && err.msg) toast(err.msg, true); else fail(err); }
+  b.disabled=false; renderIns();
+});
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#ins-root [data-ins-tipo]'); if(!b) return; const k=b.dataset.insTipo; if(S.ins.f.tipo!==k){ S.ins.f={...S.ins.f, tipo:k, det:'', adm:[], otro:''}; } renderIns(); });
+async function insExcel(){
+  const B=S.ins.bit.slice().sort((a,b)=>a.ms-b.ms), T=insTareas().sort((a,b)=>a.ms-b.ms);
+  const h1=[['Fecha','Hora','Funcionario','Actividad','Detalle','Otro','Dirección o local','Resultado','Observación','Con foto','Quedó pendiente']].concat(B.map(b=>[dmy(b.ms), fmtHora(b.ms), b.func||'', insTipoNom(b.tipo), [].concat(b.det||[]).join(', '), b.otro||'', b.dir||'', b.res||'', b.obs||'', (b.fotos||[]).length?'Sí':'', b.tareaId?'Sí':'']));
+  const h2=[['Creada','Tarea','Dirección','Creada por','Asignada a','Plazo','Prioridad','Estado','Resuelta','Resuelta por','Historial']].concat(T.map(t=>[dmy(t.ms)+' '+fmtHora(t.ms), t.titulo||'', t.dir||'', t.creadaPor||'', t.asig||t.tomadaPor||'Equipo', t.plazo?dmy(fromDate(t.plazo)):'', t.prio||'', t.estado==='resuelta'?'Resuelta':t.tomadaPor?'Tomada':'Pendiente', t.resueltaMs?dmy(t.resueltaMs)+' '+fmtHora(t.resueltaMs):'', t.resueltaPor||'', (t.hist||[]).map(h=>dmy(h.ms)+' '+fmtHora(h.ms)+' '+h.por+': '+h.acc+(h.nota?' ('+h.nota+')':'')).join(' | ')]));
+  const bytes=xlsxBytes([{name:'Bitácora', rows:h1, widths:[11,7,20,30,30,16,30,16,50,8,10]},{name:'Tareas', rows:h2, widths:[16,40,30,20,20,11,9,10,16,20,80]}]);
+  try{ await S.downloads.save({filename:`Inspeccion_bitacora_${toDateInput(Date.now())}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }
+  catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
+}
+/* ---------- Resumen semanal (jefatura y coordinador) ---------- */
+const verSemana = () => S.isOwner || S.rol==='jefatura';
+const lunesDe = ms => { const d=new Date(startOfDay(ms)); const k=(d.getDay()+6)%7; return addDays(d.getTime(), -k); };
+S.sem={ws:null, cache:{}, loading:false};
+const semQ = c => { const m=/^(?:cuadrante\s*)?(\d)$/i.exec(String(c||'').trim()); if(m) return 'C'+m[1]; const t=String(c||'').trim(); if(!t) return 'S/C'; if(/norte/i.test(t)) return 'Z. Norte'; if(/sur/i.test(t)) return 'Z. Sur'; if(/comunal/i.test(t)) return 'Comunal'; if(/prueba/i.test(t)) return null; return t; };
+const semTipo = r => r.subReq || r.subgrupo || r.tipoReq || r.tipo || 'Sin clasificar';
+async function semCargar(force){
+  $('#tab-semana').hidden = !verSemana(); if(!verSemana() || !S.db) return;
+  if(!S.sem.ws) S.sem.ws=lunesDe(Date.now()-86400000*((new Date().getDay()===1)?1:0)); // si es lunes temprano, muestra la semana recién cerrada
+  const ws=S.sem.ws; if(S.sem.cache[ws] && !force) return renderSemana();
+  S.sem.loading=true; renderSemana();
+  const a=addDays(ws,-49), b=addDays(ws,7);
+  try{
+    const [pl, rq, ci, rg]=await Promise.all([
+      S.db.collection('planilla').where('fecha','>=',toDateInput(a)).get(),
+      S.db.collection('reqs').where('ms','>=',a).get(),
+      S.db.collection('pfCierre').where('ms','>=',a).get(),
+      S.db.collection('registros').where('salidaMs','>=',addDays(ws,-56)).get()]);
+    const D=x=>x.docs.map(d=>({id:d.id,...d.data()}));
+    S.sem.cache[ws]={pl:D(pl).filter(r=>(r.fecha||'')<toDateInput(b)), rq:D(rq).filter(r=>r.ms<b && !r.prueba), ci:D(ci).filter(c=>c.ms<b && c.cuadrante!==PF_PRUEBA), rg:D(rg)};
+  }catch(err){ S.sem.err='No se pudieron leer los datos de la semana.'; }
+  S.sem.loading=false; renderSemana();
+}
+function semCalc(C, ws){
+  const we=addDays(ws,7), enCurso=we>Date.now(), corte=enCurso?Date.now()-ws:7*86400000; // semana en curso: se compara con los mismos días de la semana anterior
+  const inW=(ms,w0=ws)=>ms>=w0 && ms<w0+corte, dayIdx=ms=>Math.floor((startOfDay(ms)-ws)/86400000);
+  const plMsOf=r=>plMs(r);
+  const sem=(w0)=>{ const pl=C.pl.filter(r=>inW(plMsOf(r),w0)), rq=C.rq.filter(r=>r.origen!=='central' && inW(r.ms,w0));
+    const ci=C.ci.filter(c=>{ const d=fromDate(c.turnoFecha||''); return d!=null ? inW(d+12*3600000,w0) : inW(c.ms,w0); });
+    const prog=ci.reduce((x,c)=>x+(c.programados||0),0), real=ci.reduce((x,c)=>x+Math.min(c.realizados||0,c.programados||0),0);
+    let calle=0; C.rg.forEach(r=>{ const s0=Math.max(r.salidaMs,w0), s1=Math.min(r.entradaMs||Date.now(), w0+corte, Date.now()); if(s1>s0) calle+=s1-s0; });
+    const resP=pl.filter(r=>r.estado==='Concluido').length, resR=rq.filter(r=>r.estado==='cerrado'||depResuelto(r)).length;
+    const devol=C.rq.reduce((x,r)=>x+(r.devol||[]).filter(d=>inW(d.ms,w0)).length,0);
+    return {pl, rq, ci, n:pl.length+rq.length, res:resP+resR, cum:prog?Math.round(real/prog*100):null, calle, devol, auto:ci.filter(c=>c.auto||c.porCoord).length}; };
+  const W=sem(ws), P=sem(addDays(ws,-7));
+  const ref=Math.min(we, Date.now()), pend7=C.rq.filter(r=>r.unidad && (deptoDe(r.unidad)||prgDe(r.unidad)) && (r.derivMs||r.ms)<ref-7*86400000 && (r.derivMs||r.ms)>=addDays(ws,-49) && !(depResuelto(r) && (r.deptoResMs||r.cierreMs||0)<=ref) && !(prgDe(r.unidad) && ['ing','nc'].includes(prgEstado(r).k)));
+  const pend7P=C.rq.filter(r=>r.unidad && (deptoDe(r.unidad)||prgDe(r.unidad)) && (r.derivMs||r.ms)<ws-7*86400000 && !((r.deptoResMs||r.cierreMs||Infinity)<=ws));
+  // por día
+  const dias=[0,1,2,3,4,5,6].map(i=>({cen:W.pl.filter(r=>dayIdx(plMsOf(r))===i).length, cal:W.rq.filter(r=>dayIdx(r.ms)===i).length}));
+  const prom=[0,1,2,3,4,5,6].map(i=>{ let t=0,k=0; for(let j=1;j<=4;j++){ const w0=addDays(ws,-7*j), d0=addDays(w0,i), d1=addDays(w0,i+1); if(d1>Date.now()) continue; t+=C.pl.filter(r=>{const m=plMsOf(r); return m>=d0&&m<d1;}).length + C.rq.filter(r=>r.origen!=='central'&&r.ms>=d0&&r.ms<d1).length; k++; } return k?t/k:null; });
+  // tipos
+  const T={}; [...W.pl, ...W.rq].forEach(r=>{ const t=semTipo(r); T[t]=(T[t]||0)+1; }); const tipos=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  // cuadrantes
+  const qc=list=>{ const o={}; list.forEach(r=>{ const q=semQ(r.cuadrante); if(q) o[q]=(o[q]||0)+1; }); return o; };
+  const Qa=qc([...W.pl, ...W.rq]), Qb=qc([...P.pl, ...P.rq]); const qs=['C1','C2','C3','C4','Z. Norte','Z. Sur','Comunal','S/C'].filter(q=>Qa[q]||Qb[q]);
+  // unidades
+  const U=[...DEPTOS, ...PROGRAMAS].map(u=>{ const L=C.rq.filter(r=>r.unidad===u.nombre && inW(r.derivMs||r.ms)); let ok=0, pr=0, pe=0;
+    L.forEach(r=>{ const fin=prgDe(r.unidad) ? ['ing','nc'].includes(prgEstado(r).k) : depResuelto(r); if(fin) ok++; else if((r.derivMs||r.ms)<Date.now()-7*86400000) pe++; else pr++; });
+    return {u:u.corto||u.nombre, ok, pr, pe, t:L.length}; }).filter(x=>x.t);
+  // puntos fijos por día y turno
+  const pfd=['T1','T2','T3'].map(t=>[0,1,2,3,4,5,6].map(i=>{ const L=W.ci.filter(c=>c.turno===t && dayIdx(fromDate(c.turnoFecha||'')||c.ms)===i); const pg=L.reduce((x,c)=>x+(c.programados||0),0); return pg?Math.round(L.reduce((x,c)=>x+Math.min(c.realizados||0,c.programados||0),0)/pg*100):null; }));
+  // tendencia 8 semanas
+  const tend=[7,6,5,4,3,2,1,0].map(j=>{ if(j===0 && enCurso) return null; const w0=addDays(ws,-7*j); const x=sem(w0); return {w:w0, n:x.n, cum:x.cum}; }).filter(x=>x && x.w>=addDays(ws,-49) && (x.n || x.cum!=null)); // semanas sin datos (antes de usar la app) no se muestran
+  // alertas
+  const al=[];
+  DEPTOS.forEach(d=>{ const L=pend7.filter(r=>r.unidad===d.nombre && (r.derivMs||r.ms)<ref-10*86400000); if(L.length){ const ru=L.filter(r=>(r.subReq||r.tipo)===RUCO).length; al.push(['crit', `${d.corto}: ${L.length} pendiente${L.length===1?'':'s'} con más de 10 días${ru?` (${ru} retiro${ru===1?'':'s'} de rucos)`:''}.`]); } });
+  const qt={}; W.ci.forEach(c=>{ const k=(c.cuadrante||'')+'|'+c.turno; const o=qt[k]=qt[k]||{p:0,r:0,q:c.cuadrante,t:c.turno}; o.p+=c.programados||0; o.r+=Math.min(c.realizados||0,c.programados||0); });
+  Object.values(qt).filter(o=>o.p>=10).map(o=>({...o,pct:Math.round(o.r/o.p*100)})).filter(o=>o.pct<65).sort((a,b)=>a.pct-b.pct).slice(0,2).forEach(o=>al.push(['crit', `${o.q} quedó en ${o.pct}% de cumplimiento en el Turno ${o.t.slice(1)}.`]));
+  PROGRAMAS.forEach(pg=>{ const L=C.rq.filter(r=>r.unidad===pg.nombre && !prgPrimer(r) && !['ing','nc'].includes(prgEstado(r).k) && (r.derivMs||r.ms)<ref-5*86400000); if(L.length) al.push(['warn', `Programa ${pg.corto}: ${L.length} caso${L.length===1?'':'s'} sin primer contacto hace más de 5 días.`]); });
+  if(W.auto) al.push(['warn', `${W.auto} turno${W.auto===1?'':'s'} con cierre de puntos fijos automático o por coordinación (el inspector no cerró).`]);
+  if(W.devol) al.push(['warn', `${W.devol} requerimiento${W.devol===1?' fue devuelto':'s fueron devueltos'} a la central por departamentos o programas.`]);
+  return {W, P, pend7:pend7.length, pend7P:pend7P.length, dias, prom, tipos, Qa, Qb, qs, U, pfd, tend, al};
+}
+const semSvg = (h, inner) => `<svg viewBox="0 0 440 ${h}" width="100%" role="img">${inner}</svg>`;
+const semBar = (x,y,w,h,f,tip) => h<=0||w<=0 ? '' : `<path d="M${x},${y+h}V${y+Math.min(4,w/2,h)}Q${x},${y} ${x+Math.min(4,w/2,h)},${y}H${x+w-Math.min(4,w/2,h)}Q${x+w},${y} ${x+w},${y+Math.min(4,w/2,h)}V${y+h}Z" fill="${f}"><title>${esc(tip||'')}</title></path>`;
+const semHBar = (x,y,w,h,f,tip,round=true) => w<=0 ? '' : round ? `<path d="M${x},${y}H${x+w-Math.min(4,h/2,w)}Q${x+w},${y} ${x+w},${y+Math.min(4,h/2,w)}V${y+h-Math.min(4,h/2,w)}Q${x+w},${y+h} ${x+w-Math.min(4,h/2,w)},${y+h}H${x}Z" fill="${f}"><title>${esc(tip||'')}</title></path>` : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"><title>${esc(tip||'')}</title></rect>`;
+const semEje = (x0,w,y0,h,max,step,fmt) => { let o=''; for(let v=0; v<=max+0.001; v+=step){ const y=y0+h-(v/max)*h; o+=`<line x1="${x0}" x2="${x0+w}" y1="${y}" y2="${y}" stroke="${v?'#efebf3':'#cfc6d8'}"/><text x="${x0-6}" y="${y+4}" text-anchor="end" class="sx">${fmt?fmt(v):v}</text>`; } return o; };
+const semMax = (v, n=4) => { const m=Math.max(1,...v); const st=[1,2,5,10,20,25,50,100,200,250,500,1000].find(s=>m/s<=n)||Math.ceil(m/n); return [Math.ceil(m/st)*st, st]; };
+const SEMC={s1:'#257de0', s2:'#f47230', s3:'#00b894', prev:'#b6d5f8', ok:'#0aac23', pr:'#fbb315', pe:'#dc3c3d'};
+const DN=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+function renderSemana(){
+  const tab=$('#tab-semana'); if(tab) tab.hidden=!verSemana();
+  const root=$('#sem-root'); if(!root || !verSemana() || $('#view-semana').hidden) return;
+  const ws=S.sem.ws, C=S.sem.cache[ws], we=addDays(ws,6);
+  const fd=ms=>{ const t=new Date(ms).toLocaleDateString('es-CL',{weekday:'long', day:'numeric', month:'long'}); return t.charAt(0).toUpperCase()+t.slice(1); };
+  const head=`<div class="sem-head"><h2 class="sec-h" style="margin:0">Resumen de la semana</h2><div class="sem-nav"><button class="btn small" data-sem="prev" aria-label="Semana anterior">◀</button><b>${fd(ws)} – ${fd(we)}</b><button class="btn small" data-sem="next" aria-label="Semana siguiente" ${addDays(ws,7)>Date.now()?'disabled':''}>▶</button>${addDays(ws,7)>Date.now()?'<span class="tag t-blue">semana en curso · se compara con los mismos días de la semana anterior</span>':''}</div><span class="spacer"></span><button class="btn small" data-sem="recargar">Actualizar</button><button class="btn small primary" data-sem="pdf">Descargar PDF</button></div>`;
+  if(!C){ root.innerHTML=head+`<p class="note">${S.sem.loading?'Cargando datos de la semana…':(S.sem.err||'')}</p>`; return; }
+  const R=semCalc(C, ws), W=R.W, P=R.P;
+  const delta=(a,b,suf,inv,u)=>{ if(a==null||b==null) return '<div class="sem-d nt">sin comparación</div>'; const d=a-b; if(!d) return `<div class="sem-d nt">= igual que la semana anterior</div>`; const good=inv?d<0:d>0, pct=u==='pts'?`${Math.abs(d)} pts`:(b?Math.round(Math.abs(d)/b*100)+'%':Math.abs(d)); return `<div class="sem-d ${good?'up':'dn'}">${d>0?'▲':'▼'} ${pct} (${b}${suf||''})</div>`; };
+  const rPct=W.n?Math.round(W.res/W.n*100):null, rPctP=P.n?Math.round(P.res/P.n*100):null, hh=ms=>Math.round(ms/3600000);
+  const k=(v,l,d)=>`<div class="sem-k"><b>${v}</b><span>${l}</span>${d}</div>`;
+  const kpis=`<div class="sem-kpis">${k(W.n,'requerimientos ingresados',delta(W.n,P.n,''))}${k(rPct!=null?rPct+'%':'—','resueltos o concluidos',delta(rPct,rPctP,'%',false,'pts'))}${k(W.cum!=null?W.cum+'%':'—','cumplimiento puntos fijos',delta(W.cum,P.cum,'%',false,'pts'))}${k(hh(W.calle)+' h','móviles en calle',delta(hh(W.calle),hh(P.calle),' h'))}${k(W.devol,'devoluciones a la central',delta(W.devol,P.devol,'',true))}${k(R.pend7,'pendientes de más de 7 días',delta(R.pend7,R.pend7P,'',true))}</div>`;
+  const al=`<div class="sem-al${R.al.length?'':' ok'}"><h3>${R.al.length?'⚠ Requiere atención':'✓ Sin alertas esta semana'}</h3>${R.al.length?`<ul>${R.al.map(([t,x])=>`<li><i class="${t}">●</i>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
+  // c1
+  const tot=R.dias.map(d=>d.cen+d.cal), [m1,s1]=semMax([...tot, ...R.prom.filter(x=>x!=null)]);
+  let c1=semEje(36,392,8,170,m1,s1); const g=392/7;
+  R.dias.forEach((d,i)=>{ const x=36+g*i+(g-34)/2, ha=d.cen/m1*170, hb=d.cal/m1*170; c1+=semBar(x,178-ha,34,ha,SEMC.s1,`${DN[i]}: central ${d.cen}`)+semBar(x,178-ha-hb-(hb&&ha?2:0),34,hb,SEMC.s2,`${DN[i]}: calle ${d.cal}`)+(d.cen+d.cal?`<text x="${x+17}" y="${178-ha-hb-7}" text-anchor="middle" class="sv">${d.cen+d.cal}</text>`:'')+`<text x="${x+17}" y="194" text-anchor="middle" class="sx">${DN[i]}</text>`; });
+  const pp=R.prom.map((v,i)=>v==null?null:`${36+g*i+g/2},${178-v/m1*170}`).filter(Boolean); if(pp.length>1) c1+=`<polyline points="${pp.join(' ')}" fill="none" stroke="#3b2448" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"><title>Promedio de las 4 semanas anteriores</title></polyline>`;
+  // c2
+  const mt=Math.max(1,...R.tipos.map(t=>t[1])); let c2=R.tipos.map(([t,v],i)=>{ const y=6+i*27, w=v/mt*230; return `<text x="164" y="${y+15}" text-anchor="end" class="sx">${esc(t.length>28?t.slice(0,27)+'…':t)}</text>${semHBar(172,y+3,w,18,SEMC.s1,`${t}: ${v}`)}<text x="${178+w}" y="${y+16}" class="sv">${v}</text>`; }).join('') || '<text x="10" y="20" class="sx">Sin requerimientos en la semana.</text>';
+  // c3
+  const [m3,s3]=semMax(R.qs.map(q=>Math.max(R.Qa[q]||0,R.Qb[q]||0))), g3=392/Math.max(1,R.qs.length), bw3=Math.min(20,g3/2-3);
+  let c3=semEje(36,392,8,170,m3,s3)+R.qs.map((q,i)=>{ const x=36+g3*i+(g3-2*bw3-2)/2, a=R.Qa[q]||0, b=R.Qb[q]||0; return semBar(x,178-b/m3*170,bw3,b/m3*170,SEMC.prev,`${q} semana anterior: ${b}`)+semBar(x+bw3+2,178-a/m3*170,bw3,a/m3*170,SEMC.s1,`${q} esta semana: ${a}`)+`<text x="${x+bw3*1.5+2}" y="${178-a/m3*170-5}" text-anchor="middle" class="sv">${a}</text><text x="${x+bw3+1}" y="194" text-anchor="middle" class="sx">${esc(q)}</text>`; }).join('');
+  // c4
+  const mu=Math.max(1,...R.U.map(u=>u.t)); let c4=R.U.map((u,i)=>{ const y=6+i*32; let x=128, o=`<text x="120" y="${y+17}" text-anchor="end" class="sx">${esc(u.u)}</text>`; const parts=[[u.ok,SEMC.ok,'resueltos'],[u.pr,SEMC.pr,'en proceso'],[u.pe,SEMC.pe,'pendientes +7 días']].filter(p=>p[0]);
+    parts.forEach(([n,c,l],j)=>{ const w=n/mu*270; o+=semHBar(x,y+4,w,20,c,`${u.u}: ${n} ${l}`, j===parts.length-1); x+=w+2; }); return o+`<text x="${x+4}" y="${y+19}" class="sv">${u.t}</text>`; }).join('') || '<text x="10" y="20" class="sx">Sin derivaciones en la semana.</text>';
+  // c5
+  let c5=semEje(36,392,8,170,100,25,v=>v+'%')+`<line x1="36" x2="428" y1="8" y2="8" stroke="#3b2448" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  [SEMC.s1,SEMC.s2,SEMC.s3].forEach((c,k)=>{ const pts=R.pfd[k].map((v,i)=>v==null?null:[36+g*i+g/2, 178-v/100*170, v, i]).filter(Boolean); if(!pts.length) return;
+    c5+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}" stroke="#fff" stroke-width="2"><title>Turno ${k+1} · ${DN[p[3]]}: ${p[2]}%</title></circle>`).join('')+`<text x="${pts[pts.length-1][0]+8}" y="${pts[pts.length-1][1]+4}" class="sv">T${k+1}</text>`; });
+  DN.forEach((d,i)=>c5+=`<text x="${36+g*i+g/2}" y="194" text-anchor="middle" class="sx">${d}</text>`);
+  // c6 small multiples
+  const sm=(y0,vals,c,lab,fmt)=>{ const V=vals.filter(v=>v!=null); if(!V.length) return `<text x="0" y="${y0}" class="sv">${lab}</text><text x="40" y="${y0+40}" class="sx">Sin datos</text>`; let mn=Math.min(...V), mx=Math.max(...V); if(mx-mn<4){ mn-=2; mx+=2; } const pad=(mx-mn)*.15; mn=Math.max(0,mn-pad); mx+=pad;
+    const gg=392/vals.length; let o=`<text x="0" y="${y0-2}" class="sv">${lab}</text>`; [mn,(mn+mx)/2,mx].forEach(v=>{ const y=y0+8+62-(v-mn)/(mx-mn)*62; o+=`<line x1="36" x2="428" y1="${y}" y2="${y}" stroke="#efebf3"/><text x="30" y="${y+4}" text-anchor="end" class="sx">${fmt(v)}</text>`; });
+    const pts=vals.map((v,i)=>v==null?null:[36+gg*i+gg/2, y0+8+62-(v-mn)/(mx-mn)*62, v, i]).filter(Boolean);
+    o+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`+pts.map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${j===pts.length-1?5:3.5}" fill="${c}" stroke="#fff" stroke-width="2"><title>${fmt(p[2])}</title></circle>`).join('');
+    const l=pts[pts.length-1]; return o+`<text x="${l[0]-6}" y="${l[1]-9}" text-anchor="end" class="sv">${fmt(l[2])}</text>`; };
+  const gg6=392/R.tend.length; let c6=sm(12,R.tend.map(t=>t.cum),SEMC.s1,'Cumplimiento puntos fijos',v=>Math.round(v)+'%')+sm(116,R.tend.map(t=>t.n),SEMC.s2,'Requerimientos ingresados',v=>Math.round(v))+R.tend.map((t,i)=>`<text x="${36+gg6*i+gg6/2}" y="218" text-anchor="middle" class="sx">${ddmm(toDateInput(t.w))}</text>`).join('');
+  const lg=items=>`<div class="sem-lg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+  const pnl=(t,q,l,svg)=>`<div class="sem-p"><h3>${t}</h3><div class="sem-q">${q}</div>${l||''}${svg}</div>`;
+  root.innerHTML=head+kpis+al+`<div class="sem-grid">
+    ${pnl('¿Cómo vino la semana?','Requerimientos por día · línea: promedio de las 4 semanas anteriores',lg([[SEMC.s1,'Central (planilla)'],[SEMC.s2,'Calle (inspectores)']]),semSvg(200,c1))}
+    ${pnl('¿De qué se trata?','Tipos de requerimiento más frecuentes','',semSvg(222,c2))}
+    ${pnl('¿Dónde?','Requerimientos por cuadrante',lg([[SEMC.s1,'Esta semana'],[SEMC.prev,'Semana anterior']]),semSvg(200,c3))}
+    ${pnl('¿Departamentos y programas responden?','Derivados en la semana, según estado',lg([[SEMC.ok,'✓ Resueltos'],[SEMC.pr,'◐ En proceso'],[SEMC.pe,'! Pendientes +7 días']]),semSvg(Math.max(60,R.U.length*32+12),c4))}
+    ${pnl('¿Se cumplen los puntos fijos?','Cumplimiento diario por turno (según cierres) · línea punteada: meta 100%',lg([[SEMC.s1,'Turno 1'],[SEMC.s2,'Turno 2'],[SEMC.s3,'Turno 3']]),semSvg(200,c5))}
+    ${pnl('¿Cómo vamos en el tiempo?','Semanas anteriores (lunes de cada semana)','',semSvg(226,c6))}
+  </div><p class="note" style="text-align:center">Pasa el mouse o el dedo sobre las barras y puntos para ver el detalle. Los requerimientos incluyen la planilla central y los enviados por inspectores.</p>`;
+}
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#sem-root [data-sem]'); if(!b) return; const a=b.dataset.sem;
+  if(a==='prev'){ S.sem.ws=addDays(S.sem.ws,-7); semCargar(); }
+  if(a==='next' && addDays(S.sem.ws,7)<=Date.now()){ S.sem.ws=addDays(S.sem.ws,7); semCargar(); }
+  if(a==='recargar'){ delete S.sem.cache[S.sem.ws]; semCargar(true); }
+  if(a==='pdf'){ document.body.classList.add('print-sem'); setTimeout(()=>{ try{ window.print(); }catch(_){ toast('Usa Ctrl+P para imprimir o guardar en PDF.'); } setTimeout(()=>document.body.classList.remove('print-sem'),500); },100); } });
+function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
 
 /* ---------- arranque ---------- */
 (async ()=>{

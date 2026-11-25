@@ -1,26 +1,12 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.0
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.1
 ================================================
+Cómo actualizar: GitHub → repositorio rsv-app → Add file → Upload files → arrastra TODOS estos archivos → Commit changes.
+(No hay que ejecutar nada nuevo en Supabase.)
 
-Archivos de esta carpeta (súbelos TODOS a la raíz del repositorio rsv-app en GitHub):
-  index.html, rsv.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, logo-sr.png, logo-rsv.jpg
-  (el app.js de la etapa 1 ya no se usa; puedes borrarlo)
+Novedades:
+- Corregido: las listas desplegables de las tarjetas del Tablero ya no se cierran solas.
+- La app solo se redibuja cuando de verdad cambian los datos (más rápida y estable).
+- Nueva pestaña "Resumen semanal" (coordinador y jefatura).
+- Nueva pestaña "Inspección": bitácora y tareas del equipo (rol nuevo: Funcionario de Inspección).
 
-PASOS
-1. Supabase → SQL Editor → New query → pega etapa2_app_completa.sql → Run.
-   Al final debe mostrar una tabla vacía (col / count).
-2. Supabase → Authentication → URL Configuration → Site URL: la dirección de la app
-   (ej. https://apprsv.github.io/rsv-app/). Sirve para los correos de "olvidé mi contraseña".
-3. GitHub → repositorio rsv-app → Add file → Upload files → arrastra los archivos → Commit.
-   Espera 1-2 minutos y abre la dirección de la app.
-4. Entra con tu cuenta de coordinador (la de la etapa 1).
-5. En el prototipo (claude.ai) → pestaña Espacio → "Descargar datos_rsv.json".
-6. En la app nueva → botón "Cuentas" (abajo a la derecha) → Importar datos → elige ese archivo.
-   Recarga la página: aparecen flota, inspectores, puntos, planilla, requerimientos, etc.
-7. En "Numeración" (Configurar planilla) revisa que el último número esté bien.
-8. Cada persona crea su cuenta en la pantalla de ingreso; tú la activas en "Cuentas".
-   Después de que entre una vez, le asignas su rol de trabajo como siempre
-   (Flota y inspectores → Ajustes → teléfonos y roles).
-
-PENDIENTE PARA PRÓXIMAS VERSIONES
-- Correos automáticos (comprobantes de cargo, alertas VIF, informes): todavía no se envían desde la app propia.
-- Las fotos antiguas de puntos fijos quedan en el prototipo; las nuevas se guardan en Supabase.
+Después de subir: en cada equipo recarga la app (en el computador Ctrl+Shift+R; en el teléfono ciérrala y vuelve a abrirla).
