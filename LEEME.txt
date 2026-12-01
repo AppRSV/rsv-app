@@ -1,12 +1,23 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.1
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.2
 ================================================
-Cómo actualizar: GitHub → repositorio rsv-app → Add file → Upload files → arrastra TODOS estos archivos → Commit changes.
-(No hay que ejecutar nada nuevo en Supabase.)
+Cómo actualizar: GitHub → repositorio rsv-app → Add file → Upload files → arrastra TODOS estos archivos
+(reemplazan a los de la versión 1.1) → Commit changes. Espera 1 o 2 minutos y recarga la app.
+No hay que ejecutar nada nuevo en Supabase.
 
 Novedades:
-- Corregido: las listas desplegables de las tarjetas del Tablero ya no se cierran solas.
-- La app solo se redibuja cuando de verdad cambian los datos (más rápida y estable).
-- Nueva pestaña "Resumen semanal" (coordinador y jefatura).
-- Nueva pestaña "Inspección": bitácora y tareas del equipo (rol nuevo: Funcionario de Inspección).
+- Inicio de turno con fotos: móvil (frente, atrás, lados, interior), documentos (una foto), botiquín
+  y tablero con kilometraje y combustible. Los puntos fijos se habilitan al completarlo.
+- Entrega de cargo en todos los móviles (radio, cámara, teléfono fiscal, llaves), con opción "No lleva".
+  Se puede desactivar por móvil en Flota y inspectores.
+- Envío de requerimientos de la central a los móviles con semáforo (rojo, amarillo, verde),
+  seguimiento en vivo, botón para llamar al vecino y enlace al mapa.
+- OIRS: pestaña de la encargada, pestaña OIRS RSV, pestaña OIRS para cada departamento,
+  asignación a funcionarios, contador de 10 días hábiles y botón para borrar.
+- Roles nuevos: Encargada OIRS, Funcionario de Espacios Públicos y Funcionario de GRD.
 
-Después de subir: en cada equipo recarga la app (en el computador Ctrl+Shift+R; en el teléfono ciérrala y vuelve a abrirla).
+Qué todavía no funciona en la app propia (sí en la versión de prueba de Claude):
+- Correos automáticos (comprobante de cargo y respaldo mensual por correo). Mientras tanto
+  los datos se quedan guardados en la base y se descargan con los botones de Excel.
+
+Si un teléfono sigue mostrando la versión anterior: cerrar la app por completo y abrirla de nuevo.
+En la pantalla de ingreso, abajo, debe decir "versión 1.2".
