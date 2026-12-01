@@ -1,23 +1,27 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.2
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.6
 ================================================
-Cómo actualizar: GitHub → repositorio rsv-app → Add file → Upload files → arrastra TODOS estos archivos
-(reemplazan a los de la versión 1.1) → Commit changes. Espera 1 o 2 minutos y recarga la app.
-No hay que ejecutar nada nuevo en Supabase.
+Cómo actualizar: GitHub → rsv-app → Add file → Upload files → arrastra TODOS estos archivos
+(descomprimidos, reemplazan a los anteriores) → Commit changes. Espera 1-2 minutos y recarga.
+No hay que ejecutar nada en Supabase. Incluye todo lo de las versiones 1.3, 1.4 y 1.5.
 
 Novedades:
-- Inicio de turno con fotos: móvil (frente, atrás, lados, interior), documentos (una foto), botiquín
-  y tablero con kilometraje y combustible. Los puntos fijos se habilitan al completarlo.
-- Entrega de cargo en todos los móviles (radio, cámara, teléfono fiscal, llaves), con opción "No lleva".
-  Se puede desactivar por móvil en Flota y inspectores.
-- Envío de requerimientos de la central a los móviles con semáforo (rojo, amarillo, verde),
-  seguimiento en vivo, botón para llamar al vecino y enlace al mapa.
-- OIRS: pestaña de la encargada, pestaña OIRS RSV, pestaña OIRS para cada departamento,
-  asignación a funcionarios, contador de 10 días hábiles y botón para borrar.
-- Roles nuevos: Encargada OIRS, Funcionario de Espacios Públicos y Funcionario de GRD.
+- OIRS: los departamentos, funcionarios y RSV ahora devuelven la OIRS a la oficina OIRS
+  "con respuesta" o "sin respuesta" (para derivar a otra dirección), con una observación.
+  La encargada puede derivarla a otra unidad de la DSP o marcarla "Derivada a otra dirección"
+  (ej. Aseo y Ornato). Se cierra con "Cerrar OIRS" cuando todas las unidades están listas.
+- Pestaña "Bitácoras" (rol Encargada de bitácoras): bitácora de vehículo por móvil y turno, armada sola
+  con lo registrado en el turno. Descarga en PDF (una o todas las del día) con el formato de Movilización,
+  "Completar" (km de llegada, observación) y "Marcar entregada".
+- Hoja de ruta inspector (formato DSP) en PDF y Excel, desde la pestaña Bitácoras.
+- Pestaña "Combustible" (rol Encargada de combustible): cargas del mes con foto del voucher, totales,
+  alertas, "Marcar revisada" y Excel.
+- Teléfono del inspector: revisión Sí/No del vehículo y documentos en el inicio de turno, y botón
+  "Cargué combustible".
+- Al marcar fin de turno, la central puede anotar el kilometraje de llegada.
+- Motos (móviles TT): el inicio de turno no pide la foto del interior.
+- Móvil Prueba: puede saltarse el inicio de turno y las fotos obligatorias, para probar cambios.
+- Planilla central: usa todo el ancho de la pantalla y la columna Acciones queda siempre visible.
+- Rol Directora (1.3) y arreglo de avisos pegados (1.4).
 
-Qué todavía no funciona en la app propia (sí en la versión de prueba de Claude):
-- Correos automáticos (comprobante de cargo y respaldo mensual por correo). Mientras tanto
-  los datos se quedan guardados en la base y se descargan con los botones de Excel.
-
-Si un teléfono sigue mostrando la versión anterior: cerrar la app por completo y abrirla de nuevo.
-En la pantalla de ingreso, abajo, debe decir "versión 1.2".
+Roles nuevos para asignar en Ajustes → Cuentas y roles: Encargada de bitácoras, Encargada de combustible.
+En la pantalla de ingreso, abajo, debe decir "versión 1.6".
