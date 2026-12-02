@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=1.6"></script>
+<script src="rsv.js?v=1.7"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -479,7 +479,8 @@ tr.editing td{background:var(--accent-soft)}
 .rev-g{display:grid;gap:3px;margin:6px 0}.rev-g>b{font-size:12.5px;color:var(--muted);margin-top:4px}
 .rev-f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;background:var(--base-bg);font-size:14px}.rev-f.no{background:var(--danger-bg);color:var(--danger);font-weight:600}
 .rev-sw{display:flex;gap:4px}.rev-sw button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 12px;font-weight:600;cursor:pointer;color:var(--muted)}.rev-sw button.on{background:var(--street);color:#fff;border-color:var(--street)}.rev-sw button.on.no{background:var(--danger);border-color:var(--danger)}
-.cb-btn{margin-bottom:12px}.prueba-btn{border:2px dashed #0f8b8d;color:#0f8b8d;margin-bottom:6px}.cb-card{border:2px solid #c98a00}
+.cb-btn{margin-bottom:12px}.px-btn{border:2px dashed #5b4b8a;color:#5b4b8a;background:#fff}.insp-pt.px.open{display:grid;gap:8px}.px-l{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}.px-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#5b4b8a;background:#efeaf7;border-radius:6px;padding:1px 7px;width:fit-content}.insp-pt.extra{border-left:4px solid #5b4b8a;padding-left:8px}
+.prueba-btn{border:2px dashed #0f8b8d;color:#0f8b8d;margin-bottom:6px}.cb-card{border:2px solid #c98a00}
 .ins-head #cb-mes{width:auto}.bt-dia{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.bt-dia input{width:auto}
 .bt-f{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--surface)}.bt-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.bt-h b{font-family:var(--f-display);font-size:20px;color:var(--deep)}
 .bt-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.bt-ed label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
@@ -3231,7 +3232,7 @@ async function borrarDatosPF(){
 }
 
 const PL_L={"via": ["Teléfono fijo", "Celular", "WhatsApp", "Inspector/a", "Jefatura", "Otro"], "despacho": ["No", "15", "23", "43", "45", "49", "53", "55", "60", "T20", "T21", "T22", "T23", "T52", "T61", "T62", "H52", "H53", "H54"], "vehiculo": ["Ambulancia comunal", "Ambulancia Samu", "Bomberos", "Carabineros", "ABC", "No se requiere"], "patrulla": ["Simple", "Mixta"], "insp": ["Santiago Baldor", "Matías Benavides", "Paulette Bloch", "Christian Cancino", "Viviana Castro", "Javier Cielo", "Ivan Cornejo", "Carlos Herrera", "Mitchel Morales", "Nelson Muñoz", "Yannira Neira", "Alex Nuñez", "José Oyarce", "Giovanni Oyarzo", "Cristian Riquelme", "Fernando Rivera", "Bárbara Urrutia", "María José Vidal", "Pablo Villegas"], "ayud": ["Santiago Baldor", "Matías Benavides", "Paulette Bloch", "Christian Cancino", "Viviana Castro", "Javier Cielo", "Ivan Cornejo", "Carlos Herrera", "Mitchel Morales", "Nelson Muñoz", "Yannira Neira", "Alex Nuñez", "José Oyarce", "Giovanni Oyarzo", "Cristian Riquelme", "Fernando Rivera", "Bárbara Urrutia", "María José Vidal", "Pablo Villegas", "Roberto Lefaurie"], "oper": ["Reinaldo Casas", "Ian Villenas", "Mauricio Pizarro", "Juan Morales", "Allison Medina", "Rocío Rivera", "Felipe Casas"], "uv": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"], "cuad": ["1", "2", "3", "4", "77", "78", "79"], "estado": ["En proceso", "Concluido"], "obs": ["Sin observaciones", "Indagar", "Reportar", "Reportar urgente"]};
-const PL_REQ={"Emergencias": ["Accidente de tránsito con lesionados", "Accidente de tránsito sin lesionados", "Persona en problemas de salud", "Rescate de personas", "Rescate animal", "Semáforo en mal estado", "Hallazgo de persona fallecida por causas naturales", "Otro"], "Espacios Públicos y Convivencia Barrial": ["Retiro de estructura abandonada", "Retiro de vehículos en estado de abandono larga data", "Retiro de rucos", "Retiro de animita"], "Fiscalización de Rentas": ["Comercio ambulante", "Ferias libres", "Botillerías", "Constucción irregular", "Otro"], "GRD": ["Acumulación de objetos (mal de diógenes)", "Anegación", "Incendio", "Derrumbe", "Inundación", "Alcantarillado", "Socavón", "Nylon por lluvias", "Sacos de arena", "Cable energizado"], "RSV": ["Conflicto entre vecinos", "Vehículos en estado de abandono corta data", "Vehículos mal estacionados", "Persona mayor extraviada", "Actividad sospechosa en vía pública", "Otro"], "Servicios municipales": ["Poda de arboles - DIMAO", "Retiro de basura y escombros - DIMAO", "Luminarias - DOM / ENEL", "Calle en mal estado - DOM", "Demarcación y señaléticas - DIR. TRÁNSITO", "Otro"], "Otros requerimientos": [], "Solicitud de orientación no relacionada con seguridad": []};
+const PL_REQ={"Emergencias": ["Accidente de tránsito con lesionados", "Accidente de tránsito sin lesionados", "Persona en problemas de salud", "Rescate de personas", "Rescate animal", "Semáforo en mal estado", "Hallazgo de persona fallecida por causas naturales", "Otro"], "Espacios Públicos y Convivencia Barrial": ["Retiro de estructura abandonada", "Retiro de vehículos en estado de abandono larga data", "Retiro de rucos", "Retiro de animita"], "Fiscalización de Rentas": ["Comercio ambulante", "Ferias libres", "Botillerías", "Constucción irregular", "Otro"], "GRD": ["Acumulación de objetos (mal de diógenes)", "Anegación", "Incendio", "Derrumbe", "Inundación", "Alcantarillado", "Socavón", "Nylon por lluvias", "Sacos de arena", "Cable energizado"], "RSV": ["Conflicto entre vecinos", "Vehículos en estado de abandono corta data", "Vehículos mal estacionados", "Persona mayor extraviada", "Actividad sospechosa en vía pública", "Patrullaje preventivo", "Punto fijo", "Otro"], "Servicios municipales": ["Poda de arboles - DIMAO", "Retiro de basura y escombros - DIMAO", "Luminarias - DOM / ENEL", "Calle en mal estado - DOM", "Demarcación y señaléticas - DIR. TRÁNSITO", "Otro"], "Otros requerimientos": [], "Solicitud de orientación no relacionada con seguridad": []};
 const PL_CEAD={"Delitos contra la vida o integridad de las personas": {"Homicidios y femicidios": ["Homicidios", "Femicidios"], "Violaciones y delitos sexuales": ["Violaciones", "Abusos sexuales", "Acosos sexuales", "Otros delitos sexuales"], "Lesiones graves o gravísimas": ["Lesiones graves o gravísimas"], "Lesiones menos graves": ["Lesiones menos graves"], "Lesiones leves": ["Lesiones leves"], "Amenazas": ["Amenazas"]}, "Robos violentos": {"Robos con violencia o intimidación": ["Robos con violencia o intimidación", "Robo violento de vehículo motorizado"], "Robo por sorpresa": ["Robo por sorpresa"]}, "Violencia intrafamiliar": {"Violencia intrafamiliar": ["Violencia intrafamiliar con lesiones físicas", "Violencia intrafamiliar con lesiones psicológicas", "Maltrato habitual", "Amenazas en contexto de violencia intrafamiliar", "Violencia intrafamiliar no clasificada"]}, "Delitos asociados a drogas": {"Crímenes y simples delitos ley de drogas": ["Tráfico de sustancias", "Microtráfico de sustancias", "Elaboración o producción de sustancias", "Otras infracciones a la ley de drogas"]}, "Delitos asociados a armas": {"Crímenes y simples delitos ley de armas": ["Disparo injustificado", "Porte / posesión de armas o explosivos", "Otras infracciones a la ley de armas"], "Porte de arma cortante o punzante": ["Porte de arma cortante o punzante"]}, "Delitos contra la propiedad no violentos": {"Robos en lugares habitados y no habitados": ["Robo en lugar habitado", "Robos en lugar no habitado"], "Robos de vehículos y sus accesorios": ["Robo de vehículo motorizado", "Robo de objetos de o desde vehículo"], "Otros robos con fuerza en las cosas": ["Otros robos con fuerza en las cosas"], "Hurtos": ["Hurtos"], "Receptación": ["Receptación"]}, "Incivilidades": {"Amenaza falta o riña": ["Amenaza con armas (falta)", "Riña pública"], "Consumo de alcohol y drogas en la vía pública": ["Consumo de drogas en la vía pública", "Porte de drogas", "Otras faltas a la ley de drogas", "Consumo de alcohol en la vía pública"], "Daños": ["Daños"], "Desórdenes públicos": ["Desórdenes públicos"], "Otras incivilidades": ["Animales sueltos en la vía pública", "Comercio ilegal", "Ofensas al pudor", "Otras incivilidades", "Ruidos molestos"]}, "Otros delitos o faltas": {"Otros delitos o faltas": ["Abigeato", "Robo frustrado", "Otros delitos o faltas"]}};
 /* ---------- planilla central ---------- */
 const PL_COLS=[['operador','OPERADOR'],['fecha','FECHA LLAMADA'],['hora','HORA LLAMADA'],['nombre','NOMBRE Y APELLIDO DE USUARIO/A'],['telefono','NÚMERO TELEFÓNICO'],['direccion','DIRECCIÓN'],['uv','UNIDAD VECINAL'],['cuadrante','CUADRANTE'],['via','VÍA DE INGRESO DEL REQUERIMIENTO'],['despacho','DESPACHO DE MÓVIL'],['vehiculo','VEHÍCULO DE EMERGENCIA'],['patrulla','TIPO DE PATRULLA'],['inspector','INSPECTOR/A A CARGO'],['ayudante','INSPECTOR_AYUDANTE'],['hDespacho','HORA DESPACHO MÓVIL'],['hLlegada','HORA LLEGADA MÓVIL'],['hLlegadaEmerg','HORA LLEGADA VEHÍCULO DE EMERGENCIA'],['tipoReq','TIPO DE REQUERIMIENTO'],['subReq','SUB-CATEGORÍA DE REQUERIMIENTO'],['familia','FAMILIA DE DELITOS'],['grupo','GRUPO DE DELITOS'],['subgrupo','SUBGRUPO DE DELITOS'],['detalle','DETALLE DEL PROCEDIMIENTO'],['estado','ESTADO DEL REQUERIMIENTO'],['obs','OBSERVACIONES']];
@@ -3331,6 +3332,8 @@ function plCfgAplicar(c){
   plcSet(PL_DERIV, Array.isArray(c.req) ? Object.fromEntries(c.req.filter(x=>x.deriv!=null).map(x=>[x.t, x.deriv])) : {});
   plcSet(PL_CEAD, Array.isArray(c.cead)&&c.cead.length ? Object.fromEntries(c.cead.map(x=>[x.f, Object.fromEntries((x.grupos||[]).map(g=>[g.g, g.subs||[]]))])) : D.C);
   plcSet(PL_OBLIG, c.oblig||{});
+  // agregado el 02-12-2026: RSV · Patrullaje preventivo y Punto fijo (si la configuración guardada es anterior)
+  if(!(c.editadoMs>1796230000000) && PL_REQ['RSV']){ const r=PL_REQ['RSV']; ['Patrullaje preventivo','Punto fijo'].forEach(x=>{ if(!r.includes(x)){ const k=r.indexOf('Otro'); r.splice(k>=0?k:r.length,0,x); } }); }
 }
 S.plc={open:false, draft:null, cfg:null};
 function plCfgSubscribe(){ if(S.plcSub || !S.db) return; S.plcSub=true;
@@ -4018,7 +4021,7 @@ function hrFilas(D, B){
   const regs=D.regs.filter(r=>r.movilId===mv && r.turno===tu).sort((x,y)=>x.salidaMs-y.salidaMs);
   if(regs[0]) F.push({o:'Inicio servicio', s:regs[0].salidaMs, dir:'Base', det:'Inicio del servicio'+(B.kmS!=null?' · km '+fmtKm(B.kmS):''), t:regs[0].salidaMs});
   regs.forEach((r,i)=>{ if(i>0) F.push({o:'Base', s:r.salidaMs, dir:'Base', det:'Sale de base'+(regs[i-1].motivoEntrada?' (estuvo en base por '+String(regs[i-1].motivoEntrada).toLowerCase()+')':''), t:r.salidaMs}); });
-  D.pfs.filter(p=>p.movilId===mv && p.turno===tu).forEach(p=>F.push({o:'Punto fijo', l:p.inicioMs, te:p.finMs, dir:p.punto||'', det:'Punto fijo preventivo, '+((p.obs||'').trim()||'sin novedad')+(p.interrumpido?' (interrumpido por requerimiento)':''), t:p.inicioMs}));
+  D.pfs.filter(p=>p.movilId===mv && p.turno===tu).forEach(p=>F.push(p.extra ? {o:p.tipoExtra||'Operativo', l:p.inicioMs, te:p.finMs, dir:p.punto||'', det:(p.tipoExtra||'Operativo')+', '+((p.obs||'').trim()||'sin novedad'), t:p.inicioMs} : {o:'Punto fijo', l:p.inicioMs, te:p.finMs, dir:p.punto||'', det:'Punto fijo preventivo, '+((p.obs||'').trim()||'sin novedad')+(p.interrumpido?' (interrumpido por requerimiento)':''), t:p.inicioMs}));
   D.dps.filter(d=>d.movilId===mv && d.turno===tu && d.estado!=='cancelado').forEach(d=>F.push({o:'Central'+(d.prio?' · '+DP_PRIO[d.prio].t:''), s:d.recibidoMs||d.enviadoMs, l:d.lugarMs, te:d.finMs, dir:d.dir||'', det:[d.nro?'Req. '+d.nro:'', d.tipo||'', d.resultado||(d.estado==='rechazado'?'No atendido: '+((d.rechazo||{}).motivo||''):'')].filter(Boolean).join(' · '), t:d.recibidoMs||d.enviadoMs}));
   (D.rqs||[]).filter(r=>r.movilId===mv && r.turno===tu).forEach(r=>F.push({o:r.origen==='vecinal'?'Vecinal':'Interno', l:r.llegadaMs||r.ms, dir:r.dir||'', det:[r.subReq||r.tipo||'', r.det||''].filter(Boolean).join(': '), t:r.ms}));
   F.sort((x,y)=>x.t-y.t);
@@ -4288,6 +4291,30 @@ function semDesp(ws){
   return `<div class="sem-p" style="margin-top:14px"><h3>Requerimientos enviados a móviles</h3><div class="sem-q">${L.length} enviados por la app en la semana · tiempos desde que la central los envió</div>
     <table class="cum-t" style="min-width:0"><thead><tr><th>Prioridad</th><th>Enviados</th><th>Finalizados</th><th>Devueltos</th><th>Llegada promedio</th><th>Resolución promedio</th></tr></thead><tbody>${fil}</tbody></table></div>`;
 }
+/* ---------- punto extra / operativo (fuera de los puntos fijos predefinidos) ---------- */
+const PX_TIPOS=['Operativo','Fiscalización','Feria libre','Retiro de rucos','Control con Carabineros','Apoyo a otro departamento','Actividad municipal','Otro'];
+S.px=null;
+function pxHtml(abierto){
+  if(!S.px) return `<div class="insp-pt px"><div class="insp-ph"><span class="pf-num" style="background:#5b4b8a">★</span><div class="pf-body"><b>Operativo / punto extra</b><span class="note">Un lugar fuera de tu lista de puntos fijos. Queda en tu ruta y bitácora; no cuenta para el cumplimiento.</span></div></div>
+    ${abierto?'<span class="note">Termina primero el punto en curso.</span>':`<button class="btn insp-big px-btn" data-act="px-abrir">🚓 Operativo / punto extra</button>`}</div>`;
+  return `<div class="insp-pt px open"><div class="pf-body"><b>Operativo / punto extra</b></div>
+    <label class="px-l">Tipo<select id="px-tipo">${PX_TIPOS.map(t=>`<option ${S.px.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="px-l">Lugar o dirección<input type="text" id="px-dir" value="${esc(S.px.dir||'')}" placeholder="Ej.: Feria Bolivia, Santa Rosa con Ossa"></label>
+    <div class="dp-acts"><button class="btn out insp-big" data-act="px-llegue">Llegué</button><button class="btn" data-act="px-cancel">Cancelar</button></div></div>`;
+}
+$('#insp-root').addEventListener('input', e=>{ if(!S.px) return; if(e.target.id==='px-dir') S.px.dir=e.target.value; });
+$('#insp-root').addEventListener('change', e=>{ if(!S.px) return; if(e.target.id==='px-tipo') S.px.tipo=e.target.value; });
+async function pxAccion(a, b){
+  if(a==='px-abrir'){ S.px={tipo:PX_TIPOS[0], dir:''}; return renderInsp(); }
+  if(a==='px-cancel'){ S.px=null; return renderInsp(); }
+  const dir=(S.px.dir||'').trim(); if(dir.length<3) return toast('Escribe el lugar o dirección.', true);
+  const m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id), id=nuevoId(), fun=as&&as.funcion||'';
+  b.disabled=true;
+  try{ const r=await escribir('set','pfReg/'+id,{gpsIni:null, puntoId:'x_'+id, punto:dir, extra:true, tipoExtra:S.px.tipo, cuadrante:funCuad(fun)||fun||'', movilId:m.id, movil:String(m.numero),
+      inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:'', inicioMs:Date.now(), finMs:null, obs:''});
+    S.px=null; toast(r==='cola'?'Sin señal: la llegada quedó guardada y se enviará sola.':`Llegada registrada: ${dir}. Toma la foto.`); }catch(err){ fail(err); b.disabled=false; }
+  renderInsp();
+}
 /* ---------- modo inspector (#inspector) ---------- */
 function inspShiftInfo(movilId){
   // el formulario de puntos fijos se mantiene en el turno del inspector hasta que él haga el cierre,
@@ -4306,7 +4333,7 @@ function inspShiftInfo(movilId){
 function renderInsp(){
   if(!S.modoInsp) return;
   const root=$('#insp-root'), ae=document.activeElement;
-  if(ae && ae.closest && ae.closest('#insp-root') && (ae.tagName==='TEXTAREA' || ((ae.closest('.it-card')||ae.closest('.cb-card')) && ae.tagName==='INPUT' && ae.type==='text') || ae.closest('.req-form') || (ae.closest('#vif-insp') && /INPUT|SELECT/.test(ae.tagName)))) return;
+  if(ae && ae.closest && ae.closest('#insp-root') && (ae.tagName==='TEXTAREA' || ((ae.closest('.it-card')||ae.closest('.cb-card')||ae.closest('.px')) && ae.tagName==='INPUT' && ae.type==='text') || ae.closest('.req-form') || (ae.closest('#vif-insp') && /INPUT|SELECT/.test(ae.tagName)))) return;
   const ms=[...S.moviles].filter(m=>!m.fueraServicio).sort(numSort);
   if(!S.inspMovil || !ms.some(m=>m.id===S.inspMovil)){
     const asg=ms.filter(m=>inspShiftInfo(m.id).a);
@@ -4353,7 +4380,10 @@ function renderInsp(){
   }
   const pts=S.puntos.filter(p=>p.cuadrante===cuad).sort((x,y)=>(x.orden||0)-(y.orden||0));
   const mine=S.pfReg.filter(r=>r.movilId===m.id && s && r.turnoFecha===s.fecha && r.turno===s.turno);
-  const ptIds=new Set(pts.map(p=>p.id)), abierto=mine.find(r=>!r.finMs && ptIds.has(r.puntoId));
+  // puntos extra (operativos u otros lugares fuera de la lista): se ven como un punto más, pero no cuentan para el cumplimiento
+  const extras=[...new Map(mine.filter(r=>r.extra).map(r=>[r.puntoId,{id:r.puntoId, direccion:r.punto, extra:true, tipoExtra:r.tipoExtra||''}])).values()];
+  const ptsAll=[...pts, ...extras];
+  const ptIds=new Set(ptsAll.map(p=>p.id)), abierto=mine.find(r=>!r.finMs && ptIds.has(r.puntoId));
   const hechosAll=new Set(mine.filter(r=>r.finMs).map(r=>r.puntoId)), hechos=new Set(pts.filter(p=>hechosAll.has(p.id)).map(p=>p.id));
   const cKey = s ? `${m.id}_${s.fecha}_${s.turno}` : '', cerrado = S.pfCierre.find(x=>x.id===cKey);
   root.innerHTML=colaBanner()+`<div class="insp-card insp-top">
@@ -4363,7 +4393,7 @@ function renderInsp(){
     ${dpV}${vifInspHtml(a)}${cambioBanner}${itRec}${cbInspHtml(m,a,s)}
     <div class="insp-card"><div class="pf-h"><h2 style="color:${PF_COL[cuad]}">${cuad}${fun==='Mixta'?' <span class="muted" style="font-size:13px;font-weight:500">(función Mixta)</span>':''}</h2><span class="tt-n">${hechos.size} de ${pts.length} realizados</span></div>
       <div class="bar" style="margin:6px 0 10px"><span style="width:${pts.length?hechos.size/pts.length*100:0}%;background:${PF_COL[cuad]}"></span></div>
-      ${pts.length?pts.map((p,i)=>{
+      ${ptsAll.length?ptsAll.map((p,i)=>{
         const enCurso=abierto && abierto.puntoId===p.id, vis=mine.filter(r=>r.puntoId===p.id && r.finMs);
         const done=vis.length>0;
         let act;
@@ -4380,10 +4410,11 @@ function renderInsp(){
                 : `<button class="link anular-link" data-act="i-anular" data-id="${abierto.id}">Me equivoqué de punto</button>`;
               return reqInspHtml({...abierto, cuad}) + btnFoto + `<button class="btn primary insp-big" data-act="i-fin" data-id="${abierto.id}" ${listo?'':'disabled'}>Terminé el punto</button>` + anular + `${listo?'':'<span class="note" style="text-align:center">Toma la foto para poder terminar el punto.</span>'}`; })()}</div>`;
         else if(abierto) act=`<span class="note">Termina primero el punto en curso.</span>`;
-        else act=`<button class="btn ${done?'':'out'} insp-big" data-act="i-ini" data-id="${p.id}">${done?'Registrar otra visita':'Llegué al punto'}</button>`;
-        return `<div class="insp-pt${done?' done':''}${enCurso?' open':''}"><div class="insp-ph"><span class="pf-num" style="background:${PF_COL[cuad]}">${done?'✓':i+1}</span><div class="pf-body"><b>${esc(pfTit(p))}</b>
+        else act=p.extra ? '' : `<button class="btn ${done?'':'out'} insp-big" data-act="i-ini" data-id="${p.id}">${done?'Registrar otra visita':'Llegué al punto'}</button>`;
+        return `<div class="insp-pt${done?' done':''}${enCurso?' open':''}${p.extra?' extra':''}"><div class="insp-ph"><span class="pf-num" style="background:${p.extra?'#5b4b8a':PF_COL[cuad]}">${done?'✓':p.extra?'★':i+1}</span><div class="pf-body"><b>${esc(pfTit(p))}</b>${p.extra?`<span class="px-tag">Extra · ${esc(p.tipoExtra||'Operativo')}</span>`:''}
           ${vis.map(r=>`<span class="pf-hoy">✓ ${fmtHora(r.inicioMs)}–${fmtHora(r.finMs)} · ${fmtDur(r.finMs-r.inicioMs)}${r.obs?' · '+esc(r.obs):''}</span>${mapaLink(r.gpsIni,'Ubicación de llegada')}${fotosHtml(r.fotos)}`).join('')}</div></div>${act}</div>`;
       }).join(''):'<p class="note">Este cuadrante aún no tiene puntos fijos cargados.</p>'}
+      ${s && S.canWrite && !cerrado ? pxHtml(abierto) : ''}
       ${s ? `<div class="insp-pt sinpf"><div class="insp-ph"><span class="pf-num sinpf-n">＋</span><div class="pf-body"><b>Requerimiento sin punto fijo</b><span class="note">Algo que viste en el trayecto. No cuenta para el cumplimiento.</span></div></div>
         ${reqInspHtml({id:`sinpf_${m.id}_${s.fecha}_${s.turno}`, sinPunto:true, cuad})}</div>` : ''}
     </div>
@@ -4437,6 +4468,7 @@ $('#insp-root').addEventListener('click', async e=>{
       S.it.abrir=false; toast('Inicio de turno saltado (móvil Prueba).'); }catch(err){ fail(err); b.disabled=false; }
     renderInsp(); return; }
   if(a==='cb-abrir'||a==='cb-cancel'||a==='cb-guardar'){ return cbAccion(a, b); }
+  if(a==='px-abrir'||a==='px-cancel'||a==='px-llegue'){ return pxAccion(a, b); }
   if(a==='i-anular'){ S.inspAnular=b.dataset.id; renderInsp(); return; }
   if(a==='i-anular-no'){ S.inspAnular=null; renderInsp(); return; }
   if(a==='i-anular-si'){ const id=b.dataset.id, reg=S.pfReg.find(r=>r.id===id); b.disabled=true;
