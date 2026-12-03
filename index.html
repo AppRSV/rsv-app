@@ -1032,7 +1032,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='2.1'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='2.2'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1341,8 +1341,15 @@ function copField(id, st, ex){
     ? `<span style="display:flex;gap:6px;flex:2 1 160px"><select id="${id}" aria-label="Copiloto" style="flex:1">${condOptions(st.copiloto,'Elige copiloto…',new Set([...(ex||[]), st.conductor].filter(Boolean)))}</select><button class="btn small" data-act="cop-x" title="Quitar copiloto" aria-label="Quitar copiloto">×</button></span>`
     : `<button class="btn small" data-act="cop-add" title="Agregar copiloto" aria-label="Agregar copiloto" style="font-size:16px;line-height:1;padding:6px 11px">+</button>`;
 }
+// el inspector ya cerró ese turno en la app (cierre de puntos fijos / km final)
+const cierreInsp = (movilId, s) => { if(!s) return false; const k=`${movilId}_${s.fecha}_${s.turno}`; return (S.pfCierre||[]).some(c=>c.id===k) || (S.it.list||[]).some(x=>x.id===k && x.finMs); };
 function cardShift(m, shifts){
   shifts=shifts||activeShifts();
+  const r0=cardShift0(m, shifts); if(!r0 || !cierreInsp(m.id, r0)) return r0;
+  // si ese turno ya lo cerró el inspector y empezó uno más nuevo, el móvil pasa al turno nuevo
+  const lat=shifts.filter(x=>x.ini>r0.ini); return lat.length ? lat[lat.length-1] : r0;
+}
+function cardShift0(m, shifts){
   // si el móvil sigue con la tripulación de un turno (en calle o en base sin fin de turno), se muestra ese turno hasta que la central marque su fin
   const r=openMap()[m.id] || lastClosed(m.id);
   if(r && r.turno){ const s=shifts.find(x=>x.turno===r.turno && x.fecha===r.turnoFecha); if(s && asigFor(m.id,s) && (!r.entradaMs || !esFinTurno(r.motivoEntrada))) return s; }
@@ -1544,18 +1551,19 @@ function condOptions(sel, ph, ex){
   return `<option value="">${ph||'Elige inspector…'}</option>`+cs.map(c=>`<option value="${esc(c.nombre)}" ${c.nombre===sel?'selected':''}>${esc(c.nombre)}</option>`).join('');
 }
 function salidaForm(m, shifts){
-  const f=S.form, overlap=false;
-  const sel=cardShift(m, shifts);
+  const now=Date.now(), act=(shifts||[]).filter(x=>x.ini<=now && now<x.fin), overlap=act.length>1;
+  const f=S.form; if(!f.turnoKey || !act.some(x=>x.key===f.turnoKey)) f.turnoKey=(cardShift(m, shifts)||{}).key;
+  const sel=act.find(x=>x.key===f.turnoKey) || cardShift(m, shifts);
   const a=sel?asigFor(m.id,sel):null;
-  const turnoPick = overlap ? `<div class="form-group"><span class="fixed-time" style="font-weight:600">¿A qué turno corresponde?</span>${shifts.map(s=>{
+  const turnoPick = overlap ? `<div class="form-group"><span class="fixed-time" style="font-weight:600">¿A qué turno corresponde?</span>${act.map(s=>{
       const as=asigFor(m.id,s);
-      return `<label class="radio"><input type="radio" name="ff-turno" value="${s.key}" ${f.turnoKey===s.key?'checked':''}> ${s.nombre} (${s.horas}) · ${as?esc(as.conductor):'sin inspector'}</label>`;
+      return `<label class="radio"><input type="radio" name="ff-turno" value="${s.key}" ${f.turnoKey===s.key?'checked':''}> ${s.nombre} (${s.horas}) · ${as?esc(as.conductor)+(cierreInsp(m.id,s)?' <span class="muted">(ya cerró su turno)</span>':''):'sin inspector'}</label>`;
     }).join('')}</div>` : '';
   const condField = sel && !a ? `<label>Inspector del ${sel.nombre.toLowerCase()}<span style="display:flex;gap:6px;flex-wrap:wrap"><select id="ff-cond" style="flex:2 1 160px">${condOptions(f.conductor,'',busyNames(sel,m.id))}</select>${copField('ff-cop', f, busyNames(sel,m.id))}</span></label><label>Función en el turno<select id="ff-fun">${funOptions(f.funcion)}</select></label><label>Kilometraje del vehículo<input type="text" id="ff-km" inputmode="numeric" autocomplete="off" placeholder="Ej. 45230" value="${esc(f.km||'')}"></label>${usaCargo(m)?cargoFields('ff', f, m)+(f.showCop?copCargoFields('ff', f, m):''):''}<p class="note">Inspector, kilometraje y cargo quedan registrados para todo el turno.</p>` : '';
   const condShow = sel && a ? `<div class="fixed-time">Inspector: <b style="font-family:var(--f-body);font-weight:600">${esc(duo(a.conductor,a.copiloto))}</b></div>` : '';
   return `<div class="form">
     <div class="fixed-time">Hora de salida: <b class="now-time">${fmtHora(Date.now())}</b> · se registra al confirmar</div>
-    ${condShow}${condField}
+    ${turnoPick}${condShow}${condField}
     <label>Observación (opcional)<textarea id="ff-obs" rows="2" placeholder="Ej. patrullaje C-78, requerimiento *4202">${esc(f.obs)}</textarea></label>
     <div class="row">
       <button class="btn" data-act="cancel">Cancelar</button>
@@ -4430,6 +4438,8 @@ function inspShiftInfo(movilId){
   if(pend) return {a:asg(pend), s:pend};
   const sh=activeShifts(); let a=null, s=null;
   sh.forEach(x=>{ const z=asigFor(movilId,x); if(z){ a=z; s=x; } });
+  // si ese turno ya está cerrado y empezó uno más nuevo, se muestra el nuevo (aunque aún no tenga inspector)
+  if(s && cerr(s)){ const lat=sh.filter(x=>x.ini>s.ini); if(lat.length){ s=lat[lat.length-1]; a=asigFor(movilId,s)||null; } }
   return {a, s: s || sh[sh.length-1]};
 }
 function renderInsp(){
@@ -6386,7 +6396,7 @@ function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSeman
   if(S.isOwner) S.db.doc('accesos/telefonos').onSnapshot(d=>{ S.tels=d.exists?(d.data().lista||[]):[]; renderTels(); }, ()=>{});
   S.db.collection('centralistas').onSnapshot(s=>{ S.centralistas=s.docs.map(d=>({id:d.id,...d.data()})); renderAjustes(); renderCentral(); }, ()=>{});
   S.db.collection('puntos').onSnapshot(s=>{ S.puntos=s.docs.map(d=>({id:d.id,...d.data()})); renderPuntos(); renderInsp(); }, ()=>{});
-  S.db.collection('pfCierre').where('ms','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfCierreSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfCierre=aplicarCola('pfCierre',S.pfCierreSrv); renderInsp(); }, ()=>{});
+  S.db.collection('pfCierre').where('ms','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfCierreSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfCierre=aplicarCola('pfCierre',S.pfCierreSrv); renderInsp(); try{ renderTablero(); }catch(_){} }, ()=>{});
   setTimeout(vaciarCola, 3000);
   S.db.collection('reqs').orderBy('ms','desc').limit(500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} }, ()=>{});
   rucoSubscribe(); plCfgSubscribe(); itSubscribe(); dpSubscribe();
