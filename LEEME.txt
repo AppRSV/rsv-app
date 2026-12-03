@@ -1,11 +1,28 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.7
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 1.8
 ================================================
-Cómo actualizar: GitHub → rsv-app → Add file → Upload files → arrastra TODOS estos archivos
-(descomprimidos) → Commit changes. Espera 1-2 minutos y recarga. No hay que hacer nada en Supabase.
+Cómo actualizar:
+1. GitHub → rsv-app → Add file → Upload files → arrastra TODOS estos archivos (descomprimidos)
+   → Commit changes. Espera 1-2 minutos y recarga.
+2. UNA SOLA VEZ, en Supabase: SQL Editor → New query → pega el contenido de
+   supabase_borrar_cuentas.sql → Run. (Solo se necesita para el botón "Borrar" de Cuentas.)
+
+En la pantalla de ingreso, abajo, debe decir "versión 1.8".
 
 Novedades:
-- Planilla central: en RSV se agregan las subcategorías "Patrullaje preventivo" y "Punto fijo".
-- Teléfono del inspector: botón "Operativo / punto extra" para registrar un lugar fuera de los puntos
-  fijos (con foto). Queda en la hoja de ruta y la bitácora; no cuenta para el cumplimiento.
-
-En la pantalla de ingreso, abajo, debe decir "versión 1.7".
+- Envíos sin señal: si la sesión vence, la app la renueva y reintenta. Ya no se borra ningún
+  registro pendiente; si el servidor rechaza uno, queda guardado en el teléfono con un aviso
+  rojo y el botón "Reintentar envío".
+- Si los datos no cargan, aparece una franja roja arriba ("Reintentando… No vuelvas a registrar
+  lo que ya hiciste") en vez de mostrar la lista vacía.
+- Inicio de turno en 2 pasos: (1) fotos del móvil, documentos, botiquín y revisión;
+  (2) kilometraje inicial, combustible y foto del panel.
+- Cierre de turno: después de "Cierre de puntos" se pide kilometraje final (no puede ser menor
+  que el inicial), combustible y foto del panel. Luego aparece la pantalla final con el logo de
+  la RSV y un solo botón "Cerrar app", que cierra la sesión.
+  El km final queda en el cierre, en la ficha del inicio de turno y en la bitácora del vehículo.
+- Departamentos (Espacios Públicos, Inspección, GRD): botón "Nuevo requerimiento" para enviar
+  requerimientos a la central, indicando la dirección municipal que corresponde. La central lo
+  ve como nuevo y lo deriva con el botón "Derivar a [dirección]". El departamento ve el estado
+  y la respuesta en "Enviados".
+- Cuentas: botón "Borrar" para eliminar una cuenta (pide confirmación; tu propia cuenta no se
+  puede borrar). Los registros históricos se mantienen.

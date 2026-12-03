@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=1.7"></script>
+<script src="rsv.js?v=1.8"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -459,6 +459,16 @@ tr.editing td{background:var(--accent-soft)}
 #it-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px}.it-ov{position:absolute;inset:0;background:rgba(30,15,40,.55)}
 .it-dlg{position:relative;background:var(--surface,#fff);border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .it-dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}.it-dat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:4px 0}
+#carga-aviso{position:fixed;left:0;right:0;top:0;z-index:9800;background:#b42318;color:#fff;padding:10px 14px;font:600 14px var(--f-body);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.fall-bar{background:#fde8e6!important;color:#8a1c12!important}
+#fin-pant{position:fixed;inset:0;z-index:99990;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#fin-pant .fin-in{max-width:420px;width:100%;display:grid;gap:14px;justify-items:center;text-align:center;font-family:var(--f-body);color:var(--ink)}
+#fin-pant img{width:190px;height:190px;border-radius:50%;object-fit:cover;box-shadow:0 4px 18px rgba(59,36,72,.25)}
+#fin-pant h2{margin:4px 0 0;font:700 30px var(--f-display);color:var(--deep)}
+#fin-pant p{margin:0;color:var(--muted);font-size:15px}.fin-pend{color:#a8520a!important;font-weight:600}
+#fin-pant .btn{width:100%}
+.dr-card{border-left:5px solid var(--accent)}.dr-card .pf-h h2{margin:0}.dr-f{display:grid;gap:8px;margin-top:8px}.dr-f label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}.dr-f .op-fl{display:flex;gap:8px;flex-wrap:wrap}.dr-f .op-fl label{flex:1 1 180px}
+.dr-l{display:grid;gap:6px;margin-top:8px}.dr-r{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
 .it-novbox{background:#fff3d6;color:#6b4500;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13.5px}
 .it-hist{display:flex;flex-wrap:wrap;gap:6px}.it-hist button{border:1px solid var(--line);background:var(--surface,#fff);border-radius:8px;padding:5px 9px;font-size:12.5px;cursor:pointer}.it-hist button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .dp-alertas{display:grid;gap:6px;margin:0 0 12px}.dp-al{background:#fdf1f0;border:1px solid #e8b3ad;border-left:6px solid;border-radius:10px;padding:9px 12px;color:#7a1810;font-size:14px}
@@ -3835,20 +3845,73 @@ const itFotosDe = num => esMoto(num) ? IT_FOTOS.filter(x=>x[0]!=='interior') : I
 const itFalta = d => itFotosDe((d||{}).movil).filter(([k])=>!(((d||{}).fotos||{})[k]||[]).length);
 function itSubscribe(){ if(S.it.sub||!S.db) return; S.it.sub=true;
   S.db.collection('inicioTurno').where('creadoMs','>=',Date.now()-4*86400000).onSnapshot(sn=>{ S.it.list=sn.docs.map(d=>({id:d.id,...d.data()})); try{ renderInsp(); }catch(_){} try{ renderTablero(); }catch(_){} if(S.it.ver) itModal(); }, ()=>{}); }
+function itFotoBoxH(key, k, l, ids){ const up=S.it.up[key+'|'+k]; return `<div class="it-f${ids.length?' ok':''}">${ids.length?`<a href="${blobUrl(ids[0])}" target="_blank" rel="noopener"><img src="${blobUrl(ids[0])}" alt="${esc(l)}" loading="lazy"></a>`:'<div class="it-ph">📷</div>'}<span>${ids.length?'✓ ':''}${esc(l)}</span>${S.canWrite?`<label class="btn small${ids.length?'':' primary'}"${up?' aria-disabled="true"':''}><input type="file" accept="image/*" data-it-foto="${k}" data-k="${key}" hidden ${up?'disabled':''}>${up?'Subiendo…':ids.length?'Repetir':'Tomar foto'}</label>`:''}</div>`; }
 function itInspHtml(m, a, s){
-  const d=itDe(m.id,s)||{}, F=d.fotos||{}, key=itId(m.id,s), dr=S.it.draft[key]||(S.it.draft[key]={km:d.km!=null?String(d.km):'', comb:d.comb||'', obs:d.obs||'', nov:!!d.novedad, rev:{...(d.rev||{})}});
-  const LF=itFotosDe(m.numero), falta=LF.filter(([k])=>!((F[k]||[]).length)), n=LF.length-falta.length, fotoBox=(k,l,ids)=>{ const up=S.it.up[key+'|'+k]; return `<div class="it-f${ids.length?' ok':''}">${ids.length?`<a href="${blobUrl(ids[0])}" target="_blank" rel="noopener"><img src="${blobUrl(ids[0])}" alt="${esc(l)}" loading="lazy"></a>`:'<div class="it-ph">📷</div>'}<span>${ids.length?'✓ ':''}${esc(l)}</span>${S.canWrite?`<label class="btn small${ids.length?'':' primary'}"${up?' aria-disabled="true"':''}><input type="file" accept="image/*" data-it-foto="${k}" data-k="${key}" hidden ${up?'disabled':''}>${up?'Subiendo…':ids.length?'Repetir':'Tomar foto'}</label>`:''}</div>`; };
-  return `<div class="insp-card it-card"><h2>Inicio de turno</h2><p class="note" style="margin-top:0">Antes de partir toma las fotos del móvil, los documentos y el botiquín. Al terminar se habilitan los puntos fijos.</p>
-    <div class="pf-h"><span class="tt-n">${n} de ${LF.length} fotos</span></div><div class="bar" style="margin:4px 0 8px"><span style="width:${n/LF.length*100}%;background:#0aac23"></span></div>
-    ${IT_GRUPOS.map(([g,t])=>`<h3 class="it-g">${g==='movil'&&esMoto(m.numero)?'Moto':t}</h3><div class="it-grid">${LF.filter(x=>x[2]===g).map(([k,l])=>fotoBox(k,l,F[k]||[])).join('')}</div>`).join('')}
-    ${revHtml(key, dr)}
-    <div class="op-fl" style="margin-top:8px"><label>Kilometraje<input type="text" inputmode="numeric" id="it-km" data-k="${key}" value="${esc(dr.km)}" placeholder="Ej.: 51830"></label>
+  const d=itDe(m.id,s)||{}, F=d.fotos||{}, key=itId(m.id,s), dr=S.it.draft[key]||(S.it.draft[key]={km:d.km!=null?String(d.km):'', comb:d.comb||'', obs:d.obs||'', nov:!!d.novedad, rev:{...(d.rev||{})}, paso:1});
+  const LF=itFotosDe(m.numero), L1=LF.filter(x=>x[2]!=='tab'), falta=L1.filter(([k])=>!((F[k]||[]).length)), n=L1.length-falta.length, fotoBox=(k,l,ids)=>itFotoBoxH(key,k,l,ids);
+  if(dr.paso===2){
+    const tieneP=!!(F.tablero||[]).length || !S.assets;
+    return `<div class="insp-card it-card"><h2>Inicio de turno · Kilometraje</h2><p class="note" style="margin-top:0">Paso 2 de 2. Anota el kilometraje y el combustible con que recibes el vehículo y toma la foto del panel.</p>
+    <div class="it-grid">${fotoBox('tablero','Panel del vehículo (km y combustible)',F.tablero||[])}</div>
+    <div class="op-fl" style="margin-top:8px"><label>Kilometraje inicial<input type="text" inputmode="numeric" id="it-km" data-k="${key}" value="${esc(dr.km)}" placeholder="Ej.: 51830"></label>
       <label>Combustible<select id="it-comb" data-k="${key}"><option value="">Elige…</option>${IT_COMB.map(c=>`<option ${dr.comb===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
+    ${S.canWrite?`<button class="btn primary insp-big" data-act="it-listo" data-k="${key}" ${tieneP?'':'disabled'}>Listo, comenzar turno</button>${tieneP?'':'<span class="note" style="text-align:center">Toma la foto del panel para poder comenzar.</span>'}`:''}
+    <button class="btn insp-big" data-act="it-paso" data-p="1" data-k="${key}">← Volver a las fotos</button>
+  </div>`;
+  }
+  return `<div class="insp-card it-card"><h2>Inicio de turno</h2><p class="note" style="margin-top:0">Paso 1 de 2. Toma las fotos del móvil, los documentos y el botiquín, y revisa el vehículo. Después se pide el kilometraje.</p>
+    <div class="pf-h"><span class="tt-n">${n} de ${L1.length} fotos</span></div><div class="bar" style="margin:4px 0 8px"><span style="width:${n/L1.length*100}%;background:#0aac23"></span></div>
+    ${IT_GRUPOS.filter(([g])=>g!=='tab').map(([g,t])=>`<h3 class="it-g">${g==='movil'&&esMoto(m.numero)?'Moto':t}</h3><div class="it-grid">${L1.filter(x=>x[2]===g).map(([k,l])=>fotoBox(k,l,F[k]||[])).join('')}</div>`).join('')}
+    ${revHtml(key, dr)}
     <label class="it-nov"><input type="checkbox" id="it-nov" data-k="${key}" ${dr.nov?'checked':''}> Hay daños o falta algo (móvil, documentos o botiquín)</label>
     ${dr.nov?`<textarea id="it-obs" data-k="${key}" rows="2" placeholder="Describe el daño o lo que falta (obligatorio)">${esc(dr.obs)}</textarea><div class="it-grid">${fotoBox('dano','Foto del daño (opcional)',F.dano||[])}</div>`:''}
     ${S.canWrite&&esMovPrueba(m)?`<button class="btn insp-big prueba-btn" data-act="it-saltar" data-k="${key}">⏭ Saltar inicio de turno (solo móvil Prueba)</button>`:''}
-    ${S.canWrite?`<button class="btn primary insp-big" data-act="it-listo" data-k="${key}" ${falta.length?'disabled':''}>Listo, comenzar turno</button>${falta.length?`<span class="note" style="text-align:center">Faltan ${falta.length} foto${falta.length===1?'':'s'}: ${falta.map(x=>x[1].toLowerCase()).join(', ')}.</span>`:''}`:''}
+    ${S.canWrite?`<button class="btn primary insp-big" data-act="it-paso" data-p="2" data-k="${key}" ${falta.length?'disabled':''}>Siguiente: kilometraje y panel →</button>${falta.length?`<span class="note" style="text-align:center">Faltan ${falta.length} foto${falta.length===1?'':'s'}: ${falta.map(x=>x[1].toLowerCase()).join(', ')}.</span>`:''}`:''}
   </div>`;
+}
+/* ---------- v1.8: cierre de turno con kilometraje final y pantalla de término ---------- */
+S.fin=null;
+function finInspHtml(){
+  const f=S.fin, key=f.k, d=S.it.list.find(x=>x.id===key)||{}, F=d.fotos||{}, tieneP=!!(F.panelFin||[]).length || !S.assets;
+  return `<div class="insp-card it-card"><h2>Cierre de turno · Kilometraje</h2>
+    <p class="note" style="margin-top:0">Último paso. Anota el kilometraje y el combustible con que dejas el vehículo y toma la foto del panel.${d.km!=null?` Al inicio del turno marcaba <b>${fmtKm(d.km)} km</b>.`:''}</p>
+    <div class="it-grid">${itFotoBoxH(key,'panelFin','Panel del vehículo al cierre',F.panelFin||[])}</div>
+    <div class="op-fl" style="margin-top:8px"><label>Kilometraje final<input type="text" inputmode="numeric" id="fin-km" value="${esc(f.km)}" placeholder="Ej.: 51912"></label>
+      <label>Combustible<select id="fin-comb"><option value="">Elige…</option>${IT_COMB.map(c=>`<option ${f.comb===c?'selected':''}>${c}</option>`).join('')}</select></label></div>
+    <button class="btn primary insp-big" data-act="fin-ok" ${tieneP?'':'disabled'}>Finalizar turno</button>${tieneP?'':'<span class="note" style="text-align:center">Toma la foto del panel para poder finalizar.</span>'}
+    <button class="btn insp-big" data-act="fin-volver">← Volver a los puntos fijos</button></div>`;
+}
+$('#insp-root').addEventListener('input', e=>{ if(S.fin && e.target.id==='fin-km') S.fin.km=e.target.value; });
+$('#insp-root').addEventListener('change', e=>{ if(S.fin && e.target.id==='fin-comb'){ S.fin.comb=e.target.value; e.target.blur(); } });
+async function finOk(b){
+  const f=S.fin; if(!f) return; const m=S.moviles.find(x=>x.id===f.movilId), d=S.it.list.find(x=>x.id===f.k);
+  const km=parseKm(f.km);
+  if(km==null) return toast('Escribe el kilometraje final.', true);
+  if(d && d.km!=null && km<d.km) return toast(`El kilometraje final no puede ser menor que el del inicio del turno (${fmtKm(d.km)} km).`, true);
+  if(!f.comb) return toast('Elige el nivel de combustible.', true);
+  if(S.assets && !((d&&d.fotos||{}).panelFin||[]).length) return toast('Toma la foto del panel.', true);
+  b.disabled=true; const now=Date.now();
+  try{ const r=await escribir('set', 'pfCierre/'+f.k, {...f.P, ms:now, kmFin:km, combFin:f.comb, ...(d&&d.km!=null?{kmIni:d.km, kmRecorridos:km-d.km}:{})});
+    try{ if(d){ await S.db.doc('inicioTurno/'+f.k).update({kmFin:km, combFin:f.comb, finMs:now}); Object.assign(d,{kmFin:km, combFin:f.comb, finMs:now}); } }catch(_){}
+    try{ if(m) saveLastKm(m,km); }catch(_){}
+    S.fin=null; finPantalla(f.P.pct, r==='cola'); }
+  catch(err){ fail(err); b.disabled=false; }
+}
+function finPantalla(pct, pend){
+  let o=document.getElementById('fin-pant'); if(!o){ o=document.createElement('div'); o.id='fin-pant'; document.body.appendChild(o); }
+  const logo=(document.querySelector('.band img.rsv')||{}).src||'', real=!!window.RSV_SALIR;
+  o.innerHTML=`<div class="fin-in">${logo?`<img src="${logo}" alt="Red de Seguridad Vecinal">`:''}<h2>Turno finalizado</h2>
+    <p>${pct>=100?'Completaste el 100% de los puntos fijos.':`Cerraste con ${pct}% de los puntos fijos.`} Gracias por tu trabajo.</p>
+    ${pend?'<p class="fin-pend">Hay envíos esperando señal. Antes de cerrar, busca señal para que se envíen.</p>':''}
+    <button class="btn primary insp-big" id="fin-salir">${real?'Cerrar app':'Cerrar (prueba)'}</button></div>`;
+  window.scrollTo(0,0);
+  o.querySelector('#fin-salir').onclick=async ev=>{
+    const bt=ev.currentTarget; bt.disabled=true;
+    if(S.cola.length){ await vaciarCola(); if(S.cola.length && !o.dataset.force){ o.dataset.force='1'; bt.disabled=false; return toast('Aún hay envíos pendientes por falta de señal. Busca señal y vuelve a tocar; si tocas de nuevo se cierra igual y se enviarán al volver a entrar.', true); } }
+    try{ localStorage.removeItem('cm-insp-movil'); }catch(_){}
+    if(real){ try{ await window.RSV_SALIR(); }catch(_){ location.reload(); } return; }
+    o.remove(); if(!S.inspFijo) S.inspMovil=''; renderInsp(); window.scrollTo(0,0);
+  };
 }
 // línea en la tarjeta del tablero
 function itLinea(m, s, a){
@@ -3864,7 +3927,7 @@ function itModal(){
   if(!box){ box=document.createElement('div'); box.id='it-modal'; document.body.appendChild(box); }
   const F=d.fotos||{}, H=S.it.hist && S.it.hist.movilId===d.movilId ? S.it.hist.L : null;
   box.innerHTML=`<div class="it-ov" data-it-cerrar="1"></div><div class="it-dlg" role="dialog" aria-label="Inicio de turno"><div class="it-dh"><div><b>Inicio de turno · ${esc(lbl(d.movil||''))}</b><div class="muted" style="font-size:13px">${esc(d.turnoNombre||d.turno||'')} · ${d.turnoFecha?ddmm(d.turnoFecha):''} · ${esc(duo(d.inspector||'',d.copiloto||''))}${d.listoMs?' · listo '+fmtHora(d.listoMs):' · incompleto'}</div></div><button class="btn small" data-it-cerrar="1">Cerrar</button></div>
-    <div class="it-dat"><span>Kilometraje: <b>${d.km!=null?fmtKm(d.km):'—'}</b></span><span>Combustible: <b>${esc(d.comb||'—')}</b></span></div>
+    <div class="it-dat"><span>Kilometraje: <b>${d.km!=null?fmtKm(d.km):'—'}</b></span><span>Combustible: <b>${esc(d.comb||'—')}</b></span>${d.kmFin!=null?`<span>Km al cierre: <b>${fmtKm(d.kmFin)}</b>${d.km!=null?` (${fmtKm(d.kmFin-d.km)} km recorridos)`:''}</span><span>Combustible al cierre: <b>${esc(d.combFin||'—')}</b></span>`:''}${(F.panelFin||[]).length?`<span><a href="${blobUrl(F.panelFin[0])}" target="_blank" rel="noopener">Foto del panel al cierre</a></span>`:''}</div>
     ${d.novedad?`<div class="it-novbox">⚠ <b>Daño o faltante:</b> ${esc(d.obs||'')}${S.isOwner&&S.canWrite?(d.fallaId?` <span class="muted">· ya está en Mantención</span>`:` <button class="btn small" data-it-falla="${d.id}">Pasar a Mantención</button>`):''}</div>`:''}
     ${IT_GRUPOS.map(([g,t])=>`<h3 class="it-g">${t}</h3><div class="it-grid">${itFotosDe(d.movil).filter(x=>x[2]===g).map(([k,l])=>{ const ids=F[k]||[]; return `<div class="it-f${ids.length?' ok':''}">${ids.length?`<a href="${blobUrl(ids[0])}" target="_blank" rel="noopener"><img src="${blobUrl(ids[0])}" alt="${esc(l)}" loading="lazy"></a>`:'<div class="it-ph">—</div>'}<span>${esc(l)}</span></div>`; }).join('')}</div>`).join('')}
     ${(F.dano||[]).length?`<h3 class="it-g">Daño informado</h3><div class="it-grid"><div class="it-f ok"><a href="${blobUrl(F.dano[0])}" target="_blank" rel="noopener"><img src="${blobUrl(F.dano[0])}" alt="Daño"></a></div></div>`:''}
@@ -3979,7 +4042,7 @@ function btArmar(D, a){
   // km de llegada: el registrado al fin de turno, o el de salida del turno siguiente del mismo móvil
   const ordT=['T1','T2','T3'], i=ordT.indexOf(a.turno), sigA=i<2 ? D.as.find(x=>x.movilId===a.movilId && x.turno===ordT[i+1]) : D.asSig.find(x=>x.movilId===a.movilId && x.turno==='T1');
   const ent=(D.ent||{})[a.id]||{};
-  const kmS=a.kmInicio ?? (it&&it.km) ?? null, kmL=ent.kmFin ?? a.kmFin ?? (sigA&&sigA.kmInicio) ?? null;
+  const kmS=a.kmInicio ?? (it&&it.km) ?? null, kmL=ent.kmFin ?? a.kmFin ?? (it&&it.kmFin) ?? (sigA&&sigA.kmInicio) ?? null;
   const viajes=regs.map(r=>{ const fin=r.entradaMs||Date.now(); const pts=[...new Set(pfs.filter(p=>p.inicioMs>=r.salidaMs && p.inicioMs<=fin).map(p=>p.punto))], rq=dps.filter(d=>(d.enviadoMs||0)<=fin && (d.finMs||d.enviadoMs)>=r.salidaMs).map(d=>d.dir+(d.nro?' (req. '+d.nro+')':''));
     const dest=[a.funcion||r.funcion||'', ...rq, ...pts.slice(0,4)].filter(Boolean).join(' · ')+(pts.length>4?` y ${pts.length-4} puntos más`:'');
     return {usuario:duo(r.conductor||a.conductor, r.copiloto||a.copiloto||''), destino:dest||'Patrullaje', hs:r.salidaMs, hl:r.entradaMs, motivo:r.motivoEntrada||''}; });
@@ -4369,6 +4432,7 @@ function renderInsp(){
     root.innerHTML=colaBanner()+topCard+dpV+vifInspHtml(a)+cambioBanner+itInspHtml(m,a,s);
     return;
   }
+  if(S.fin && S.fin.movilId===m.id){ root.innerHTML=colaBanner()+topCard+finInspHtml(); return; }
   if(!cuad){
     root.innerHTML=`<div class="insp-card insp-top">
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
@@ -4455,6 +4519,9 @@ $('#insp-root').addEventListener('input', e=>{ if(e.target.id==='i-cierre-obs') 
 $('#insp-root').addEventListener('input', e=>{ if(e.target.id && e.target.id.startsWith('i-obs-')) S.inspObs[e.target.id.slice(6)]=e.target.value; });
 $('#insp-root').addEventListener('click', async e=>{
   const b=e.target.closest('button[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='it-paso'){ const dr=S.it.draft[b.dataset.k]; if(dr){ if(b.dataset.p==='2' && dr.nov && (dr.obs||'').trim().length<4) return toast('Describe el daño o lo que falta.', true); dr.paso=+b.dataset.p; } renderInsp(); window.scrollTo(0,0); return; }
+  if(a==='fin-ok'){ return finOk(b); }
+  if(a==='fin-volver'){ S.fin=null; renderInsp(); return; }
   if(a==='it-listo'){ return itListo(b.dataset.k, b); }
   if(a==='dp-rec'||a==='dp-lugar'||a==='dp-fin'||a==='dp-no-ok'){ return dpAccion(a, b.dataset.id, b); }
   if(a==='dp-no'){ S.dpNo=b.dataset.id; renderInsp(); return; }
@@ -4478,6 +4545,7 @@ $('#insp-root').addEventListener('click', async e=>{
       await S.db.doc('pfReg/'+id).delete(); delete S.inspObs[id]; S.inspAnular=null; toast('Llegada anulada. Elige el punto correcto.'); }
     catch(err){ fail(err, 'No se pudo anular. Revisa la señal e inténtalo de nuevo.'); b.disabled=false; }
     return; }
+  if(a==='i-fall'){ S.cola.push(...S.colaFall.map(({err,fallMs,...x})=>x)); S.colaFall=[]; guardarFall(); guardarCola(); toast('Reintentando envíos…'); await vaciarCola(); if(!S.cola.length && !S.colaFall.length) toast('Todo enviado.'); renderInsp(); return; }
   if(a==='i-cola'){ toast('Reintentando envíos…'); await vaciarCola(); if(!S.cola.length) toast('Todo enviado.'); return; }
   if(a==='r-nuevo'){ S.reqForm={regId:b.dataset.id, cuad:b.dataset.q||'', origen:'vecinal', tipoReq:'', subReq:'', det:'', nom:'', tel:''}; renderInsp(); return; }
   if(a==='r-orig' && S.reqForm){ S.reqForm.origen=b.dataset.o; document.activeElement?.blur?.(); renderInsp(); return; }
@@ -4517,9 +4585,9 @@ $('#insp-root').addEventListener('click', async e=>{
     const ta=$('#i-cierre-obs'), obs=(ta?ta.value:(S.inspCierreObs[b.dataset.k]||'')).trim();
     if(pct<100 && obs.length<5){ toast('Escribe por qué no se completaron todos los puntos.', true); if(ta) ta.focus(); return; }
     b.disabled=true;
-    try{ await escribir('set', 'pfCierre/'+b.dataset.k, {movilId:m.id, movil:String(m.numero), inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s.turno, turnoNombre:s.nombre, turnoFecha:s.fecha, cuadrante:b.dataset.q, programados:tot, realizados:hec, pct, obs, ms:Date.now(), ...(C.cambios?{tramos:C.det}:{})});
-      delete S.inspCierreObs[b.dataset.k]; toast(pct>=100?'Turno cerrado: 100% de los puntos.':`Turno cerrado con ${pct}% de los puntos.`); }
-    catch(err){ fail(err); b.disabled=false; }
+    // v1.8: antes de cerrar se pide el kilometraje final y la foto del panel (pantalla aparte)
+    S.fin={k:b.dataset.k, movilId:m.id, km:'', comb:'', P:{movilId:m.id, movil:String(m.numero), inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s.turno, turnoNombre:s.nombre, turnoFecha:s.fecha, cuadrante:b.dataset.q, programados:tot, realizados:hec, pct, obs, ...(C.cambios?{tramos:C.det}:{})}};
+    delete S.inspCierreObs[b.dataset.k]; renderInsp(); window.scrollTo(0,0);
   }
   if(a==='i-fin'){
     const id=b.dataset.id, obs=(S.inspObs[id]||'').trim(), reg=S.pfReg.find(r=>r.id===id);
@@ -4534,6 +4602,12 @@ const nuevoId = () => 'c'+Date.now().toString(36)+Math.random().toString(36).sli
 S.cola=(()=>{ try{ return JSON.parse(localStorage.getItem('cm-cola')||'[]'); }catch(_){ return []; } })();
 const guardarCola = () => { try{ localStorage.setItem('cm-cola', JSON.stringify(S.cola)); }catch(_){} };
 const errPermanente = e => e && /permission|invalid_argument|not_found|quota/i.test(String(e.code||''));
+// v1.8: una sesión vencida no es un error definitivo: se renueva la sesión y se reintenta
+const errSesion = e => e && /unauthenticated|jwt|expired|permission/i.test(String(e.code||'')+' '+String(e.message||''));
+async function renovarSesion(){ try{ if(window.RSV_REFRESH) await window.RSV_REFRESH(); }catch(_){} }
+// envíos que el servidor rechazó: nunca se borran, quedan guardados aparte para reintentar
+S.colaFall=(()=>{ try{ return JSON.parse(localStorage.getItem('cm-cola-fall')||'[]'); }catch(_){ return []; } })();
+const guardarFall = () => { try{ localStorage.setItem('cm-cola-fall', JSON.stringify(S.colaFall)); }catch(_){} };
 function aplicarCola(col, docs){
   const out=new Map(docs.map(d=>[d.id,{...d}]));
   S.cola.filter(x=>x.path.startsWith(col+'/')).forEach(x=>{ const id=x.path.slice(col.length+1), cur=out.get(id);
@@ -4543,16 +4617,24 @@ function aplicarCola(col, docs){
   return [...out.values()];
 }
 async function escribir(op, path, data, base){
-  try{ const ref=S.db.doc(path); if(op==='set') await ref.set(data); else await ref.update(data); return 'ok'; }
-  catch(err){ if(errPermanente(err)) throw err;
+  const ir = async () => { const ref=S.db.doc(path); if(op==='set') await ref.set(data); else await ref.update(data); };
+  try{ await ir(); return 'ok'; }
+  catch(err){
+    if(errSesion(err)){ await renovarSesion(); try{ await ir(); return 'ok'; }catch(e2){ err=e2; } }
+    if(errPermanente(err) && !errSesion(err)) throw err;
+    // sin señal o sesión vencida: queda guardado en el teléfono y se envía solo
     S.cola.push({op, path, data, base:base||null, ms:Date.now()}); guardarCola(); refrescarCola(); return 'cola'; }
 }
 let colaBusy=false;
 async function vaciarCola(){
   if(colaBusy || !S.db || !S.cola.length) return; colaBusy=true;
+  let renovada=false;
   while(S.cola.length){ const x=S.cola[0];
     try{ const ref=S.db.doc(x.path); if(x.op==='set') await ref.set(x.data); else await ref.update(x.data); S.cola.shift(); guardarCola(); }
-    catch(err){ if(errPermanente(err)){ S.cola.shift(); guardarCola(); continue; } break; } }
+    catch(err){
+      if(errSesion(err) && !renovada){ renovada=true; await renovarSesion(); continue; }
+      if(errPermanente(err)){ S.cola.shift(); guardarCola(); S.colaFall.push({...x, err:String(err.message||err.code||''), fallMs:Date.now()}); guardarFall(); continue; }
+      break; } }
   colaBusy=false; refrescarCola();
 }
 function refrescarCola(){
@@ -4563,7 +4645,20 @@ function refrescarCola(){
 }
 setInterval(vaciarCola, 20000);
 window.addEventListener('online', ()=>vaciarCola());
-const colaBanner = () => S.cola.length ? `<div class="cola-bar">⏳ <b>${S.cola.length} envío${S.cola.length===1?'':'s'} pendiente${S.cola.length===1?'':'s'}</b> por falta de señal. Quedan guardados en este teléfono y se envían solos al volver la señal. <button class="btn small" data-act="i-cola">Reintentar ahora</button></div>` : '';
+const fallBanner = () => S.colaFall.length ? `<div class="cola-bar fall-bar">⚠ <b>${S.colaFall.length} envío${S.colaFall.length===1?'':'s'} no se pudo${S.colaFall.length===1?'':'ieron'} enviar.</b> Sigue${S.colaFall.length===1?'':'n'} guardado${S.colaFall.length===1?'':'s'} en este teléfono. Toca reintentar; si vuelve a fallar, avisa a la central. <button class="btn small" data-act="i-fall">Reintentar envío</button></div>` : '';
+const colaBanner = () => fallBanner() + colaBanner0();
+const colaBanner0 = () => S.cola.length ? `<div class="cola-bar">⏳ <b>${S.cola.length} envío${S.cola.length===1?'':'s'} pendiente${S.cola.length===1?'':'s'}</b> por falta de señal. Quedan guardados en este teléfono y se envían solos al volver la señal. <button class="btn small" data-act="i-cola">Reintentar ahora</button></div>` : '';
+
+/* ---------- aviso de carga: si el servidor no responde, se avisa en vez de mostrar la lista vacía ---------- */
+S.cargaFallan=new Set();
+function cargaAviso(){
+  let el=document.getElementById('carga-aviso'); const mal=S.cargaFallan.size>0 && navigator.onLine!==false || navigator.onLine===false;
+  if(!mal){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='carga-aviso'; document.body.appendChild(el); }
+  el.textContent = navigator.onLine===false ? '⚠ Sin internet. Lo que registres queda guardado en el teléfono y se envía solo al volver la señal.' : '⚠ No se pudieron cargar los datos del servidor. Reintentando… No vuelvas a registrar lo que ya hiciste.';
+}
+window.addEventListener('rsv-carga', e=>{ const d=e.detail||{}; if(d.ok) S.cargaFallan.delete(d.col); else S.cargaFallan.add(d.col); cargaAviso(); });
+window.addEventListener('online', cargaAviso); window.addEventListener('offline', cargaAviso);
 
 /* ---------- folio que no se repite: MMDD-HHMM-móvil ---------- */
 function nuevoFolio(movil){
@@ -4600,7 +4695,7 @@ function avisarNuevos(){
 }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) avisarNuevos(); });
 
-const origenTxt = r => r.origen==='oirs' ? `OIRS · folio ${r.folioOirs||''}${r.plazoOirs?' · '+oirsCont(r.plazoOirs, depResuelto(r)?(r.deptoResMs||r.cierreMs||Date.now()):null)[1].toLowerCase():''}` : r.origen==='central' ? 'Central · '+(r.via||'teléfono') : r.origen==='vecinal' ? 'Vecinal' : 'Interno';
+const origenTxt = r => r.origen==='oirs' ? `OIRS · folio ${r.folioOirs||''}${r.plazoOirs?' · '+oirsCont(r.plazoOirs, depResuelto(r)?(r.deptoResMs||r.cierreMs||Date.now()):null)[1].toLowerCase():''}` : r.origen==='depto' ? 'Desde '+((DEPTOS.find(d=>d.nombre===r.deptoOrigen)||{}).corto||r.deptoOrigen||'departamento') : r.origen==='central' ? 'Central · '+(r.via||'teléfono') : r.origen==='vecinal' ? 'Vecinal' : 'Interno';
 const origenCls = r => r.origen==='oirs' ? 't-violet' : r.origen==='central' ? 't-soft' : r.origen==='vecinal' ? 't-bad' : 't-blue';
 /* ---------- requerimientos de la calle (prueba) ---------- */
 const reqEst = r => r.estado==='cerrado' ? '<span class="tag t-ok">Cerrado</span>' : r.estado==='derivado' ? '<span class="tag t-warn">Derivado</span>' : r.devolMs ? '<span class="tag t-bad">Devuelto a la central</span>' : '<span class="tag t-bad">Sin derivar</span>';
@@ -4662,14 +4757,14 @@ function renderReqs(){
   box.hidden=false;
   const nuevos=R.filter(r=>r.estado==='nuevo').sort((a,b)=>a.ms-b.ms), der=R.filter(r=>r.estado==='derivado').sort((a,b)=>a.ms-b.ms), cer=R.filter(r=>r.estado==='cerrado').sort((a,b)=>b.cierreMs-a.cierreMs);
   const prom=cer.length?cer.reduce((a,r)=>a+(r.cierreMs-r.ms),0)/cer.length:0, act=S.canWrite;
-  const quien=r=>`${esc(lbl(r.movil))} · ${esc(duo(r.insp,r.cop))}`;
+  const quien=r=>r.origen==='depto' ? `Enviado por ${esc(r.deptoOrigen||'departamento')}` : `${esc(lbl(r.movil))} · ${esc(duo(r.insp,r.cop))}`;
   const card=r=>`<div class="req-alert ${r.origen}"><div class="req-h"><span class="tag ${origenCls(r)}">${esc(origenTxt(r))}</span>${nroTag(r)}<b>${esc(r.tipo)}</b><span class="muted">${nroDe(r)?'':'Folio '+r.folio+' · '}${fmtHora(r.ms)} · hace <span class="dur" data-since="${r.ms}">${fmtDur(Date.now()-r.ms)}</span></span></div>
     ${devuelto(r)?`<div class="devol-tag"><span class="tag t-bad">Devuelto</span> ${fFH(r.devolMs)} · ${devolTxt(ultDevol(r))}</div>`:''}
     <div>${esc(r.det)}</div>
     ${sugReq(r)&&S.reqSel[r.id]==null?`<div class="req-sug">Sugerido: <b>${esc(sugReq(r))}</b> (${devuelto(r)&&ultDevol(r).sug?'lo sugirió '+esc(ultDevol(r).unidad):'por la categoría '+esc(r.tipoReq)})</div>`:''}
-    <div class="req-meta">📍 ${esc(r.dir||'—')}${r.sinPunto?' <span class="tag t-soft">sin punto fijo</span>':''} · ${quien(r)}${r.nom||r.tel?` · Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}`:''}</div>
+    ${r.origen==='depto'&&r.dirSug?`<div class="req-sug">Dirección municipal que indicó el departamento: <b>${esc(r.dirSug)}</b></div>`:''}<div class="req-meta">📍 ${esc(r.dir||'—')}${r.sinPunto?' <span class="tag t-soft">sin punto fijo</span>':''} · ${quien(r)}${r.nom||r.tel?` · Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}`:''}</div>
     ${act?`<div class="req-acts"><select data-req="${r.id}">${(()=>{ const v=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); return `<option value="">Derivar a…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}`; })()}</select>
-      <button class="btn small primary" data-act="rq-derivar" data-id="${r.id}">Derivar</button><button class="btn small" data-act="rq-rsv" data-id="${r.id}">Resuelto por RSV</button>${S.isOwner?`<button class="btn small" data-act="rq-pl" data-id="${r.id}">Abrir en planilla</button>`:''}</div>`:''}</div>`;
+      ${r.origen==='depto'&&r.dirSug?`<button class="btn small primary" data-act="rq-dirsug" data-id="${r.id}">Derivar a ${esc(r.dirSug)}</button>`:''}<button class="btn small primary" data-act="rq-derivar" data-id="${r.id}">Derivar</button><button class="btn small" data-act="rq-rsv" data-id="${r.id}">Resuelto por RSV</button>${S.isOwner?`<button class="btn small" data-act="rq-pl" data-id="${r.id}">Abrir en planilla</button>`:''}</div>`:''}</div>`;
   box.innerHTML=`<div class="req-panel"><div class="pf-h"><h2>Requerimientos de la calle</h2>
  <span class="tt-n"><b>${nuevos.length}</b> sin derivar${nuevos.filter(devuelto).length?` (<b class="col-over">${nuevos.filter(devuelto).length}</b> devueltos)`:''} · <b>${der.length}</b> derivados · <b>${cer.length}</b> cerrados${cer.length?` · promedio ${fmtDur(prom)}`:''}</span></div>
     ${nuevos.map(card).join('')}
@@ -4688,10 +4783,11 @@ document.addEventListener('click', async e=>{
   let upd=null;
   if(a==='rq-derivar'){ const u=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); if(!u) return toast('Elige a qué unidad derivar.', true); upd={estado:'derivado', unidad:u, derivMs:now, derivPor:cen, ...(deptoDe(u)?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{}), ...(r.devolMs?{devolMs:null}:{})};
     if(r.plId) try{ await S.db.doc('planilla/'+r.plId).update({derivUnidad:u, derivMs:now, devueltoMs:null}); }catch(_){} }
+  if(a==='rq-dirsug' && r.dirSug){ upd={estado:'derivado', unidad:r.deptoOrigen, derivMs:now, derivPor:cen, deptoEstado:'proceso', deptoProcMs:now, dirs:[...(r.dirs||[]), {dir:r.dirSug, memo:'', ms:now, por:cen||'Central RSV'}], ...(r.devolMs?{devolMs:null}:{})}; }
   if(a==='rq-rsv') upd={estado:'cerrado', unidad:'Seguridad Pública (RSV)', derivMs:now, cierreMs:now, cierrePor:cen};
   if(a==='rq-cerrar') upd={estado:'cerrado', cierreMs:now, cierrePor:cen};
   if(!upd) return; b.disabled=true;
-  try{ await S.db.doc('reqs/'+r.id).update(upd); delete S.reqSel[r.id]; toast(`Folio ${r.folio} ${upd.estado==='cerrado'?'cerrado':'derivado a '+upd.unidad}.`); }catch(err){ fail(err); b.disabled=false; }
+  try{ await S.db.doc('reqs/'+r.id).update(upd); delete S.reqSel[r.id]; toast(`Folio ${r.folio} ${upd.estado==='cerrado'?'cerrado':'derivado a '+(a==='rq-dirsug'?r.dirSug:upd.unidad)}.`); }catch(err){ fail(err); b.disabled=false; }
 });
 /* ---------- devolución de requerimientos a la central ---------- */
 const DEVOL_MOT=['No corresponde a nuestro departamento','Corresponde a otra unidad','Falta información para gestionarlo','Otro'];
@@ -4751,6 +4847,48 @@ function depHist(r){
   if(r.cierreMs) H.push([r.cierreMs, r.verif&&r.verif.estado==='ok' ? 'Cerrado: confirmado en terreno por RSV' : `Resuelto${r.deptoNota?': '+esc(r.deptoNota):''}`]);
   return `<ol class="dep-hist">${H.filter(h=>h[0]).sort((a,b)=>a[0]-b[0]).map(([ms,t])=>`<li><span class="mono">${fFH(ms)}</span><span>${t}</span></li>`).join('')}</ol>`;
 }
+/* ---------- v1.8: requerimientos que los departamentos envían a la central ---------- */
+S.depReq=null;
+function depReqHtml(){
+  if(!S.canWrite || !(S.miDepto || S.isOwner)) return '';
+  const lim=Date.now()-30*86400000, mios=(S.reqs||[]).filter(r=>r.origen==='depto' && (S.isOwner || r.deptoOrigen===S.miDepto.nombre) && (r.estado!=='cerrado' || (r.cierreMs||r.ms)>=lim)).sort((a,b)=>b.ms-a.ms);
+  const est=r=> r._pend?'<span class="tag t-warn">Pendiente de envío</span>' : r.estado==='nuevo' ? '<span class="tag t-bad">En la central, sin derivar</span>' : depResuelto(r) ? '<span class="tag t-ok">Resuelto</span>' : (r.dirs||[]).length ? `<span class="tag t-warn">Derivado a ${esc((r.dirs||[]).slice(-1)[0].dir)}</span>` : `<span class="tag t-warn">Derivado a ${esc(r.unidad||'')}</span>`;
+  const resp=r=>{ const x=(r.dirs||[]).filter(y=>y.respMs).slice(-1)[0]; return r.deptoNota||x ? `<div class="muted" style="flex-basis:100%">Respuesta: ${esc(r.deptoNota||(x.dir+': '+x.resp))}</div>` : ''; };
+  const lista = mios.length ? `<div class="dr-l"><div class="dep-sub">Enviados (últimos 30 días)</div>${mios.map(r=>`<div class="dr-r"><span class="mono">${esc(nroDe(r)||String(r.folio||''))}</span><b>${esc(r.tipo||'')}</b><span>${esc(r.dir||'')}</span>${S.isOwner?`<span class="muted">${esc(r.deptoOrigen||'')}</span>`:''}${est(r)}<span class="muted">${fFH(r.ms)}</span>${resp(r)}</div>`).join('')}</div>` : '';
+  const f=S.depReq;
+  if(!f) return `<div class="insp-card dr-card"><div class="pf-h"><h2>Requerimientos a la central</h2><button class="btn primary" data-dr="abrir">＋ Nuevo requerimiento</button></div>
+    <p class="note" style="margin:4px 0 0">Ingresa aquí lo que debe ir a otra dirección municipal. Llega a la central, que le asigna el N° y lo deriva.</p>${lista}</div>`;
+  const subs=PL_REQ[f.tipo]||[];
+  return `<div class="insp-card dr-card"><h2>Nuevo requerimiento a la central</h2><div class="dr-f">
+    ${S.miDepto?'':`<label>Departamento que lo envía<select id="drq-depto"><option value="">Elige…</option>${DEPTOS.map(d=>`<option ${f.depto===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</select></label>`}
+    <div class="op-fl"><label>Tipo de requerimiento<select id="drq-tipo"><option value="">Elige…</option>${Object.keys(PL_REQ).map(t=>`<option ${f.tipo===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+      ${subs.length?`<label>Sub-categoría<select id="drq-sub"><option value="">Elige…</option>${subs.map(t=>`<option ${f.sub===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:''}</div>
+    <label>Detalle<textarea id="drq-det" rows="3" placeholder="Qué pasa y qué se necesita">${esc(f.det||'')}</textarea></label>
+    <label>Dirección o referencia<input type="text" id="drq-dir" value="${esc(f.dir||'')}" placeholder="Ej.: Santa Rosa con Ossa"></label>
+    <div class="op-fl"><label>Vecino (opcional)<input type="text" id="drq-nom" value="${esc(f.nom||'')}"></label><label>Teléfono (opcional)<input type="text" inputmode="tel" id="drq-tel" value="${esc(f.tel||'')}"></label></div>
+    <div class="op-fl"><label>Dirección municipal a la que corresponde<select id="drq-dsug"><option value="">Elige…</option>${DIRS_MUNI.map(x=>`<option ${f.dsug===x?'selected':''}>${x}</option>`).join('')}<option value="_otra" ${f.dsug==='_otra'?'selected':''}>Otra…</option></select></label>
+      ${f.dsug==='_otra'?`<label>¿Cuál?<input type="text" id="drq-dotra" value="${esc(f.dotra||'')}" placeholder="Nombre de la dirección"></label>`:''}</div>
+    <div class="req-acts"><button class="btn primary" data-dr="enviar">Enviar a la central</button><button class="btn" data-dr="cancelar">Cancelar</button></div></div>${lista}</div>`;
+}
+document.addEventListener('input', e=>{ const id=e.target.id||''; if(!S.depReq || !id.startsWith('drq-')) return; const k=id.slice(4); if(['det','dir','nom','tel','dotra'].includes(k)) S.depReq[k]=e.target.value; });
+document.addEventListener('change', e=>{ const id=e.target.id||''; if(!S.depReq || !id.startsWith('drq-')) return; const k=id.slice(4); if(['depto','tipo','sub','dsug'].includes(k)){ S.depReq[k]=e.target.value; if(k==='tipo') S.depReq.sub=''; e.target.blur(); renderDeptos(); } });
+document.addEventListener('click', async e=>{
+  const b=e.target.closest && e.target.closest('[data-dr]'); if(!b) return; const a=b.dataset.dr;
+  if(a==='abrir'){ S.depReq={}; return renderDeptos(); }
+  if(a==='cancelar'){ S.depReq=null; return renderDeptos(); }
+  if(a!=='enviar' || !S.depReq) return; const f=S.depReq, d=S.miDepto||DEPTOS.find(x=>x.nombre===f.depto);
+  if(!d) return toast('Elige el departamento que lo envía.', true);
+  if(!f.tipo) return toast('Elige el tipo de requerimiento.', true);
+  if((PL_REQ[f.tipo]||[]).length && !f.sub) return toast('Elige la sub-categoría.', true);
+  if((f.det||'').trim().length<5) return toast('Escribe el detalle del requerimiento.', true);
+  if((f.dir||'').trim().length<3) return toast('Escribe la dirección o una referencia.', true);
+  const dsug=f.dsug==='_otra'?(f.dotra||'').trim():(f.dsug||'');
+  if(!dsug) return toast('Indica a qué dirección municipal corresponde.', true);
+  const now=Date.now(), doc={folio:nuevoFolio('D'), ms:now, origen:'depto', deptoOrigen:d.nombre, tipoReq:f.tipo, subReq:f.sub||'', tipo:f.sub||f.tipo, det:f.det.trim(), dir:f.dir.trim(), nom:(f.nom||'').trim(), tel:(f.tel||'').trim(), dirSug:dsug, estado:'nuevo', unidad:'', enviadoPor:S.miEmail||(S.isOwner?'Coordinación RSV':d.corto)};
+  b.disabled=true;
+  try{ const r=await escribir('set', 'reqs/'+nuevoId(), doc); S.depReq=null; toast(r==='cola'?'Sin señal: quedó guardado y se enviará solo.':`Enviado a la central · folio ${doc.folio}`); renderDeptos(); }
+  catch(err){ fail(err); b.disabled=false; }
+});
 function depGestHtml(r){
   const puede = S.canWrite && (S.isOwner || (S.miDepto && r.unidad===S.miDepto.nombre)), dd=S.depDir[r.id]||{};
   const pend=dirsPend(r);
@@ -4901,7 +5039,7 @@ function renderDeptos(){
   const intro=$('#dep-intro'); if(intro) intro.textContent = S.miDepto ? `Requerimientos derivados a ${S.miDepto.nombre}. Toca "Gestionar" para derivarlos a otra dirección, registrar respuestas y cerrarlos.` : 'Requerimientos de la calle derivados a cada departamento de la Dirección de Seguridad Pública.';
   const ae=document.activeElement; if(ae && ae.closest && ae.closest('#dep-root') && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
   const R=(S.reqs||[]); opSubscribe();
-  root.innerHTML=DL.map(d=>{
+  root.innerHTML=depReqHtml()+DL.map(d=>{
     const L=R.filter(r=>r.unidad===d.nombre), res=L.filter(depResuelto).sort((a,b)=>(b.cierreMs||0)-(a.cierreMs||0)), act=L.filter(r=>!depResuelto(r)).sort((a,b)=>(a.derivMs||a.ms)-(b.derivMs||b.ms));
     const esp=act.filter(r=>dirsPend(r).length), proc=act.filter(r=>!dirsPend(r).length && r.deptoEstado==='proceso'), pend=act.length-esp.length-proc.length;
     const tRes=res.filter(r=>r.deptoResMs||r.cierreMs), prom=tRes.length?tRes.reduce((a,r)=>a+((r.deptoResMs||r.cierreMs)-(r.derivMs||r.ms)),0)/tRes.length:0;
