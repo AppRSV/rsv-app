@@ -1032,6 +1032,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
+try{ if(window.RSV_APP) window.RSV_APP.version='2.1'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1118,7 +1119,7 @@ setInterval(tick,1000); setInterval(tickDur,30000); tick();
 function showTab(name){
   if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
   $('#view-insp').hidden=true;
-  const perm = S.isOwner ? null : S.rol==='vif' ? ['vif'] : S.rol==='insp_func' ? ['inspdep','oirs'] : (S.rol==='oirs'||S.rol==='esp_func'||S.rol==='grd_func') ? ['oirs'] : S.miDepto ? (S.miDepto.id==='insp'?['deptos','inspdep','oirs']:['deptos','oirs']) : S.miPrg ? ['programas'] : (S.rol==='bitacoras' ? ['bitacoras'] : S.rol==='combustible' ? ['combustible'] : S.rol==='directora' ? ['tablero','semana','planilla','deptos','programas','oirs'] : S.rol==='jefatura' ? ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas'] : S.rol==='supervisor' ? ['tablero','reqs','historial'] : ['tablero','reqs','planilla']);
+  const perm = S.isOwner ? null : [...new Set((S.roles||[S.rol]).flatMap(permDe))];
   if(perm && !perm.includes(name)) name=perm[0];
   $('nav.tabs').hidden = !!perm && perm.length<2;
   if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
@@ -1140,7 +1141,7 @@ function showTab(name){
   if(name==='ajustes'){ try{ renderAsigDia(); }catch(_){} }
   if(name==='turnos' && S.isOwner){ if(!S.tu.unsub) tuSubscribe(); else renderTurnos(); }
   if(name==='planilla' && verPlanilla()){ if(!S.pl.unsub) plSubscribe(); renderPlanilla(); }
-  if(name==='puntos' && (S.isOwner||S.rol==='jefatura')){ renderPuntos(); renderCumpl(); if(!S.cum.cargando) cargarCumpl(); }
+  if(name==='puntos' && (S.isOwner||tieneRol('jefatura'))){ renderPuntos(); renderCumpl(); if(!S.cum.cargando) cargarCumpl(); }
 }
 function renderTels(){
   const ul=$('#list-tels'), sel=$('#new-tel-movil'); if(!ul) return;
@@ -1151,7 +1152,9 @@ function renderTels(){
   const P=S.perfiles||{}, quien=uid=>{ const p=P[uid]||{}; return p.email||p.name||'Cuenta sin nombre'; };
   ul.innerHTML=(L.length?L.map((t,i)=>{ const m=S.moviles.find(x=>x.id===t.movilId);
     const rol=t.rol||'telefono', rtxt={telefono:'Teléfono de móvil · '+(m?esc(lbl(m.numero)):'elige el móvil al entrar'), jefatura:'Jefatura · solo lectura', directora:'Directora · tablero, resumen, planilla, departamentos, programas y OIRS', bitacoras:'Encargada de bitácoras · solo bitácoras', combustible:'Encargada de combustible · solo cargas de combustible', supervisor:'Supervisor · tablero e historial', ...Object.fromEntries(DEPTOS.map(d=>[d.rol, d.nombre+' · solo su departamento'])), ...Object.fromEntries(PROGRAMAS.map(d=>[d.rol, d.nombre+' · solo sus derivaciones'])), vif:'Visitas VIF · solo visitas de apoyo del Centro de la Mujer', insp_func:'Funcionario de Inspección · bitácora, tareas y sus OIRS', esp_func:'Funcionario de Espacios Públicos · sus OIRS', grd_func:'Funcionario de GRD · sus OIRS', oirs:'Encargada OIRS · registra y deriva OIRS'}[rol] || rol;
-    return `<li><span><b>${esc(t.email||quien(t.uid))}</b><br><span class="muted" style="font-size:12px">${rtxt}</span></span><button class="xbtn" data-tel-del="${i}" title="Quitar">×</button></li>`; }).join(''):'<li class="muted">Sin cuentas con rol asignado. Las demás cuentas son Central.</li>')
+    const masOpen=S.telMas===i;
+    return `<li><span><b>${esc(t.email||quien(t.uid))}</b><br><span class="muted" style="font-size:12px">${rtxt}</span></span><span>${rol!=='telefono'&&!masOpen?`<button class="xbtn" data-tel-mas="${i}" title="Agregar otro rol a esta cuenta" style="font-size:12px">+ rol</button>`:''}<button class="xbtn" data-tel-del="${i}" title="Quitar este rol">×</button></span>
+      ${masOpen?`<div class="tel-act"><select data-tel-masrol="${i}">${ROL_OPTS().replace(/<option value="telefono"[^>]*>[^<]*<\/option>/,'')}</select><button class="btn small primary" data-tel-masok="${i}">Agregar rol</button><button class="btn small" data-tel-masno="1">Cancelar</button></div>`:''}</li>`; }).join(''):'<li class="muted">Sin cuentas con rol asignado. Las demás cuentas son Central.</li>')
     + (()=>{ const ya=new Set(L.map(t=>t.uid).filter(Boolean)), lim=Date.now()-30*86400000;
         const vs=(S.vistos||[]).filter(v=>!ya.has(v.id) && v.ms>=lim);
         if(!vs.length) return '';
@@ -1164,18 +1167,48 @@ document.addEventListener('submit', async e=>{
   if(e.target.id!=='f-tel') return; e.preventDefault();
   const mail=$('#new-tel-mail').value.trim().toLowerCase(), rol=($('#new-tel-rol')||{}).value||'telefono', mov=rol==='telefono'?$('#new-tel-movil').value:'';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return toast('Escribe un correo válido.', true);
-  const L=(S.tels||[]).filter(x=>x.email!==mail); L.push({email:mail, rol, movilId:mov}); await guardarTels(L);
-  $('#new-tel-mail').value=''; toast('Cuenta agregada: '+mail);
+  const prev=(S.tels||[]).filter(x=>x.email===mail);
+  if(prev.some(x=>(x.rol||'telefono')===rol && rol!=='telefono')) return toast('Esa cuenta ya tiene ese rol.', true);
+  // un teléfono de móvil no se combina con otros roles; los demás roles se suman
+  const L=(S.tels||[]).filter(x=>x.email!==mail || (rol!=='telefono' && (x.rol||'telefono')!=='telefono')); L.push({email:mail, rol, movilId:mov}); await guardarTels(L);
+  $('#new-tel-mail').value=''; toast(prev.length && rol!=='telefono' ? 'Rol agregado a '+mail+' (ahora tiene '+(L.filter(x=>x.email===mail).length)+' roles).' : 'Cuenta agregada: '+mail);
 });
 document.addEventListener('click', async e=>{
+  const mb=e.target.closest && e.target.closest('[data-tel-mas],[data-tel-masok],[data-tel-masno]');
+  if(mb){ if(mb.dataset.telMasno){ S.telMas=null; return renderTels(); } if(mb.dataset.telMas!=null){ S.telMas=+mb.dataset.telMas; return renderTels(); }
+    const i=+mb.dataset.telMasok, t=(S.tels||[])[i], rs=document.querySelector(`select[data-tel-masrol="${i}"]`), rol=rs&&rs.value; if(!t||!rol) return;
+    const misma=x=>(t.email&&x.email===t.email)||(t.uid&&x.uid===t.uid); if((S.tels||[]).some(x=>misma(x)&&x.rol===rol)) return toast('Esa cuenta ya tiene ese rol.', true);
+    const L=[...(S.tels||[]), {...(t.email?{email:t.email}:{uid:t.uid}), rol, movilId:''}]; S.telMas=null; await guardarTels(L); toast('Rol agregado. Que recargue la app en esa cuenta.'); return; }
   const ad=e.target.closest && e.target.closest('button[data-tel-add]');
   if(ad){ const uid=ad.dataset.telAdd, sel=document.querySelector(`select[data-tel-mov="${uid}"]`), rs=document.querySelector(`select[data-tel-rol="${uid}"]`), rol=rs?rs.value:'telefono', L=(S.tels||[]).filter(x=>x.uid!==uid); L.push({uid, rol, movilId:rol==='telefono'&&sel?sel.value:''}); await guardarTels(L); toast('Rol asignado. Que recargue la app en esa cuenta.'); return; }
   const b=e.target.closest && e.target.closest('button[data-tel-del]'); if(!b) return;
   const L=[...(S.tels||[])]; const t=L.splice(+b.dataset.telDel,1)[0]; await guardarTels(L); toast('Teléfono quitado: '+(t&&t.email||''));
 });
+// varios roles por cuenta: la persona ve la suma de las pestañas de sus roles
+const tieneRol = r => (S.roles||[S.rol]).includes(r);
+const ROL_LECTURA=['jefatura','directora'];
+function permDe(r){ const dep=DEPTOS.find(d=>d.rol===r), prg=PROGRAMAS.find(d=>d.rol===r);
+  if(r==='vif') return ['vif']; if(r==='insp_func') return ['inspdep','oirs']; if(['oirs','esp_func','grd_func'].includes(r)) return ['oirs'];
+  if(dep) return dep.id==='insp'?['deptos','inspdep','oirs']:['deptos','oirs']; if(prg) return ['programas'];
+  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible'];
+  if(r==='directora') return ['tablero','semana','planilla','deptos','programas','oirs'];
+  if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas'];
+  if(r==='supervisor') return ['tablero','reqs','historial'];
+  return ['tablero','reqs','planilla']; }
 function aplicarRol(){
-  const t=(S.tels||[]).find(x=>(S.miId && x.uid===S.miId) || (S.miEmail && x.email && String(x.email).toLowerCase()===S.miEmail));
-  S.rol = t ? (t.rol||'telefono') : 'central';
+  const mios=(S.tels||[]).filter(x=>(S.miId && x.uid===S.miId) || (S.miEmail && x.email && String(x.email).toLowerCase()===S.miEmail));
+  let roles=[...new Set(mios.map(x=>x.rol||'telefono'))]; if(roles.includes('telefono')) roles=['telefono'];
+  const t=mios.find(x=>(x.rol||'telefono')===roles[0]) || null;
+  S.roles = roles.length ? roles : ['central'];
+  S.rol = S.roles[0];
+  if(S.roles.length>1){ // combinación de roles
+    S.miDepto=DEPTOS.find(d=>S.roles.includes(d.rol))||null; S.miPrg=PROGRAMAS.find(d=>S.roles.includes(d.rol))||null;
+    document.body.classList.add('rol-depto');
+    if(S.roles.every(r=>ROL_LECTURA.includes(r))) setTimeout(()=>{ try{ setReadOnly(); }catch(_){} }, 0);
+    try{ if(S.roles.some(r=>['oirs','esp_func','grd_func','insp_func','directora','jefatura'].includes(r)) || S.miDepto) oirsSubscribe(); if(S.roles.includes('vif')) vifSubscribe(); if(S.roles.includes('insp_func')||(S.miDepto&&S.miDepto.id==='insp')) insSubscribe(); }catch(_){}
+    const perm=[...new Set(S.roles.flatMap(permDe))]; let tab='tablero'; try{ tab=localStorage.getItem('cm-tab')||perm[0]; }catch(_){ tab=perm[0]; }
+    try{ showTab(perm.includes(tab)?tab:perm[0]); }catch(_){}
+    return; }
   if(S.rol==='bitacoras' || S.rol==='combustible'){ document.body.classList.add('rol-depto'); try{ showTab(S.rol); }catch(_){} return; }
   if(S.rol==='directora'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Dirección: solo lectura. En OIRS puedes indicar a qué unidad va cada una.'; }catch(_){} }, 0); try{ oirsSubscribe(); showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
   if(S.rol==='jefatura'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Jefatura: solo lectura.'; }catch(_){} }, 0); try{ showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
@@ -1204,7 +1237,7 @@ function renderVerComo(){
 }
 function verComo(rol){
   const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol==='esp_func'?'funcionario de Espacios Públicos':rol==='grd_func'?'funcionario de GRD':rol==='oirs'?'encargada OIRS':rol==='directora'?'directora':rol==='bitacoras'?'encargada de bitácoras':rol==='combustible'?'encargada de combustible':rol);
-  S.preview=rol; S.isOwner=false; S.rol=rol; S.miDepto=DEPTOS.find(d=>d.rol===rol)||null; S.miPrg=PROGRAMAS.find(d=>d.rol===rol)||null; S.miId=S.miId||'coordinacion-vista-previa';
+  S.preview=rol; S.isOwner=false; S.rol=rol; S.roles=[rol]; S.miDepto=DEPTOS.find(d=>d.rol===rol)||null; S.miPrg=PROGRAMAS.find(d=>d.rol===rol)||null; S.miId=S.miId||'coordinacion-vista-previa';
   document.body.classList.add('rol-depto');
   const bar=$('#prev-bar'); bar.hidden=false; bar.innerHTML=`👁 Estás viendo la app como <b>${esc(nom)}</b>. Lo que hagas aquí se guarda de verdad. <button class="btn small" id="prev-salir">Volver a mi vista</button>`;
   $('#prev-salir').addEventListener('click',()=>location.reload());
@@ -1229,8 +1262,8 @@ const PROGRAMAS=[{id:'lazos',rol:'prg_lazos',nombre:'Programa Lazos',corto:'Lazo
   {id:'ec',rol:'prg_ec',nombre:'Programa Estamos Contigo',corto:'Estamos Contigo',col:'#4a87c6',desc:'Apoyo a víctimas de delitos.'}];
 const prgDe = u => PROGRAMAS.find(p=>p.nombre===u);
 const deptoDe = u => DEPTOS.find(d=>d.nombre===u);
-const verPlanilla = () => S.isOwner || S.rol==='directora' || (!S.modoInsp && !S.rolInsp && S.rol==='central');
-const verDeptos = () => S.isOwner || S.rol==='jefatura' || S.rol==='directora' || !!S.miDepto;
+const verPlanilla = () => S.isOwner || tieneRol('directora') || (!S.modoInsp && !S.rolInsp && tieneRol('central'));
+const verDeptos = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miDepto;
 /* ---------- retiros de Espacios Públicos: datos del ruco y programación de operativos ---------- */
 const ESP_CAT='Espacios Públicos y Convivencia Barrial', RUCO='Retiro de rucos';
 const esRetiro = r => /^Retiro/.test(r.subReq||r.tipo||'') && (r.tipoReq===ESP_CAT || r.unidad===DEPTOS[0].nombre);
@@ -1288,7 +1321,7 @@ function opSubscribe(){ if(S.opSub || !S.db || !verDeptos()) return; S.opSub=tru
 const opDe = r => r.opId ? S.ops.find(o=>o.id===r.opId && o.estado==='programado') : null;
 const opFH = o => { const d=new Date(o.ms); return `${d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')} ${ddmm(o.fecha)} · ${o.hora}`; };
 const opPuede = () => S.canWrite && (S.isOwner || (S.miDepto && S.miDepto.id==='esp'));
-const verPrg = () => S.isOwner || S.rol==='jefatura' || S.rol==='directora' || !!S.miPrg;
+const verPrg = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miPrg;
 const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['esp_func','Funcionario de Espacios Públicos'],['grd_func','Funcionario de GRD'],['oirs','Encargada OIRS'],['directora','Directora'],['bitacoras','Encargada de bitácoras'],['combustible','Encargada de combustible'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
 S.telRolSel={};
 const PL_DERIV={}; // tipo de requerimiento -> unidad sugerida (configurable desde "Configurar planilla")
@@ -1573,12 +1606,13 @@ function finTardioForm(m, lc){
   if(usaCargo(m) && a && a.cargo){ const it=devItems(a); f.dev=f.dev||{}; it.forEach(x=>{ if(f.dev[x.k]===undefined) f.dev[x.k]=true; });
     const grp=(q,t)=>{ const g=it.filter(x=>x.quien===q); return g.length?`<span class="cargo-t" style="margin-top:4px">${t}</span>`+g.map(x=>`<label class="radio"><input type="checkbox" class="dev-in" data-k="${x.k}" ${f.dev[x.k]?'checked':''}> ${esc(x.label)}</label>`).join(''):''; };
     dev=`<div class="cargo"><span class="cargo-t">Devolución del cargo · desmarca lo que no se entregó</span>${grp('insp','Inspector · '+esc(a.conductor))}${grp('cop','Copiloto · '+esc(a.copiloto||''))}</div>`; }
+  if(f.kmFin==null){ const c=ctUlt(m.id); if(c){ f.kmFin=String(c.km); f.kmIns=c; } }
   const ps=[lc.conductor, lc.copiloto].filter(Boolean); if(esDoble(mot)) f.sigue=f.sigue||(ps.length===1?[ps[0]]:[]);
   return `<div class="form fin-tardio">
     <div class="fixed-time">El turno se cierra a las <b>${fmtHora(lc.entradaMs)}</b>, hora en que entró a la base por <b>${esc(nom||'otro motivo')}</b>.</div>
     ${fins.length>1?`<label>Motivo<select id="ff-motivo">${fins.map(x=>`<option ${x.nombre===mot?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select></label>`:''}
     ${esDoble(mot)?`<div class="doble-pick"><b>¿Quién sigue al siguiente turno?</b>${ps.map(n=>`<label class="radio"><input type="checkbox" class="sigue-in" value="${esc(n)}" ${(f.sigue||[]).includes(n)?'checked':''}> ${esc(n)}</label>`).join('')}</div>`:''}
-    <label>Kilometraje de llegada <span class="muted" style="font-weight:400">(para la bitácora)</span><input type="text" inputmode="numeric" id="ff-kmfin" value="${esc(f.kmFin||'')}" placeholder="Ej.: 51830"></label>
+    <label>Kilometraje de llegada <span class="muted" style="font-weight:400">(para la bitácora)</span><input type="text" inputmode="numeric" id="ff-kmfin" value="${esc(f.kmFin||'')}" placeholder="Ej.: 51830"></label>${f.kmIns&&String(f.kmIns.km)===String(f.kmFin)?`<span class="note">🏁 Informado por el inspector a las ${fmtHora(f.kmIns.ms)}${f.kmIns.foto?` · <a href="${blobUrl(f.kmIns.foto)}" target="_blank" rel="noopener">ver foto del panel</a>`:''}</span>`:''}
     ${dev}
     <label>Observación (opcional)<textarea id="ff-obs" rows="2" placeholder="Ej.: quedó en base por WC hasta el término del turno">${esc(f.obs||'')}</textarea></label>
     <div class="row"><button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="do-fin" data-id="${m.id}" ${S.busy?'disabled':''}>Confirmar fin de turno</button></div></div>`;
@@ -1615,7 +1649,7 @@ function entradaForm(m){
       <label>Motivo del vuelo<select id="ff-dmot"><option value="">Elige…</option>${DRON_MOT.map(x=>`<option ${f.dmot===x?'selected':''}>${x}</option>`).join('')}</select></label>
       <span class="note">Mientras vuela, el móvil figura <b>en aire</b>: no cuenta como tiempo en base.</span></div>`:''}
     ${S.motivos.length?'':'<p class="note">Agrega motivos en la pestaña Flota y inspectores.</p>'}
-    ${esFinTurno(f.motivo)?`<label>Kilometraje de llegada <span class="muted" style="font-weight:400">(para la bitácora)</span><input type="text" inputmode="numeric" id="ff-kmfin" value="${esc(f.kmFin||'')}" placeholder="Ej.: 51830"></label>`:''}
+    ${esFinTurno(f.motivo)?(()=>{ if(f.kmFin==null){ const c=ctUlt(m.id); if(c){ f.kmFin=String(c.km); f.kmIns=c; } } return ''; })():''}${esFinTurno(f.motivo)?`<label>Kilometraje de llegada <span class="muted" style="font-weight:400">(para la bitácora)</span><input type="text" inputmode="numeric" id="ff-kmfin" value="${esc(f.kmFin||'')}" placeholder="Ej.: 51830"></label>${f.kmIns&&String(f.kmIns.km)===String(f.kmFin)?`<span class="note">🏁 Informado por el inspector a las ${fmtHora(f.kmIns.ms)}${f.kmIns.foto?` · <a href="${blobUrl(f.kmIns.foto)}" target="_blank" rel="noopener">ver foto del panel</a>`:''}</span>`:''}`:''}
     ${devolucionFields(m, f)}
     <label>Observación (opcional)<textarea id="ff-obs" rows="2" placeholder="Detalle adicional">${esc(f.obs)}</textarea></label>
     <div class="row">
@@ -3092,7 +3126,7 @@ function cumRango(){
   return [a-2*3600000, b, txt, toDateInput(a), toDateInput(b)];
 }
 async function cargarCumpl(){
-  if(!(S.isOwner||S.rol==='jefatura') || S.cum.cargando) return;
+  if(!(S.isOwner||tieneRol('jefatura')) || S.cum.cargando) return;
   S.cum.cargando=true; S.cum.err=''; renderCumpl();
   try{ const [a,b,,d1,d2]=cumRango(), dentro=r=>{ const d=opD(r); return d>=d1 && d<d2; };
     S.cum.vis=(await leerVisitas(a,b)).filter(r=>dentro(r) && r.cuadrante!==PF_PRUEBA); S.cum.cie=(await leerCierres(a,b+8*3600000)).filter(r=>dentro(r) && r.cuadrante!==PF_PRUEBA);
@@ -3173,7 +3207,7 @@ document.addEventListener('toggle', e=>{ if(e.target.dataset && e.target.hasAttr
 document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#pf-cumpl [data-an-insp]'); if(!b) return; S.cum.insp = S.cum.insp===b.dataset.anInsp ? null : b.dataset.anInsp; renderCumpl(); setTimeout(()=>{ const x=$('#an-insp'); if(x) x.scrollIntoView({behavior:'smooth',block:'start'}); },50); });
 
 function renderCumpl(){
-  const root=$('#pf-cumpl'); if(!root || !(S.isOwner||S.rol==='jefatura')) return;
+  const root=$('#pf-cumpl'); if(!root || !(S.isOwner||tieneRol('jefatura'))) return;
   const [,,txt]=cumRango(), v=S.cum.vis;
   const seg=`<div class="seg" role="group" aria-label="Período">${[['hoy','Hoy'],['7d','7 días'],['mes','Mes']].map(([k,l])=>`<button data-act="cum-r" data-r="${k}" aria-pressed="${S.cum.rango===k}">${l}</button>`).join('')}</div>`;
   let body='';
@@ -3871,6 +3905,8 @@ function itInspHtml(m, a, s){
 }
 /* ---------- v1.8: cierre de turno con kilometraje final y pantalla de término ---------- */
 S.fin=null;
+// último km de cierre informado por el inspector de este móvil (últimas 14 h): prellena el km de llegada de la central
+const ctUlt = movilId => { const d=S.it.list.filter(x=>x.movilId===movilId && x.kmFin!=null && (x.finMs||0)>Date.now()-14*3600000).sort((x,y)=>y.finMs-x.finMs)[0]; return d?{km:d.kmFin, ms:d.finMs, foto:((d.fotos||{}).panelFin||[])[0]||''}:null; };
 function finInspHtml(){
   const f=S.fin, key=f.k, d=S.it.list.find(x=>x.id===key)||{}, F=d.fotos||{}, tieneP=!!(F.panelFin||[]).length || !S.assets;
   return `<div class="insp-card it-card"><h2>Cierre de turno · Kilometraje</h2>
@@ -3917,7 +3953,7 @@ function finPantalla(pct, pend){
 function itLinea(m, s, a){
   if(!a || !s || s.ini>Date.now() || s.fin<Date.now()-2*3600000) return '';
   const d=itDe(m.id,s);
-  if(d && d.listoMs) return `<div class="it-s ok">✓ Inicio de turno ${fmtHora(d.listoMs)}${d.novedad?' · <b class="it-alerta">⚠ informó daño o faltante</b>':''} <button class="xbtn" data-it-ver="${d.id}">ver fotos</button></div>`;
+  if(d && d.listoMs) return `<div class="it-s ok">✓ Inicio de turno ${fmtHora(d.listoMs)}${d.novedad?' · <b class="it-alerta">⚠ informó daño o faltante</b>':''} <button class="xbtn" data-it-ver="${d.id}">ver fotos</button>${d.kmFin!=null?` · 🏁 Cierre ${d.finMs?fmtHora(d.finMs):''} · km ${fmtKm(d.kmFin)}`:''}</div>`;
   return `<div class="it-s bad">⚠ Sin inicio de turno${d?` · ${itFotosDe(d.movil).length-itFalta(d).length} de ${itFotosDe(d.movil).length} fotos`:''}${d?` <button class="xbtn" data-it-ver="${d.id}">ver</button>`:''}</div>`;
 }
 async function itCargarHist(movilId){ try{ const sn=await S.db.collection('inicioTurno').where('movilId','==',movilId).get(); S.it.hist={movilId, L:sn.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.creadoMs||0)-(x.creadoMs||0)).slice(0,20)}; }catch(_){ S.it.hist={movilId, L:[]}; } itModal(); }
@@ -4007,6 +4043,9 @@ const numCL = v => { const t=String(v??'').trim().replace(/\$/g,'').replace(/\s/
 $('#insp-root').addEventListener('input', e=>{ const f=S.cb.form; if(!f) return; const m={'cb-km':'km','cb-lt':'lt','cb-vl':'vl','cb-tot':'tot','cb-vo':'vo'}; if(m[e.target.id]){ f[m[e.target.id]]=e.target.value; if((e.target.id==='cb-lt'||e.target.id==='cb-vl') && !f.totManual){ const l=numCL(f.lt), v=numCL(f.vl); if(l&&v){ f.tot=String(Math.round(l*v)); const t=$('#cb-tot'); if(t) t.value=f.tot; } } if(e.target.id==='cb-tot') f.totManual=true; } });
 $('#insp-root').addEventListener('change', async e=>{ const f=S.cb.form; if(!f) return; if(e.target.id==='cb-tipo') f.tipo=e.target.value;
   if(e.target.id==='cb-foto' && e.target.files[0] && S.assets){ S.cb.up=true; renderInsp(); try{ const blob=await comprimirFoto(e.target.files[0]); const up=await S.assets.upload(blob,{type: blob.type && /^image\/(jpeg|png|webp|gif)$/.test(blob.type) ? blob.type : 'image/jpeg'}); f.foto=up.id; toast('Foto guardada.'); }catch(err){ toast(fotoErrTxt(err), true); } S.cb.up=false; try{ document.activeElement.blur(); }catch(_){} renderInsp(); } });
+$('#insp-root').addEventListener('change', async e=>{
+  if(e.target.id==='r-foto' && e.target.files[0] && S.assets && S.reqForm){ const f=S.reqForm; f.subiendo=true; renderInsp(); try{ const blob=await comprimirFoto(e.target.files[0]); const up=await S.assets.upload(blob,{type: blob.type && /^image\/(jpeg|png|webp|gif)$/.test(blob.type) ? blob.type : 'image/jpeg'}); const ant=f.fotos||[]; f.fotos=[up.id]; for(const id of ant){ try{ await S.assets.delete(id); }catch(_){} } toast('Foto agregada.'); }catch(err){ toast(fotoErrTxt(err), true); } f.subiendo=false; try{ document.activeElement.blur(); }catch(_){} renderInsp(); }
+});
 async function cbAccion(a, b){
   if(a==='cb-abrir'){ S.cb.form={tipo:'Gasolina'}; return renderInsp(); }
   if(a==='cb-cancel'){ S.cb.form=null; return renderInsp(); }
@@ -4021,8 +4060,8 @@ async function cbAccion(a, b){
   renderInsp();
 }
 // ---- roles y vistas
-const verBit = () => S.isOwner || S.rol==='jefatura' || S.rol==='bitacoras';
-const verComb = () => S.isOwner || S.rol==='jefatura' || S.rol==='combustible';
+const verBit = () => S.isOwner || tieneRol('jefatura') || tieneRol('bitacoras');
+const verComb = () => S.isOwner || tieneRol('jefatura') || tieneRol('combustible');
 // ---- datos de un día para las bitácoras
 S.bt={dia:toDateInput(addDays(Date.now(),-1)), cache:{}, movil:'', pend:false, cargando:false, edit:null};
 async function btCargar(dia, force){
@@ -4549,7 +4588,7 @@ $('#insp-root').addEventListener('click', async e=>{
   if(a==='i-cola'){ toast('Reintentando envíos…'); await vaciarCola(); if(!S.cola.length) toast('Todo enviado.'); return; }
   if(a==='r-nuevo'){ S.reqForm={regId:b.dataset.id, cuad:b.dataset.q||'', origen:'vecinal', tipoReq:'', subReq:'', det:'', nom:'', tel:''}; renderInsp(); return; }
   if(a==='r-orig' && S.reqForm){ S.reqForm.origen=b.dataset.o; document.activeElement?.blur?.(); renderInsp(); return; }
-  if(a==='r-cancelar'){ S.reqForm=null; document.activeElement?.blur?.(); renderInsp(); return; }
+  if(a==='r-cancelar'){ for(const id of (S.reqForm&&S.reqForm.fotos)||[]){ try{ S.assets&&S.assets.delete(id); }catch(_){} } S.reqForm=null; document.activeElement?.blur?.(); renderInsp(); return; }
   if(a==='r-enviar'){ const f=S.reqForm; if(!f) return;
     if(!f.tipoReq) return toast('Elige el tipo de requerimiento.', true);
     if((PL_REQ[f.tipoReq]||[]).length && !f.subReq) return toast('Elige la sub-categoría.', true);
@@ -4558,11 +4597,12 @@ $('#insp-root').addEventListener('click', async e=>{
     if(f.subReq===RUCO && !rucosVivos().length) f.ruco={...rucoVal(f.ruco), nuevo:true};
     const sinPF=String(f.regId).startsWith('sinpf_');
     if(sinPF && (f.dirLibre||'').trim().length<4) return toast('Escribe la dirección o una referencia de dónde está.', true);
+    if(f.subiendo) return toast('Espera que termine de subir la foto.', true);
     const reg=S.pfReg.find(r=>r.id===f.regId), m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id);
     const folio=nuevoFolio(m.numero), vec=f.origen==='vecinal';
     b.disabled=true;
     try{ const res=await escribir('set', 'reqs/'+nuevoId(), {folio, ms:Date.now(), origen:f.origen, tipo:f.subReq||f.tipoReq, tipoReq:f.tipoReq, subReq:f.subReq||'', llegadaMs:reg?reg.inicioMs:null, det:f.det.trim(), nom:vec?(f.nom||'').trim():'', tel:vec?(f.tel||'').trim():'',
-        dir:sinPF?(f.dirLibre||'').trim():(reg?reg.punto:''), puntoId:reg?reg.puntoId:'', regId:f.regId, cuadrante:reg?reg.cuadrante:(f.cuad||''), ...(sinPF?{sinPunto:true}:{}), movilId:m.id, movil:String(m.numero),
+        dir:sinPF?(f.dirLibre||'').trim():(reg?reg.punto:''), puntoId:reg?reg.puntoId:'', regId:f.regId, cuadrante:reg?reg.cuadrante:(f.cuad||''), ...(sinPF?{sinPunto:true}:{}), ...(f.fotos&&f.fotos.length?{fotos:f.fotos}:{}), movilId:m.id, movil:String(m.numero),
         insp:as?as.conductor:'', cop:as?as.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', estado:'nuevo', prueba:(reg?reg.cuadrante:f.cuad)===PF_PRUEBA, ...(f.subReq===RUCO?{ruco:rucoVal(f.ruco)}:{})});
       S.reqForm=null; document.activeElement?.blur?.(); toast(res==='cola'?`Sin señal: el requerimiento ${folio} quedó guardado y se enviará solo.`:`Enviado a la central · folio ${folio}`); renderInsp(); }
     catch(err){ fail(err); b.disabled=false; }
@@ -4715,6 +4755,7 @@ function reqInspHtml(reg){
     ${vec?`<label>Nombre del vecino (opcional)<input type="text" id="r-nom" value="${esc(f.nom||'')}"></label>
     <label>Teléfono del vecino (opcional)<input type="tel" id="r-tel" inputmode="tel" value="${esc(f.tel||'')}"></label>
     <span class="note">Los datos del vecino son solo para que la central o la unidad lo contacten.</span>`:''}
+    ${String(f.regId).startsWith('sinpf_')&&S.assets?`${fotosHtml(f.fotos)}<label class="foto-btn" aria-disabled="${!!f.subiendo}"><input type="file" accept="image/*" id="r-foto">${f.subiendo?'Subiendo foto…':f.fotos&&f.fotos.length?'✓ Foto agregada · cambiar':'📷 Subir foto (opcional)'}</label>`:''}
     <button class="btn primary" data-act="r-enviar">Enviar a la central</button>
     <button class="btn" data-act="r-cancelar">Cancelar</button></div>`;
 }
@@ -4734,7 +4775,7 @@ document.addEventListener('click', async e=>{
   S.reqDelAll=2; renderReqsDel(); let n=0, f=0;
   try{
     const rq=await S.db.collection('reqs').limit(1000).get();
-    for(const d of rq.docs){ const r=d.data(); for(const id of (r.verifHist||[]).map(x=>x.foto).filter(Boolean)){ try{ if(S.assets){ await S.assets.delete(id); f++; } }catch(_){} }
+    for(const d of rq.docs){ const r=d.data(); for(const id of [...(r.verifHist||[]).map(x=>x.foto), ...(r.fotos||[])].filter(Boolean)){ try{ if(S.assets){ await S.assets.delete(id); f++; } }catch(_){} }
       try{ await S.db.doc('reqs/'+d.id).delete(); n++; }catch(_){} }
     const pl=await S.db.collection('planilla').limit(2000).get();
     for(const d of pl.docs){ if(d.data().reqId){ try{ await S.db.doc('planilla/'+d.id).update({reqId:'', derivUnidad:'', derivMs:null}); }catch(_){} } }
@@ -4760,7 +4801,7 @@ function renderReqs(){
   const quien=r=>r.origen==='depto' ? `Enviado por ${esc(r.deptoOrigen||'departamento')}` : `${esc(lbl(r.movil))} · ${esc(duo(r.insp,r.cop))}`;
   const card=r=>`<div class="req-alert ${r.origen}"><div class="req-h"><span class="tag ${origenCls(r)}">${esc(origenTxt(r))}</span>${nroTag(r)}<b>${esc(r.tipo)}</b><span class="muted">${nroDe(r)?'':'Folio '+r.folio+' · '}${fmtHora(r.ms)} · hace <span class="dur" data-since="${r.ms}">${fmtDur(Date.now()-r.ms)}</span></span></div>
     ${devuelto(r)?`<div class="devol-tag"><span class="tag t-bad">Devuelto</span> ${fFH(r.devolMs)} · ${devolTxt(ultDevol(r))}</div>`:''}
-    <div>${esc(r.det)}</div>
+    <div>${esc(r.det)}</div>${fotosHtml(r.fotos)}
     ${sugReq(r)&&S.reqSel[r.id]==null?`<div class="req-sug">Sugerido: <b>${esc(sugReq(r))}</b> (${devuelto(r)&&ultDevol(r).sug?'lo sugirió '+esc(ultDevol(r).unidad):'por la categoría '+esc(r.tipoReq)})</div>`:''}
     ${r.origen==='depto'&&r.dirSug?`<div class="req-sug">Dirección municipal que indicó el departamento: <b>${esc(r.dirSug)}</b></div>`:''}<div class="req-meta">📍 ${esc(r.dir||'—')}${r.sinPunto?' <span class="tag t-soft">sin punto fijo</span>':''} · ${quien(r)}${r.nom||r.tel?` · Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}`:''}</div>
     ${act?`<div class="req-acts"><select data-req="${r.id}">${(()=>{ const v=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); return `<option value="">Derivar a…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}`; })()}</select>
@@ -4893,7 +4934,7 @@ function depGestHtml(r){
   const puede = S.canWrite && (S.isOwner || (S.miDepto && r.unidad===S.miDepto.nombre)), dd=S.depDir[r.id]||{};
   const pend=dirsPend(r);
   return `<div class="dep-gest">
-    <div>${devolAviso(r)}<div class="dep-sub">Detalle</div><p style="margin:0">${esc(r.det||'')}</p>
+    <div>${devolAviso(r)}<div class="dep-sub">Detalle</div><p style="margin:0">${esc(r.det||'')}</p>${fotosHtml(r.fotos)}
       <div class="req-meta">📍 ${esc(r.dir||'—')} · ${esc(lbl(r.movil||''))} · ${esc(duo(r.insp,r.cop))}${r.nom||r.tel?` · Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}`:''}</div>
       <div class="dep-sub" style="margin-top:10px">Historial</div>${depHist(r)}</div>
     <div class="dep-acc">
@@ -5117,7 +5158,7 @@ function prgGestHtml(r, P){
   const f=S.prgForm[r.id]||{tipo:'Contacto telefónico', fh:dtLocal(Date.now())};
   const pc=prgPrimer(r);
   return `<div class="dep-gest">
-    <div>${devolAviso(r)}<div class="dep-sub">Antecedentes</div><p style="margin:0">${esc(r.det||'')}</p>
+    <div>${devolAviso(r)}<div class="dep-sub">Antecedentes</div><p style="margin:0">${esc(r.det||'')}</p>${fotosHtml(r.fotos)}
       <div class="req-meta">📍 ${esc(r.dir||'—')}${r.sinPunto?' (sin punto fijo)':''} · ${esc(origenTxt(r))}${r.insp?' · '+esc(lbl(r.movil||''))+' '+esc(duo(r.insp,r.cop)):''}</div>
       <div class="req-meta"><b>Contacto:</b> ${esc(r.nom||'sin nombre')} ${r.tel?'· <a href="tel:'+esc(String(r.tel).replace(/\s/g,''))+'">'+esc(r.tel)+'</a>':'· sin teléfono'}</div>
       <div class="req-meta">Derivado ${fFH(r.derivMs||r.ms)}${r.derivPor?' por '+esc(r.derivPor):''} · ${pc?`<b>primer contacto ${fFH(pc)}</b> (${dias(r.derivMs||r.ms)!==''?Math.max(0,Math.round((pc-(r.derivMs||r.ms))/86400000*10)/10):''} días después)`:`<b class="col-over">sin contacto · hace ${dias(r.derivMs||r.ms)}</b>`}</div>
@@ -5332,7 +5373,7 @@ const VIF_PREG_DEF=[
   {id:'q3', texto:'Información adicional', tipo:'texto'}];
 const VIF_FUNC_DEF=['María José Vidal','Viviana Castro'];
 S.vif={casos:[], cfg:null, regs:[], draft:{}, edit:null, form:{}, confirm:null, abierta:null, pregEdit:false, nueva:{}};
-const verVif = () => S.isOwner || S.rol==='vif';
+const verVif = () => S.isOwner || tieneRol('vif');
 const vifPreg = () => (S.vif.cfg&&S.vif.cfg.preguntas)||VIF_PREG_DEF;
 const vifFunc = () => (S.vif.cfg&&S.vif.cfg.funcionarias)||VIF_FUNC_DEF;
 function vifSubscribe(){
@@ -5463,7 +5504,7 @@ async function borrarPrueba(){
   S.reqBorrar=0; renderPuntos();
 }
 function renderPuntos(){
-  const verPF = S.isOwner || S.rol==='jefatura';
+  const verPF = S.isOwner || tieneRol('jefatura');
   $('#tab-puntos').hidden = !verPF;
   if(!verPF){ $('#view-puntos').hidden=true; return; }
   if(S.cum && S.cum.vis) renderCumpl();
@@ -5791,7 +5832,7 @@ const insTipoNom = k => (INS_TIPOS.find(t=>t[0]===k)||[])[1] || k;
 S.ins={sub:false, cfg:null, bit:[], tar:[], vista:'reg', f:{}, tf:'todas', abierta:null, nota:{}, dia:null, busy:false, rango:'mes', listas:false, ldraft:null};
 const insL = k => ((S.ins.cfg&&S.ins.cfg.listas&&S.ins.cfg.listas[k])||INS_DEF[k]);
 const insJefe = () => S.isOwner || (S.miDepto && S.miDepto.id==='insp');
-const verIns = () => S.isOwner || S.rol==='insp_func' || (S.miDepto && S.miDepto.id==='insp') || S.rol==='jefatura';
+const verIns = () => S.isOwner || tieneRol('insp_func') || (S.miDepto && S.miDepto.id==='insp') || tieneRol('jefatura');
 const insYo = () => { const c=S.ins.cfg&&S.ins.cfg.cuentas||{}; return (S.miId && c[S.miId]) || (S.isOwner?'Coordinación RSV':'') ; };
 function insSubscribe(){ if(S.ins.sub || !S.db || !verIns()) return; S.ins.sub=true;
   S.db.doc('insCfg/main').onSnapshot(d=>{ S.ins.cfg=d.exists?d.data():null; renderIns(); }, ()=>{});
@@ -5825,7 +5866,7 @@ function insTareaHtml(t){
   return `<div class="ins-t${atr&&t.estado!=='resuelta'?' atr':''}${t.prio==='alta'?' alta':''}"><button class="ins-th" data-ins="abrir" data-id="${t.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>${esc(t.titulo||'Tarea')}</b><span class="muted">${esc(t.dir||'')}${t.asig?` · asignada a ${esc(t.asig)}`:''}${t.plazo?` · plazo ${ddmm(t.plazo)}${atr&&t.estado!=='resuelta'?' (atrasada)':''}`:''}</span></span>${t.prio==='alta'?'<span class="tag t-bad">Alta</span>':''}${est}</button>
     ${ab?`<div class="ins-tb">${t.det?`<p style="margin:0 0 6px">${esc(t.det)}</p>`:''}${fotosHtml(t.fotos)}
       <ol class="dep-hist">${H.map(h=>`<li><span class="mono">${fFH(h.ms)}</span><span><b>${esc(h.por||'')}</b> · ${esc(h.acc)}${h.nota?': '+esc(h.nota):''}</span></li>`).join('')}</ol>
-      ${t.estado!=='resuelta' && S.canWrite && S.rol!=='jefatura' ? `<textarea rows="2" data-ins-nota="${t.id}" placeholder="Avance o lo que hiciste">${esc(S.ins.nota[t.id]||'')}</textarea>
+      ${t.estado!=='resuelta' && S.canWrite && !tieneRol('jefatura') ? `<textarea rows="2" data-ins-nota="${t.id}" placeholder="Avance o lo que hiciste">${esc(S.ins.nota[t.id]||'')}</textarea>
       <div class="req-acts">${t.tomadaPor!==yo?`<button class="btn small" data-ins="tomar" data-id="${t.id}">Tomar</button>`:''}<button class="btn small primary" data-ins="resolver" data-id="${t.id}">Resolver</button><button class="btn small" data-ins="dejar" data-id="${t.id}">Dejar para el siguiente</button>
         ${insJefe()?`<select data-ins-reasig="${t.id}"><option value="">Asignar a…</option><option value="_equipo">Equipo (sin asignar)</option>${insL('funcionarios').map(n=>`<option>${esc(n)}</option>`).join('')}</select>`:''}</div>`:''}</div>`:''}</div>`;
 }
@@ -5833,7 +5874,7 @@ function insReqHtml(r){
   const ab=S.ins.abierta==='r_'+r.id;
   return `<div class="ins-t central"><button class="ins-th" data-ins="abrir" data-id="r_${r.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>${nroTag(r)}${esc(r.tipo||'Requerimiento')}</b><span class="muted">${esc(r.dir||'')} · ${r.origen==='oirs'?`OIRS folio ${esc(r.folioOirs||'')}${r.plazoOirs?' · '+oirsCont(r.plazoOirs)[1].toLowerCase():''}`:'derivado por la central'} hace ${dias(r.derivMs||r.ms)}${r.insTomadaPor?` · tomado por ${esc(r.insTomadaPor)}`:''}</span></span><span class="tag t-violet">${r.origen==='oirs'?'OIRS':'Central'}</span></button>
     ${ab?`<div class="ins-tb"><p style="margin:0 0 6px">${esc(r.det||'')}</p>${r.nom||r.tel?`<div class="req-meta">Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}</div>`:''}
-      ${S.canWrite && S.rol!=='jefatura'?`<textarea rows="2" data-ins-nota="r_${r.id}" placeholder="Qué se hizo (queda como respuesta del departamento)">${esc(S.ins.nota['r_'+r.id]||'')}</textarea>
+      ${S.canWrite && !tieneRol('jefatura')?`<textarea rows="2" data-ins-nota="r_${r.id}" placeholder="Qué se hizo (queda como respuesta del departamento)">${esc(S.ins.nota['r_'+r.id]||'')}</textarea>
       <div class="req-acts">${r.insTomadaPor!==insYo()?`<button class="btn small" data-ins="rtomar" data-id="${r.id}">Tomar</button>`:''}<button class="btn small primary" data-ins="rresolver" data-id="${r.id}">Resolver</button></div>`:''}</div>`:''}</div>`;
 }
 function insResumenHtml(){
@@ -5858,7 +5899,7 @@ function renderIns(){
   const tab=$('#tab-inspdep'); if(tab) tab.hidden=!verIns();
   const root=$('#ins-root'); if(!root || !verIns() || $('#view-inspdep').hidden) return;
   const ae=document.activeElement; if(ae && root.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type!=='checkbox' && ae.type!=='file') return;
-  const yo=insYo(), lect=S.rol==='jefatura';
+  const yo=insYo(), lect=tieneRol('jefatura');
   if(!yo && !lect){ root.innerHTML=`<div class="ins-card" style="max-width:460px"><h3>¿Quién eres?</h3><p class="note">Elige tu nombre una sola vez; quedará asociado a tu cuenta.</p><select id="ins-quien"><option value="">Elige tu nombre…</option>${insL('funcionarios').map(n=>`<option>${esc(n)}</option>`).join('')}</select><div class="req-acts"><button class="btn primary" data-ins="quien">Guardar</button></div></div>`; return; }
   const T=insTareas().filter(t=>t.estado!=='resuelta'), RQ=insReqs();
   const mias=T.filter(t=>t.asig===yo || t.tomadaPor===yo), equipo=T.filter(t=>!t.asig && !t.tomadaPor);
@@ -5954,7 +5995,7 @@ const OIRS_UNI=[['RSV','RSV (Red de Seguridad Vecinal)'],['grd','Gestión de Rie
 const OIRS_PLAZO_DIAS=10; // días hábiles
 const OIRS_FUNC={insp_func:'insp', esp_func:'esp', grd_func:'grd'};
 // admin: coordinador y encargada · lect: jefatura · jefe: coordinador de departamento · func: funcionario de departamento
-const oiModo = () => S.isOwner || S.rol==='oirs' ? 'admin' : S.rol==='directora' ? 'dir' : S.rol==='jefatura' ? 'lect' : S.miDepto ? 'jefe' : OIRS_FUNC[S.rol] ? 'func' : null;
+const oiModo = () => S.isOwner || tieneRol('oirs') ? 'admin' : tieneRol('directora') ? 'dir' : tieneRol('jefatura') ? 'lect' : S.miDepto ? 'jefe' : OIRS_FUNC[S.rol] ? 'func' : null;
 const verOirs = () => !!oiModo();
 const oirsEdita = () => S.canWrite && oiModo()==='admin';
 const oiMiUni = () => oiModo()==='jefe' ? S.miDepto.id : OIRS_FUNC[S.rol] || null;
@@ -6183,7 +6224,7 @@ async function oirsExcel(){
   catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
 }
 /* ---------- Resumen semanal (jefatura y coordinador) ---------- */
-const verSemana = () => S.isOwner || S.rol==='jefatura' || S.rol==='directora';
+const verSemana = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora');
 const lunesDe = ms => { const d=new Date(startOfDay(ms)); const k=(d.getDay()+6)%7; return addDays(d.getTime(), -k); };
 S.sem={ws:null, cache:{}, loading:false};
 const semQ = c => { const m=/^(?:cuadrante\s*)?(\d)$/i.exec(String(c||'').trim()); if(m) return 'C'+m[1]; const t=String(c||'').trim(); if(!t) return 'S/C'; if(/norte/i.test(t)) return 'Z. Norte'; if(/sur/i.test(t)) return 'Z. Sur'; if(/comunal/i.test(t)) return 'Comunal'; if(/prueba/i.test(t)) return null; return t; };
@@ -6377,5 +6418,3 @@ function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSeman
 </script>
 
 </body></html>
-</body>
-</html>

@@ -1,6 +1,6 @@
 // Guarda la "cáscara" de la app para que abra rápido y se instale como app.
 // Siempre intenta traer la versión nueva primero; los datos van directo a Supabase.
-const CACHE = 'rsv-v1.8';
+const CACHE = 'rsv-v2.1';
 const SHELL = ['./', 'index.html', 'rsv.js?v=1.8', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
