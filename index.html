@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=2.5"></script>
+<script src="rsv.js?v=2.7"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -495,7 +495,12 @@ tr.editing td{background:var(--accent-soft)}
 .ins-head #cb-mes{width:auto}.bt-dia{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.bt-dia input{width:auto}
 .bt-f{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--surface)}.bt-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.bt-h b{font-family:var(--f-display);font-size:20px;color:var(--deep)}
 .bt-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.bt-ed label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
-tr.cb-on td{background:var(--accent-soft)}tr.cb-mal td{background:#fde8e6}
+tr.cb-on td{background:var(--accent-soft)}
+.an-carps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.anc-ch{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;white-space:nowrap}.an-lnk{border:0;background:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-align:left;text-decoration:underline dotted}.anc-ch b{color:var(--accent);margin-left:4px}.anc-ch.on{background:var(--accent);color:#fff;border-color:var(--accent)}.anc-ch.on b{color:#fff}
+.an-nueva{display:flex;gap:6px;margin-left:auto}.an-nueva input{width:200px}.an-cbox{margin:6px 0;display:grid;gap:8px}
+.an-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--base-bg);font-size:14px}.an-selbar select{width:auto}
+table.an-t{min-width:1100px;font-size:13px}table.an-t td{vertical-align:top}tr.an-on td{background:#f3f8fd}tr.an-rev td:nth-child(2){box-shadow:inset 3px 0 0 var(--street)}
+tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:14px}@media(max-width:800px){.an-ficha{grid-template-columns:1fr}}.an-trab{display:grid;gap:6px}tr.cb-mal td{background:#fde8e6}
 #bit-print{display:none}
 @media print{body.print-bit>*:not(#bit-print){display:none!important}body.print-bit #bit-print{display:block!important}@page{size:A4 landscape;margin:10mm}}
 .bh-pag{break-after:page;font-family:Arial,sans-serif;color:#000;font-size:11px;padding:4mm}.bh-pag:last-child{break-after:auto}
@@ -773,6 +778,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
     <button role="tab" id="tab-inspdep" data-tab="inspdep" aria-selected="false" hidden>Inspección</button>
     <button role="tab" id="tab-oirs" data-tab="oirs" aria-selected="false" hidden>OIRS <span class="tab-badge" id="oirs-badge" hidden></span></button>
     <button role="tab" id="tab-bitacoras" data-tab="bitacoras" aria-selected="false" hidden>Bitácoras</button>
+    <button role="tab" id="tab-analisis" data-tab="analisis" aria-selected="false" hidden>Mesón de análisis</button>
     <button role="tab" id="tab-combustible" data-tab="combustible" aria-selected="false" hidden>Combustible</button>
     <button role="tab" id="tab-oirsrsv" data-tab="oirsrsv" aria-selected="false" hidden>OIRS RSV <span class="tab-badge" id="oirsrsv-badge" hidden></span></button>
     <button role="tab" id="tab-programas" data-tab="programas" aria-selected="false" hidden>Programas DSP</button>
@@ -888,6 +894,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   <section id="view-oirs" hidden><div id="oirs-root"></div></section>
   <section id="view-oirsrsv" hidden><div id="oirsrsv-root"></div></section>
   <section id="view-bitacoras" hidden><div id="bit-root"></div></section>
+  <section id="view-analisis" hidden><div id="an-root"></div></section>
   <section id="view-combustible" hidden><div id="comb-root"></div></section>
 
   <section id="view-puntos" hidden>
@@ -1033,7 +1040,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='2.5'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='2.7'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1118,13 +1125,13 @@ setInterval(tick,1000); setInterval(tickDur,30000); tick();
 
 /* ---------- pestañas ---------- */
 function showTab(name){
-  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
+  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
   $('#view-insp').hidden=true;
   const perm = S.isOwner ? null : [...new Set((S.roles||[S.rol]).flatMap(permDe))];
   if(perm && !perm.includes(name)) name=perm[0];
   $('nav.tabs').hidden = !!perm && perm.length<2;
-  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
-  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
+  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
+  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
   try{ localStorage.setItem('cm-tab',name); }catch(e){}
   if(name==='historial' && !S.histUnsub) subscribeHist();
   if(name==='historial') gaCargar();
@@ -1133,6 +1140,7 @@ function showTab(name){
   if(name==='oirs'){ oirsSubscribe(); renderOirs(); }
   if(name==='oirsrsv'){ oirsSubscribe(); renderOirs(); }
   if(name==='bitacoras') renderBit();
+  if(name==='analisis') renderAn();
   if(name==='combustible') renderComb();
   if(name==='espacio' && !S.esp.counts && !S.esp.cargando) cargarEspacio();
   if(name==='deptos' && verDeptos()) renderDeptos();
@@ -1152,7 +1160,7 @@ function renderTels(){
   const L=S.tels||[];
   const P=S.perfiles||{}, quien=uid=>{ const p=P[uid]||{}; return p.email||p.name||'Cuenta sin nombre'; };
   ul.innerHTML=(L.length?L.map((t,i)=>{ const m=S.moviles.find(x=>x.id===t.movilId);
-    const rol=t.rol||'telefono', rtxt={telefono:'Teléfono de móvil · '+(m?esc(lbl(m.numero)):'elige el móvil al entrar'), jefatura:'Jefatura · solo lectura', directora:'Directora · tablero, resumen, planilla, departamentos, programas y OIRS', bitacoras:'Encargada de bitácoras · solo bitácoras', combustible:'Encargada de combustible · solo cargas de combustible', supervisor:'Supervisor · tablero e historial', ...Object.fromEntries(DEPTOS.map(d=>[d.rol, d.nombre+' · solo su departamento'])), ...Object.fromEntries(PROGRAMAS.map(d=>[d.rol, d.nombre+' · solo sus derivaciones'])), vif:'Visitas VIF · solo visitas de apoyo del Centro de la Mujer', insp_func:'Funcionario de Inspección · bitácora, tareas y sus OIRS', esp_func:'Funcionario de Espacios Públicos · sus OIRS', grd_func:'Funcionario de GRD · sus OIRS', oirs:'Encargada OIRS · registra y deriva OIRS'}[rol] || rol;
+    const rol=t.rol||'telefono', rtxt={telefono:'Teléfono de móvil · '+(m?esc(lbl(m.numero)):'elige el móvil al entrar'), jefatura:'Jefatura · solo lectura', directora:'Directora · tablero, resumen, planilla, departamentos, programas y OIRS', bitacoras:'Encargada de bitácoras · solo bitácoras', analista:'Analista de datos · lo mismo que la central + mesón de análisis', combustible:'Encargada de combustible · solo cargas de combustible', supervisor:'Supervisor · tablero e historial', ...Object.fromEntries(DEPTOS.map(d=>[d.rol, d.nombre+' · solo su departamento'])), ...Object.fromEntries(PROGRAMAS.map(d=>[d.rol, d.nombre+' · solo sus derivaciones'])), vif:'Visitas VIF · solo visitas de apoyo del Centro de la Mujer', insp_func:'Funcionario de Inspección · bitácora, tareas y sus OIRS', esp_func:'Funcionario de Espacios Públicos · sus OIRS', grd_func:'Funcionario de GRD · sus OIRS', oirs:'Encargada OIRS · registra y deriva OIRS'}[rol] || rol;
     const masOpen=S.telMas===i;
     return `<li><span><b>${esc(t.email||quien(t.uid))}</b><br><span class="muted" style="font-size:12px">${rtxt}</span></span><span>${rol!=='telefono'&&!masOpen?`<button class="xbtn" data-tel-mas="${i}" title="Agregar otro rol a esta cuenta" style="font-size:12px">+ rol</button>`:''}<button class="xbtn" data-tel-del="${i}" title="Quitar este rol">×</button></span>
       ${masOpen?`<div class="tel-act"><select data-tel-masrol="${i}">${ROL_OPTS().replace(/<option value="telefono"[^>]*>[^<]*<\/option>/,'')}</select><button class="btn small primary" data-tel-masok="${i}">Agregar rol</button><button class="btn small" data-tel-masno="1">Cancelar</button></div>`:''}</li>`; }).join(''):'<li class="muted">Sin cuentas con rol asignado. Las demás cuentas son Central.</li>')
@@ -1191,7 +1199,7 @@ const ROL_LECTURA=['jefatura','directora'];
 function permDe(r){ const dep=DEPTOS.find(d=>d.rol===r), prg=PROGRAMAS.find(d=>d.rol===r);
   if(r==='vif') return ['vif']; if(r==='insp_func') return ['inspdep','oirs']; if(['oirs','esp_func','grd_func'].includes(r)) return ['oirs'];
   if(dep) return dep.id==='insp'?['deptos','inspdep','oirs']:['deptos','oirs']; if(prg) return ['programas'];
-  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible'];
+  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible']; if(r==='analista') return ['tablero','reqs','planilla','analisis'];
   if(r==='directora') return ['tablero','semana','planilla','deptos','programas','oirs'];
   if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas'];
   if(r==='supervisor') return ['tablero','reqs','historial'];
@@ -1211,6 +1219,7 @@ function aplicarRol(){
     try{ showTab(perm.includes(tab)?tab:perm[0]); }catch(_){}
     return; }
   if(S.rol==='bitacoras' || S.rol==='combustible'){ document.body.classList.add('rol-depto'); try{ showTab(S.rol); }catch(_){} return; }
+  if(S.rol==='analista'){ try{ showTab(localStorage.getItem('cm-tab')||'analisis'); }catch(_){} return; }
   if(S.rol==='directora'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Dirección: solo lectura. En OIRS puedes indicar a qué unidad va cada una.'; }catch(_){} }, 0); try{ oirsSubscribe(); showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
   if(S.rol==='jefatura'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Jefatura: solo lectura.'; }catch(_){} }, 0); try{ showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
   if(S.rol==='supervisor'){ try{ showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
@@ -1233,17 +1242,17 @@ function renderVerComo(){
   const sel=$('#ver-como'); if(!sel) return;
   sel.hidden = !(S.isOwner || S.preview) || !!S.preview || S.modoInsp;
   if(sel.dataset.ok) return; sel.dataset.ok='1';
-  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Funcionarios de departamento"><option value="insp_func">Funcionario de Inspección</option><option value="esp_func">Funcionario de Espacios Públicos</option><option value="grd_func">Funcionario de GRD</option></optgroup><optgroup label="OIRS"><option value="oirs">Encargada OIRS</option></optgroup><optgroup label="Dirección"><option value="directora">Directora</option></optgroup><optgroup label="Movilización"><option value="bitacoras">Encargada de bitácoras</option><option value="combustible">Encargada de combustible</option></optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
+  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Funcionarios de departamento"><option value="insp_func">Funcionario de Inspección</option><option value="esp_func">Funcionario de Espacios Públicos</option><option value="grd_func">Funcionario de GRD</option></optgroup><optgroup label="OIRS"><option value="oirs">Encargada OIRS</option></optgroup><optgroup label="Dirección"><option value="directora">Directora</option></optgroup><optgroup label="Movilización"><option value="bitacoras">Encargada de bitácoras</option><option value="analista">Analista de datos</option><option value="combustible">Encargada de combustible</option></optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
   sel.addEventListener('change',()=>{ if(sel.value) verComo(sel.value); });
 }
 function verComo(rol){
-  const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol==='esp_func'?'funcionario de Espacios Públicos':rol==='grd_func'?'funcionario de GRD':rol==='oirs'?'encargada OIRS':rol==='directora'?'directora':rol==='bitacoras'?'encargada de bitácoras':rol==='combustible'?'encargada de combustible':rol);
+  const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol==='esp_func'?'funcionario de Espacios Públicos':rol==='grd_func'?'funcionario de GRD':rol==='oirs'?'encargada OIRS':rol==='directora'?'directora':rol==='bitacoras'?'encargada de bitácoras':rol==='analista'?'analista de datos':rol==='combustible'?'encargada de combustible':rol);
   S.preview=rol; S.isOwner=false; S.rol=rol; S.roles=[rol]; S.miDepto=DEPTOS.find(d=>d.rol===rol)||null; S.miPrg=PROGRAMAS.find(d=>d.rol===rol)||null; S.miId=S.miId||'coordinacion-vista-previa';
   document.body.classList.add('rol-depto');
   const bar=$('#prev-bar'); bar.hidden=false; bar.innerHTML=`👁 Estás viendo la app como <b>${esc(nom)}</b>. Lo que hagas aquí se guarda de verdad. <button class="btn small" id="prev-salir">Volver a mi vista</button>`;
   $('#prev-salir').addEventListener('click',()=>location.reload());
   $('#ver-como').hidden=true;
-  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(rol==='insp_func'){ insSubscribe(); oirsSubscribe(); showTab('inspdep'); renderIns(); } else if(rol==='esp_func'||rol==='grd_func'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='oirs'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='directora'){ setReadOnly(); oirsSubscribe(); showTab('tablero'); } else if(rol==='bitacoras'||rol==='combustible'){ showTab(rol); } else if(S.miDepto){ oirsSubscribe(); showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
+  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(rol==='insp_func'){ insSubscribe(); oirsSubscribe(); showTab('inspdep'); renderIns(); } else if(rol==='esp_func'||rol==='grd_func'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='oirs'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='directora'){ setReadOnly(); oirsSubscribe(); showTab('tablero'); } else if(rol==='bitacoras'||rol==='combustible'){ showTab(rol); } else if(rol==='analista'){ showTab('analisis'); renderAn(); } else if(S.miDepto){ oirsSubscribe(); showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -1263,7 +1272,7 @@ const PROGRAMAS=[{id:'lazos',rol:'prg_lazos',nombre:'Programa Lazos',corto:'Lazo
   {id:'ec',rol:'prg_ec',nombre:'Programa Estamos Contigo',corto:'Estamos Contigo',col:'#4a87c6',desc:'Apoyo a víctimas de delitos.'}];
 const prgDe = u => PROGRAMAS.find(p=>p.nombre===u);
 const deptoDe = u => DEPTOS.find(d=>d.nombre===u);
-const verPlanilla = () => S.isOwner || tieneRol('directora') || (!S.modoInsp && !S.rolInsp && tieneRol('central'));
+const verPlanilla = () => S.isOwner || tieneRol('directora') || (!S.modoInsp && !S.rolInsp && (tieneRol('central') || tieneRol('analista')));
 const verDeptos = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miDepto;
 /* ---------- retiros de Espacios Públicos: datos del ruco y programación de operativos ---------- */
 const ESP_CAT='Espacios Públicos y Convivencia Barrial', RUCO='Retiro de rucos';
@@ -1323,7 +1332,7 @@ const opDe = r => r.opId ? S.ops.find(o=>o.id===r.opId && o.estado==='programado
 const opFH = o => { const d=new Date(o.ms); return `${d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')} ${ddmm(o.fecha)} · ${o.hora}`; };
 const opPuede = () => S.canWrite && (S.isOwner || (S.miDepto && S.miDepto.id==='esp'));
 const verPrg = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miPrg;
-const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['esp_func','Funcionario de Espacios Públicos'],['grd_func','Funcionario de GRD'],['oirs','Encargada OIRS'],['directora','Directora'],['bitacoras','Encargada de bitácoras'],['combustible','Encargada de combustible'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
+const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['esp_func','Funcionario de Espacios Públicos'],['grd_func','Funcionario de GRD'],['oirs','Encargada OIRS'],['directora','Directora'],['bitacoras','Encargada de bitácoras'],['analista','Analista de datos'],['combustible','Encargada de combustible'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
 S.telRolSel={};
 const PL_DERIV={}; // tipo de requerimiento -> unidad sugerida (configurable desde "Configurar planilla")
 const sugDe = t => PL_DERIV[t]!==undefined ? PL_DERIV[t] : ((DEPTOS.find(d=>d.cat===t)||{}).nombre||'');
@@ -4278,6 +4287,139 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     b.disabled=true; const upd={litros:lt, valorLitro:vl, total:tot, corregidoMs:Date.now(), corregidoPor:S.miEmail||'Coordinación', antes:{litros:c.litros??null, valorLitro:c.valorLitro??null, total:c.total??null}};
     try{ await S.db.doc('combustible/'+c.id).update(upd); Object.assign(c,upd); S.cb.edit=null; toast('Carga corregida.'); }catch(err){ fail(err); b.disabled=false; } return renderComb(); }
   if(a==='rev' && S.canWrite){ const c=S.cb.list.find(x=>x.id===b.dataset.id); if(!c) return; b.disabled=true; try{ await S.db.doc('combustible/'+c.id).update({revisada:!c.revisada, revMs:Date.now(), revPor:S.miEmail||'Coordinación'}); c.revisada=!c.revisada; }catch(err){ fail(err); } renderComb(); } });
+/* ---------- Mesón de análisis (rol Analista de datos): bandeja, selección, carpetas, notas y Excel ---------- */
+const verAn = () => S.isOwner || tieneRol('analista');
+S.an={desde:mesKey(new Date()), hasta:mesKey(new Date()), rows:[], cargado:'', cargando:false, q:'', f:{}, sel:new Set(), carpeta:'', carpetas:[], notas:{}, abierto:'', nueva:'', cNota:{}, borrarC:'', sub:false, lim:300, ext:{}};
+const anKid = k => String(k).replace(/[^\w-]/g,'_');
+const anFuentes = {pl:'planilla', rq:'reqs', oi:'oirs'};
+function anSubscribe(){ if(S.an.sub || !S.db) return; S.an.sub=true;
+  S.db.collection('anCarpetas').onSnapshot(s=>{ S.an.carpetas=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creadoMs||0)-(a.creadoMs||0)); renderAn(); }, ()=>{});
+  S.db.collection('anNotas').onSnapshot(s=>{ const N={}; s.docs.forEach(d=>{ const x=d.data(); if(x.k) N[x.k]={id:d.id,...x}; }); S.an.notas=N; renderAn(); }, ()=>{}); }
+function anFila(src, x, der){
+  if(src==='oi') return {k:'oi:'+x.id, src:'OIRS', fecha:x.fecha||toDateInput(x.creadoMs), hora:'', nro:'Folio '+(x.folio||''), via:x.via||'', dir:x.dir||'', uv:'', cuad:'', tipo:'OIRS', sub:x.tema||'', fam:'', del:'', det:x.det||'', est:x.estado==='cerrada'?'Cerrada':'Abierta', der:(x.unidades||[]).map(u=>oiUniNom(u.u)).join(', '), insp:'', movil:''};
+  return {k:(src==='rq'?'rq:'+(x._req||x.id):'pl:'+x.id), src:src==='rq'?'Calle':'Planilla', fecha:x.fecha||'', hora:x.hora||'', nro:x.nro||(x.folio?'Folio '+x.folio:''), via:x.via||'', dir:x.direccion||'', uv:x.uv||'', cuad:x.cuadrante||'', tipo:x.tipoReq||'', sub:x.subReq||'', fam:x.familia||'', del:x.subgrupo||x.grupo||'', det:x.detalle||'', est:x.estado||'', der:der||'', insp:x.inspector||'', movil:x.despacho||''};
+}
+async function anCargar(){
+  if(!S.db || S.an.cargando) return; S.an.cargando=true; renderAn();
+  const [y1,m1]=S.an.desde.split('-').map(Number), [y2,m2]=S.an.hasta.split('-').map(Number), a=mesIni(y1,m1-1), b=mesIni(y2,m2), fa=S.an.desde+'-01', fb=mesKey(new Date(y2,m2,1))+'-01';
+  try{
+    const [pl, rq, oi]=await Promise.all([
+      S.db.collection('planilla').where('fecha','>=',fa).where('fecha','<',fb).limit(5000).get(),
+      S.db.collection('reqs').where('ms','>=',a).where('ms','<',b).limit(5000).get(),
+      S.db.collection('oirs').where('fecha','>=',fa).where('fecha','<',fb).limit(2000).get()]);
+    const R=rq.docs.map(d=>({id:d.id,...d.data()})), der={}; R.forEach(r=>{ if(r.plId && r.unidad) der[r.plId]=r.unidad; });
+    S.an.rows=[...pl.docs.map(d=>anFila('pl',{id:d.id,...d.data()}, der[d.id])),
+      ...R.filter(r=>r.origen!=='central' && r.origen!=='oirs').map(r=>anFila('rq', reqToPl(r), r.unidad)),
+      ...oi.docs.map(d=>anFila('oi',{id:d.id,...d.data()}))].sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
+    S.an.cargado=S.an.desde+'|'+S.an.hasta;
+  }catch(err){ fail(err, 'No se pudieron cargar los requerimientos.'); }
+  S.an.cargando=false; renderAn();
+}
+// filas de una carpeta: las del período cargado y, las que no estén, se leen una a una
+async function anCargarExt(keys){
+  const falta=keys.filter(k=>!S.an.rows.some(r=>r.k===k) && !S.an.ext[k]); if(!falta.length) return;
+  for(const k of falta){ const [p,id]=k.split(':'); try{ const d=await S.db.doc(anFuentes[p]+'/'+id).get(); if(!d.exists){ S.an.ext[k]={k, src:'—', fecha:'', hora:'', nro:'', tipo:'(ya no existe)', sub:'', fam:'', del:'', dir:'', uv:'', cuad:'', via:'', est:'', der:'', det:'', insp:'', movil:''}; continue; }
+    const x={id:d.id,...d.data()}; S.an.ext[k]= p==='rq' ? anFila('rq', reqToPl(x), x.unidad) : anFila(p, x); }catch(_){} }
+  renderAn();
+}
+const anNota = k => S.an.notas[k] || {};
+const anCarpDe = k => S.an.carpetas.filter(c=>(c.items||[]).includes(k));
+const AN_FIL=[['src','Fuente'],['tipo','Tipo'],['fam','Familia de delito'],['cuad','Cuadrante'],['uv','Unidad vecinal'],['via','Vía'],['est','Estado'],['der','Derivado a']];
+function anBase(){ const C=S.an.carpeta&&S.an.carpetas.find(c=>c.id===S.an.carpeta); if(!C) return S.an.rows; return (C.items||[]).map(k=>S.an.rows.find(r=>r.k===k)||S.an.ext[k]).filter(Boolean); }
+function anFiltradas(){
+  const q=normMot(S.an.q), F=S.an.f;
+  return anBase().filter(r=>{ for(const [k] of AN_FIL){ if(F[k] && (k==='der' ? !String(r.der).split(', ').includes(F[k]) : r[k]!==F[k])) return false; }
+    const n=anNota(r.k); if(F.rev==='si' && !n.rev) return false; if(F.rev==='no' && n.rev) return false; if(F.rev==='nota' && !(n.nota||'').trim()) return false;
+    if(F.tag && !(n.tags||[]).includes(F.tag)) return false;
+    return !q || normMot([r.nro,r.tipo,r.sub,r.fam,r.del,r.dir,r.det,r.uv,r.cuad,r.der,r.insp,r.movil,n.nota,(n.tags||[]).join(' ')].join(' ')).includes(q); });
+}
+function anOpts(k, L){ const v=[...new Set(L.flatMap(r=>k==='der'?String(r.der||'').split(', '):[r[k]]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'es')); return v; }
+function renderAn(){
+  const tab=$('#tab-analisis'); if(tab) tab.hidden=!verAn();
+  const root=$('#an-root'); if(!root || !verAn() || $('#view-analisis').hidden) return;
+  anSubscribe(); if(!S.an.cargado && !S.an.cargando){ anCargar(); }
+  const C=S.an.carpeta&&S.an.carpetas.find(c=>c.id===S.an.carpeta); if(C) anCargarExt(C.items||[]);
+  const base=anBase(), L=anFiltradas(), F=S.an.f, sel=S.an.sel, tags=[...new Set(Object.values(S.an.notas).flatMap(n=>n.tags||[]))].sort();
+  const selOpt=(k,t)=>{ const o=anOpts(k,base); return `<select data-anf="${k}"><option value="">${t}: todos</option>${o.map(v=>`<option ${F[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`; };
+  const nSel=sel.size, todosSel=L.length&&L.every(r=>sel.has(r.k));
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span></div>
+    <div class="an-carps"><button class="anc-ch ${!C?'on':''}" data-an="carp" data-id="">📥 Bandeja del período</button>${S.an.carpetas.map(c=>`<button class="anc-ch ${C&&C.id===c.id?'on':''}" data-an="carp" data-id="${c.id}">📁 ${esc(c.nombre)} <b>${(c.items||[]).length}</b></button>`).join('')}
+      <span class="an-nueva"><input type="text" id="an-nueva" placeholder="Nueva carpeta" value="${esc(S.an.nueva)}"><button class="btn small" data-an="crear">Crear${nSel?` con ${nSel} seleccionado${nSel>1?'s':''}`:''}</button></span></div>
+    ${C?`<div class="insp-card an-cbox"><div class="it-dh"><b>📁 ${esc(C.nombre)}</b><span class="muted" style="font-size:12px">${(C.items||[]).length} requerimientos · creada ${dmy(C.creadoMs)}${C.por?' · '+esc(C.por):''}</span></div>
+      <label class="ins-l">Notas y conclusiones de la carpeta<textarea id="an-cnota" rows="3" placeholder="Hallazgos, patrones, qué presentar…">${esc(S.an.cNota[C.id]??C.nota??'')}</textarea></label>
+      <div class="req-acts"><button class="btn small primary" data-an="cnota" data-id="${C.id}">Guardar notas</button><button class="btn small" data-an="xlsx">⬇ Excel de la carpeta</button>${nSel?`<button class="btn small" data-an="quitar" data-id="${C.id}">Quitar ${nSel} seleccionado${nSel>1?'s':''} de la carpeta</button>`:''}<span class="spacer"></span>
+      ${S.an.borrarC===C.id?`<span class="col-over">¿Borrar la carpeta? Los requerimientos no se borran.</span><button class="btn small danger" data-an="cborrar-ok" data-id="${C.id}">Sí, borrar</button><button class="btn small" data-an="cborrar-no">No</button>`:`<button class="btn small ghost-danger" data-an="cborrar" data-id="${C.id}">Borrar carpeta</button>`}</div></div>`
+    :`<div class="oi-fbar"><label class="bt-dia">Desde<input type="month" id="an-desde" value="${esc(S.an.desde)}"></label><label class="bt-dia">Hasta<input type="month" id="an-hasta" value="${esc(S.an.hasta)}"></label>${S.an.cargado!==S.an.desde+'|'+S.an.hasta?`<button class="btn small primary" data-an="cargar">Cargar período</button>`:''}${S.an.cargando?'<span class="muted">Cargando…</span>':''}<span class="spacer"></span><button class="btn small" data-an="xlsx">⬇ Excel de lo filtrado</button></div>`}
+    <div class="oi-fbar"><input type="search" id="an-q" placeholder="Buscar: dirección, detalle, N°, nota…" value="${esc(S.an.q)}" style="min-width:240px">${AN_FIL.map(([k,t])=>selOpt(k,t)).join('')}
+      <select data-anf="rev"><option value="">Revisión: todos</option><option value="no" ${F.rev==='no'?'selected':''}>Pendientes</option><option value="si" ${F.rev==='si'?'selected':''}>Revisados</option><option value="nota" ${F.rev==='nota'?'selected':''}>Con nota</option></select>
+      ${tags.length?`<select data-anf="tag"><option value="">Etiqueta: todas</option>${tags.map(t=>`<option ${F.tag===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
+      ${Object.values(F).some(Boolean)||S.an.q?`<button class="btn small" data-an="limpiar">Limpiar filtros</button>`:''}</div>
+    <div class="an-selbar"><b>${L.length}</b> requerimiento${L.length===1?'':'s'}${base.length!==L.length?` de ${base.length}`:''} · <b>${nSel}</b> seleccionado${nSel===1?'':'s'}
+      <button class="btn small" data-an="selall">${todosSel?'Quitar los filtrados':'Seleccionar los '+L.length+' filtrados'}</button>${nSel?`<button class="btn small" data-an="selno">Quitar selección</button>
+      ${S.an.carpetas.length?`<select id="an-dest"><option value="">Agregar a carpeta…</option>${S.an.carpetas.filter(c=>!C||c.id!==C.id).map(c=>`<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select><button class="btn small primary" data-an="agregar">Agregar</button>`:''}
+      <button class="btn small" data-an="revsel" data-v="1">Marcar revisados</button>`:''}</div>
+    <div class="tablewrap"><table class="cum-t an-t"><thead><tr><th></th><th>Fuente</th><th>Fecha</th><th>N°</th><th>Tipo / sub-categoría</th><th>Delito</th><th>Dirección</th><th>UV</th><th>Cuad.</th><th>Estado</th><th>Derivado a</th><th>Trabajo</th></tr></thead><tbody>
+    ${L.slice(0,S.an.lim).map(r=>{ const n=anNota(r.k), ab=S.an.abierto===r.k, cs=anCarpDe(r.k);
+      return `<tr class="${sel.has(r.k)?'an-on':''}${n.rev?' an-rev':''}"><td><input type="checkbox" data-an-sel="${esc(r.k)}" ${sel.has(r.k)?'checked':''}></td><td><span class="tag t-soft">${esc(r.src)}</span></td><td class="mono" style="white-space:nowrap">${r.fecha?ddmm(r.fecha):''} ${esc(r.hora)}</td><td>${esc(r.nro)}</td>
+        <td><button class="an-lnk" data-an="abrir" data-k="${esc(r.k)}">${esc(r.tipo||(r.fam&&r.fam!==PL_NODEL?'Delito':'—'))}${r.sub?' · '+esc(r.sub):''}</button></td><td>${esc(r.fam&&r.fam!==PL_NODEL?(r.del||r.fam):'')}</td><td>${esc(r.dir)}</td><td>${esc(r.uv)}</td><td>${esc(r.cuad)}</td><td>${esc(r.est)}</td><td>${esc(r.der)}</td>
+        <td>${n.rev?'<span class="tag t-ok">✓ Revisado</span> ':''}${(n.tags||[]).map(t=>`<span class="oi-chip">${esc(t)}</span>`).join('')}${(n.nota||'').trim()?' 📝':''}${cs.length?` <span class="muted" style="font-size:11px">📁 ${cs.length}</span>`:''}</td></tr>
+        ${ab?`<tr class="an-det"><td></td><td colspan="11"><div class="an-ficha"><div><div class="dep-sub">Detalle</div><p style="margin:0 0 6px">${esc(r.det||'—')}</p><div class="muted" style="font-size:12px">${[r.via&&'Vía: '+r.via, r.movil&&'Móvil: '+r.movil, r.insp&&'Inspector: '+r.insp, r.fam&&'Familia: '+r.fam].filter(Boolean).map(esc).join(' · ')}</div>${cs.length?`<div style="margin-top:6px">${cs.map(c=>`<span class="oi-chip">📁 ${esc(c.nombre)}</span>`).join('')}</div>`:''}</div>
+          <div class="an-trab"><label class="ins-l">Mi nota<textarea data-an-nota="${esc(r.k)}" rows="2" placeholder="Observación de análisis">${esc(S.an.ed&&S.an.ed.k===r.k?S.an.ed.nota:(n.nota||''))}</textarea></label>
+          <label class="ins-l">Etiquetas <span class="muted" style="font-weight:400">(separadas por coma)</span><input type="text" data-an-tags="${esc(r.k)}" value="${esc(S.an.ed&&S.an.ed.k===r.k?S.an.ed.tags:(n.tags||[]).join(', '))}" placeholder="reincidente, foco, consejo"></label>
+          <label class="radio"><input type="checkbox" data-an-rev="${esc(r.k)}" ${n.rev?'checked':''}> Revisado</label>
+          <div class="req-acts"><button class="btn small primary" data-an="nota" data-k="${esc(r.k)}">Guardar</button><button class="btn small" data-an="abrir" data-k="">Cerrar</button></div></div></div></td></tr>`:''}`; }).join('') || `<tr><td colspan="12" class="muted">${S.an.cargando?'Cargando…':C?'Esta carpeta no tiene requerimientos (o no coinciden con los filtros).':'Sin requerimientos en el período o con esos filtros.'}</td></tr>`}
+    </tbody></table></div>${L.length>S.an.lim?`<p class="note">Se muestran ${S.an.lim} de ${L.length}. <button class="btn small" data-an="mas">Ver más</button> · El Excel incluye todos.</p>`:''}`;
+}
+async function anGuardarNota(k, patch){
+  const n=anNota(k), id=n.id||anKid(k), d={k, nota:n.nota||'', tags:n.tags||[], rev:!!n.rev, ...patch, ms:Date.now(), por:S.miEmail||''};
+  await S.db.doc('anNotas/'+id).set(d); S.an.notas[k]={id,...d};
+}
+async function anExcel(){
+  const C=S.an.carpeta&&S.an.carpetas.find(c=>c.id===S.an.carpeta), L=anFiltradas();
+  if(!L.length) return toast('No hay requerimientos para exportar.', true);
+  const rows=[['Fuente','Fecha','Hora','N° / folio','Vía de ingreso','Tipo de requerimiento','Sub-categoría','Familia de delito','Grupo / subgrupo','Dirección','Unidad vecinal','Cuadrante','Móvil','Inspector','Estado','Derivado a','Detalle','Revisado','Etiquetas','Nota de análisis','Carpetas']]
+    .concat(L.map(r=>{ const n=anNota(r.k); return [r.src, r.fecha?dmy(fromDate(r.fecha)):'', r.hora, r.nro, r.via, r.tipo, r.sub, r.fam, r.del, r.dir, r.uv, r.cuad, r.movil, r.insp, r.est, r.der, r.det, n.rev?'Sí':'', (n.tags||[]).join(', '), n.nota||'', anCarpDe(r.k).map(c=>c.nombre).join(', ')]; }));
+  const hojas=[{name:'Requerimientos', rows, widths:[9,11,7,12,16,22,24,22,24,30,10,9,8,20,12,20,60,9,20,40,24]}];
+  if(C) hojas.push({name:'Notas de la carpeta', rows:[['Carpeta','Notas y conclusiones','Requerimientos'],[C.nombre, C.nota||'', (C.items||[]).length]], widths:[30,80,14]});
+  const nom=(C?C.nombre:`${S.an.desde}_a_${S.an.hasta}`).replace(/[^\wáéíóúñÁÉÍÓÚÑ -]/g,'').trim().replace(/\s+/g,'_');
+  try{ await S.downloads.save({filename:`Analisis_${nom}.xlsx`, data:new Blob([xlsxBytes(hojas)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }
+  catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
+}
+document.addEventListener('input', e=>{ const t=e.target; if(!t.closest || !t.closest('#an-root')) return;
+  if(t.id==='an-q'){ S.an.q=t.value; clearTimeout(S.an.qT); S.an.qT=setTimeout(()=>{ renderAn(); const x=$('#an-q'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } }, 350); }
+  if(t.id==='an-nueva') S.an.nueva=t.value;
+  if(t.id==='an-cnota' && S.an.carpeta) S.an.cNota[S.an.carpeta]=t.value;
+  if(t.dataset.anNota!=null || t.dataset.anTags!=null){ const k=t.dataset.anNota??t.dataset.anTags, n=anNota(k); if(!S.an.ed || S.an.ed.k!==k) S.an.ed={k, nota:n.nota||'', tags:(n.tags||[]).join(', ')}; if(t.dataset.anNota!=null) S.an.ed.nota=t.value; else S.an.ed.tags=t.value; } });
+document.addEventListener('change', async e=>{ const t=e.target; if(!t.closest || !t.closest('#an-root')) return;
+  if(t.id==='an-desde' && t.value){ S.an.desde=t.value; if(S.an.hasta<t.value) S.an.hasta=t.value; renderAn(); }
+  if(t.id==='an-hasta' && t.value){ S.an.hasta=t.value; if(S.an.desde>t.value) S.an.desde=t.value; renderAn(); }
+  if(t.dataset.anf){ S.an.f[t.dataset.anf]=t.value; S.an.lim=300; renderAn(); }
+  if(t.dataset.anSel!=null){ if(t.checked) S.an.sel.add(t.dataset.anSel); else S.an.sel.delete(t.dataset.anSel); renderAn(); }
+  if(t.dataset.anRev!=null){ try{ await anGuardarNota(t.dataset.anRev, {rev:t.checked}); }catch(err){ fail(err); } renderAn(); } });
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#an-root [data-an]'); if(!b) return; const a=b.dataset.an, C=S.an.carpeta&&S.an.carpetas.find(c=>c.id===S.an.carpeta);
+  try{
+    if(a==='cargar'){ S.an.sel.clear(); S.an.lim=300; return anCargar(); }
+    if(a==='carp'){ S.an.carpeta=b.dataset.id||''; S.an.borrarC=''; S.an.lim=300; return renderAn(); }
+    if(a==='abrir'){ S.an.abierto=S.an.abierto===b.dataset.k?'':(b.dataset.k||''); S.an.ed=null; return renderAn(); }
+    if(a==='mas'){ S.an.lim+=300; return renderAn(); }
+    if(a==='limpiar'){ S.an.f={}; S.an.q=''; return renderAn(); }
+    if(a==='selall'){ const L=anFiltradas(), todos=L.every(r=>S.an.sel.has(r.k)); L.forEach(r=>todos?S.an.sel.delete(r.k):S.an.sel.add(r.k)); return renderAn(); }
+    if(a==='selno'){ S.an.sel.clear(); return renderAn(); }
+    if(a==='xlsx') return anExcel();
+    if(a==='crear'){ const nom=(S.an.nueva||'').trim(); if(!nom) return toast('Escribe el nombre de la carpeta.', true); if(S.an.carpetas.some(c=>normMot(c.nombre)===normMot(nom))) return toast('Ya existe una carpeta con ese nombre.', true);
+      const id=nuevoId(), d={nombre:nom, nota:'', items:[...S.an.sel], creadoMs:Date.now(), por:S.miEmail||''}; b.disabled=true; await S.db.doc('anCarpetas/'+id).set(d); S.an.carpetas.unshift({id,...d}); S.an.nueva=''; toast(`Carpeta "${nom}" creada${d.items.length?' con '+d.items.length+' requerimientos':''}.`); S.an.sel.clear(); return renderAn(); }
+    if(a==='agregar'){ const dest=($('#an-dest')||{}).value, D=S.an.carpetas.find(c=>c.id===dest); if(!D) return toast('Elige la carpeta.', true);
+      const items=[...new Set([...(D.items||[]), ...S.an.sel])], n=items.length-(D.items||[]).length; b.disabled=true; await S.db.doc('anCarpetas/'+D.id).update({items, editMs:Date.now()}); D.items=items; toast(`${n} agregado${n===1?'':'s'} a "${D.nombre}".`); S.an.sel.clear(); return renderAn(); }
+    if(a==='quitar' && C){ const items=(C.items||[]).filter(k=>!S.an.sel.has(k)); b.disabled=true; await S.db.doc('anCarpetas/'+C.id).update({items, editMs:Date.now()}); C.items=items; S.an.sel.clear(); toast('Quitados de la carpeta.'); return renderAn(); }
+    if(a==='cnota' && C){ const nota=S.an.cNota[C.id]??C.nota??''; b.disabled=true; await S.db.doc('anCarpetas/'+C.id).update({nota, editMs:Date.now()}); C.nota=nota; delete S.an.cNota[C.id]; toast('Notas guardadas.'); return renderAn(); }
+    if(a==='cborrar'){ S.an.borrarC=b.dataset.id; return renderAn(); }
+    if(a==='cborrar-no'){ S.an.borrarC=''; return renderAn(); }
+    if(a==='cborrar-ok' && C){ b.disabled=true; await S.db.doc('anCarpetas/'+C.id).delete(); S.an.carpetas=S.an.carpetas.filter(c=>c.id!==C.id); S.an.carpeta=''; S.an.borrarC=''; toast('Carpeta borrada.'); return renderAn(); }
+    if(a==='nota'){ const k=b.dataset.k, ed=S.an.ed&&S.an.ed.k===k?S.an.ed:null, n=anNota(k); const nota=ed?ed.nota:(n.nota||''), tags=(ed?ed.tags:(n.tags||[]).join(',')).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+      b.disabled=true; await anGuardarNota(k, {nota:nota.trim(), tags:[...new Set(tags)]}); S.an.ed=null; S.an.abierto=''; toast('Guardado.'); return renderAn(); }
+    if(a==='revsel'){ b.disabled=true; for(const k of S.an.sel){ await anGuardarNota(k, {rev:true}); } toast(`${S.an.sel.size} marcados como revisados.`); S.an.sel.clear(); return renderAn(); }
+  }catch(err){ fail(err); b.disabled=false; }
+});
 /* ---------- Despacho de requerimientos de la central a los móviles (semáforo de prioridad) ---------- */
 const DP_PRIO={rojo:{t:'Urgente', e:'🔴', c:'#dc3c3d', min:2}, amarillo:{t:'Prioritario', e:'🟡', c:'#e0a100', min:5}, verde:{t:'Puede esperar', e:'🟢', c:'#0aac23', min:15}};
 const DP_ORD={rojo:0, amarillo:1, verde:2};
@@ -6404,7 +6546,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest && e.target.clo
   if(a==='next' && addDays(S.sem.ws,7)<=Date.now()){ S.sem.ws=addDays(S.sem.ws,7); semCargar(); }
   if(a==='recargar'){ delete S.sem.cache[S.sem.ws]; semCargar(true); }
   if(a==='pdf'){ document.body.classList.add('print-sem'); setTimeout(()=>{ try{ window.print(); }catch(_){ toast('Usa Ctrl+P para imprimir o guardar en PDF.'); } setTimeout(()=>document.body.classList.remove('print-sem'),500); },100); } });
-function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
+function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tan=$('#tab-analisis'); if(tan) tan.hidden=!verAn(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
 
 /* ---------- arranque ---------- */
 (async ()=>{
