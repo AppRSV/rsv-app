@@ -1,11 +1,24 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 2.7
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 2.8
 ===============================================
-Trae 3 archivos: index.html, sw.js y rsv.js. Súbelos a GitHub y reemplaza los que están.
-La pantalla de ingreso dice "versión 2.7". No hay que hacer nada en Supabase.
-Incluye todo lo de la 2.6 (Mesón de análisis).
+Trae 3 archivos: index.html, sw.js y rsv.js. Súbelos a GitHub y reemplaza los que están
+(rsv-app → Add file → Upload files → Commit changes). La pantalla de ingreso dice "versión 2.8".
+No hay que hacer nada en Supabase. Incluye todo lo de la 2.7.
 
-Cambio:
-- El rol "Analista de datos" ve lo mismo que la central (Tablero, Requerimientos y
-  Planilla central) y además la pestaña "Mesón de análisis".
-- Para asignarlo: Ajustes → Cuentas y roles → escribir el correo → elegir
-  "Analista de datos" → Agregar.
+Novedades:
+1) EMERGENCIA DSP (pestaña "🚨 Emergencias")
+   - GRD solicita activarla (nombre, motivo y stock de nylon y sacos). El coordinador la
+     autoriza desde la pestaña RSV o el aviso del tablero. Si la crea el coordinador, se activa sola.
+   - Solicitudes: la central (también con "＋ Solicitud de emergencia" sobre la planilla) y las
+     direcciones municipales (rol nuevo "Dirección municipal (emergencias)"). Se marca qué solicita
+     (nylon, sacos, otro), sin cantidades.
+   - Se asignan solo a móviles con inspector asignado; los móviles también pueden "Tomar" pendientes.
+   - Móviles en modo EMERGENCIA DSP: puntos fijos suspendidos (se descuenta de la meta). El inspector
+     informa cuánto entregó, foto y firma del vecino, o "No ubicado". El stock se descuenta solo
+     (los inspectores no ven el stock).
+   - Albergue (coordinado con DIDECO) y FIBE: el inspector los informa; GRD los gestiona con
+     acciones al costado y cierre del caso.
+   - Excel por emergencia: solicitudes, albergue, FIBE y resumen.
+2) Pestaña "RSV" (antes "OIRS RSV"): autorizaciones pendientes + OIRS de RSV.
+3) "Ver la app como…": grupo Central (centralista, analista, supervisor, jefatura).
+4) Combustible: "Corregir" con km, tipo, voucher y foto; el inspector edita sus cargas del turno.
+5) La pestaña "Requerimientos" ahora se llama "Derivaciones y solicitudes".

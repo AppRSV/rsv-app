@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=2.7"></script>
+<script src="rsv.js?v=2.8"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -495,7 +495,14 @@ tr.editing td{background:var(--accent-soft)}
 .ins-head #cb-mes{width:auto}.bt-dia{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.bt-dia input{width:auto}
 .bt-f{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--surface)}.bt-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.bt-h b{font-family:var(--f-display);font-size:20px;color:var(--deep)}
 .bt-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.bt-ed label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
-tr.cb-on td{background:var(--accent-soft)}
+tr.cb-on td{background:var(--accent-soft)}.cb-mias{display:grid;gap:4px;margin:-6px 0 12px}.cb-mia{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.em-ban{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;width:100%;text-align:left;border:0;border-radius:10px;padding:10px 14px;margin:0 0 10px;font:inherit;font-size:15px}.em-ban.act{background:#b42318;color:#fff;cursor:pointer;animation:cobPulse 1.6s ease-in-out infinite}.em-ban.act .reqs-ver{color:#fff;margin-left:auto}.em-ban.pend{background:#fff3d6;color:#6b4500;border:1px solid #f0c58c}
+.em-big{font-size:17px;padding:14px 20px;background:#b42318;border-color:#b42318}.em-sol{border:1px solid var(--line);border-left:5px solid #cfc6d8;border-radius:10px;padding:8px 12px;margin:6px 0;display:grid;gap:3px;background:#fff}.em-sol.p-alta{border-left-color:#b42318}.em-sol.p-med{border-left-color:#e0a100}
+.em-sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.em-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.em-acts select{width:auto}.em-ok{color:var(--street);font-size:13px;font-weight:600}
+.em-card{border:2px solid #b42318;display:grid;gap:6px}.em-card.p-alta{border-width:3px}.em-ent{display:grid;gap:8px;margin-top:6px}.em-firma{display:grid;gap:4px}.em-firma canvas{width:100%;height:150px;border:1px dashed #6c6177;border-radius:8px;background:#fff;touch-action:none}
+body.modo-insp .em-ban.act{animation:none}.em-flags{display:grid;gap:6px;padding:8px 10px;border-radius:8px;background:#f3edf6}
+.em-caso{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:12px;border:1px solid var(--line);border-left:5px solid #b42318;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}.em-caso.gestion{border-left-color:#e0a100}.em-caso.cerrado{border-left-color:var(--street);opacity:.85}@media(max-width:760px){.em-caso{grid-template-columns:1fr}}
+.em-ci{display:grid;gap:3px;align-content:start}.em-cacc{display:grid;gap:5px;align-content:start;background:var(--base-bg);border-radius:8px;padding:8px 10px}.em-paso{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.em-paso input{flex:1 1 140px;width:auto;padding:5px 8px}.em-paso select{width:auto}.em-paso.ok{color:var(--street)}.em-paso .muted{font-size:11.5px}.em-ban .btn{color:#3b2448;background:#fff;border-color:#fff;font-weight:700}.em-ban .btn:hover{background:#fde8e6}
 .an-carps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.anc-ch{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--ink);font-size:14px;white-space:nowrap}.an-lnk{border:0;background:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-align:left;text-decoration:underline dotted}.anc-ch b{color:var(--accent);margin-left:4px}.anc-ch.on{background:var(--accent);color:#fff;border-color:var(--accent)}.anc-ch.on b{color:#fff}
 .an-nueva{display:flex;gap:6px;margin-left:auto}.an-nueva input{width:200px}.an-cbox{margin:6px 0;display:grid;gap:8px}
 .an-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--base-bg);font-size:14px}.an-selbar select{width:auto}
@@ -767,7 +774,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   <nav class="tabs" role="tablist">
     <button role="tab" id="tab-tablero" data-tab="tablero" aria-selected="true">Tablero</button>
     <button role="tab" id="tab-semana" data-tab="semana" aria-selected="false" hidden>Resumen semanal</button>
-    <button role="tab" id="tab-reqs" data-tab="reqs" aria-selected="false">Requerimientos <span class="tab-badge" id="reqs-badge" hidden></span></button>
+    <button role="tab" id="tab-reqs" data-tab="reqs" aria-selected="false">Derivaciones y solicitudes <span class="tab-badge" id="reqs-badge" hidden></span></button>
     <button role="tab" id="tab-historial" data-tab="historial" aria-selected="false">Historial</button>
     <button role="tab" id="tab-ajustes" data-tab="ajustes" aria-selected="false">Flota y inspectores</button>
     <button role="tab" id="tab-mant" data-tab="mant" aria-selected="false" hidden>Mantención <span class="tab-badge" id="mant-badge" hidden></span></button>
@@ -779,8 +786,9 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
     <button role="tab" id="tab-oirs" data-tab="oirs" aria-selected="false" hidden>OIRS <span class="tab-badge" id="oirs-badge" hidden></span></button>
     <button role="tab" id="tab-bitacoras" data-tab="bitacoras" aria-selected="false" hidden>Bitácoras</button>
     <button role="tab" id="tab-analisis" data-tab="analisis" aria-selected="false" hidden>Mesón de análisis</button>
+    <button role="tab" id="tab-emerg" data-tab="emerg" aria-selected="false" hidden>🚨 Emergencias <span class="tab-badge" id="emerg-badge" hidden></span></button>
     <button role="tab" id="tab-combustible" data-tab="combustible" aria-selected="false" hidden>Combustible</button>
-    <button role="tab" id="tab-oirsrsv" data-tab="oirsrsv" aria-selected="false" hidden>OIRS RSV <span class="tab-badge" id="oirsrsv-badge" hidden></span></button>
+    <button role="tab" id="tab-oirsrsv" data-tab="oirsrsv" aria-selected="false" hidden>RSV <span class="tab-badge" id="oirsrsv-badge" hidden></span></button>
     <button role="tab" id="tab-programas" data-tab="programas" aria-selected="false" hidden>Programas DSP</button>
     <button role="tab" id="tab-vif" data-tab="vif" aria-selected="false" hidden>Visita de apoyo · Centro de la Mujer</button>
     <button role="tab" id="tab-espacio" data-tab="espacio" aria-selected="false" hidden>Espacio</button>
@@ -892,9 +900,10 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   <section id="view-semana" hidden><div id="sem-root"></div></section>
   <section id="view-inspdep" hidden><div id="ins-root"></div></section>
   <section id="view-oirs" hidden><div id="oirs-root"></div></section>
-  <section id="view-oirsrsv" hidden><div id="oirsrsv-root"></div></section>
+  <section id="view-oirsrsv" hidden><h2 class="sec-h">RSV · coordinación</h2><div id="rsv-aut" style="margin-bottom:16px"></div><div id="oirsrsv-root"></div></section>
   <section id="view-bitacoras" hidden><div id="bit-root"></div></section>
   <section id="view-analisis" hidden><div id="an-root"></div></section>
+  <section id="view-emerg" hidden><div id="emerg-root"></div></section>
   <section id="view-combustible" hidden><div id="comb-root"></div></section>
 
   <section id="view-puntos" hidden>
@@ -907,7 +916,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   </section>
 
   <section id="view-reqs" hidden>
-    <h2 class="sec-h">Requerimientos de la calle</h2>
+    <h2 class="sec-h">Derivaciones y solicitudes</h2>
     <p class="note" style="margin:-4px 0 12px">Lo que registran los inspectores en los puntos fijos. Derívalos a la unidad que corresponda y ciérralos cuando estén resueltos.</p>
     <div id="reqs-box"></div>
     <div id="reqs-del" class="reqs-del" hidden></div>
@@ -1040,7 +1049,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='2.7'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='2.8'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1125,22 +1134,23 @@ setInterval(tick,1000); setInterval(tickDur,30000); tick();
 
 /* ---------- pestañas ---------- */
 function showTab(name){
-  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
+  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
   $('#view-insp').hidden=true;
   const perm = S.isOwner ? null : [...new Set((S.roles||[S.rol]).flatMap(permDe))];
   if(perm && !perm.includes(name)) name=perm[0];
   $('nav.tabs').hidden = !!perm && perm.length<2;
-  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
-  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
+  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
+  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
   try{ localStorage.setItem('cm-tab',name); }catch(e){}
   if(name==='historial' && !S.histUnsub) subscribeHist();
   if(name==='historial') gaCargar();
   if(name==='semana') semCargar();
   if(name==='inspdep'){ insSubscribe(); renderIns(); }
   if(name==='oirs'){ oirsSubscribe(); renderOirs(); }
-  if(name==='oirsrsv'){ oirsSubscribe(); renderOirs(); }
+  if(name==='oirsrsv'){ oirsSubscribe(); renderOirs(); emSubscribe(); renderRsvAut(); }
   if(name==='bitacoras') renderBit();
   if(name==='analisis') renderAn();
+  if(name==='emerg') renderEm();
   if(name==='combustible') renderComb();
   if(name==='espacio' && !S.esp.counts && !S.esp.cargando) cargarEspacio();
   if(name==='deptos' && verDeptos()) renderDeptos();
@@ -1160,7 +1170,7 @@ function renderTels(){
   const L=S.tels||[];
   const P=S.perfiles||{}, quien=uid=>{ const p=P[uid]||{}; return p.email||p.name||'Cuenta sin nombre'; };
   ul.innerHTML=(L.length?L.map((t,i)=>{ const m=S.moviles.find(x=>x.id===t.movilId);
-    const rol=t.rol||'telefono', rtxt={telefono:'Teléfono de móvil · '+(m?esc(lbl(m.numero)):'elige el móvil al entrar'), jefatura:'Jefatura · solo lectura', directora:'Directora · tablero, resumen, planilla, departamentos, programas y OIRS', bitacoras:'Encargada de bitácoras · solo bitácoras', analista:'Analista de datos · lo mismo que la central + mesón de análisis', combustible:'Encargada de combustible · solo cargas de combustible', supervisor:'Supervisor · tablero e historial', ...Object.fromEntries(DEPTOS.map(d=>[d.rol, d.nombre+' · solo su departamento'])), ...Object.fromEntries(PROGRAMAS.map(d=>[d.rol, d.nombre+' · solo sus derivaciones'])), vif:'Visitas VIF · solo visitas de apoyo del Centro de la Mujer', insp_func:'Funcionario de Inspección · bitácora, tareas y sus OIRS', esp_func:'Funcionario de Espacios Públicos · sus OIRS', grd_func:'Funcionario de GRD · sus OIRS', oirs:'Encargada OIRS · registra y deriva OIRS'}[rol] || rol;
+    const rol=t.rol||'telefono', rtxt={telefono:'Teléfono de móvil · '+(m?esc(lbl(m.numero)):'elige el móvil al entrar'), jefatura:'Jefatura · solo lectura', directora:'Directora · tablero, resumen, planilla, departamentos, programas y OIRS', bitacoras:'Encargada de bitácoras · solo bitácoras', analista:'Analista de datos · lo mismo que la central + mesón de análisis', dir_muni:'Dirección municipal · solo ingresa solicitudes de Emergencia DSP', combustible:'Encargada de combustible · solo cargas de combustible', supervisor:'Supervisor · tablero e historial', ...Object.fromEntries(DEPTOS.map(d=>[d.rol, d.nombre+' · solo su departamento'])), ...Object.fromEntries(PROGRAMAS.map(d=>[d.rol, d.nombre+' · solo sus derivaciones'])), vif:'Visitas VIF · solo visitas de apoyo del Centro de la Mujer', insp_func:'Funcionario de Inspección · bitácora, tareas y sus OIRS', esp_func:'Funcionario de Espacios Públicos · sus OIRS', grd_func:'Funcionario de GRD · sus OIRS', oirs:'Encargada OIRS · registra y deriva OIRS'}[rol] || rol;
     const masOpen=S.telMas===i;
     return `<li><span><b>${esc(t.email||quien(t.uid))}</b><br><span class="muted" style="font-size:12px">${rtxt}</span></span><span>${rol!=='telefono'&&!masOpen?`<button class="xbtn" data-tel-mas="${i}" title="Agregar otro rol a esta cuenta" style="font-size:12px">+ rol</button>`:''}<button class="xbtn" data-tel-del="${i}" title="Quitar este rol">×</button></span>
       ${masOpen?`<div class="tel-act"><select data-tel-masrol="${i}">${ROL_OPTS().replace(/<option value="telefono"[^>]*>[^<]*<\/option>/,'')}</select><button class="btn small primary" data-tel-masok="${i}">Agregar rol</button><button class="btn small" data-tel-masno="1">Cancelar</button></div>`:''}</li>`; }).join(''):'<li class="muted">Sin cuentas con rol asignado. Las demás cuentas son Central.</li>')
@@ -1197,13 +1207,13 @@ document.addEventListener('click', async e=>{
 const tieneRol = r => (S.roles||[S.rol]).includes(r);
 const ROL_LECTURA=['jefatura','directora'];
 function permDe(r){ const dep=DEPTOS.find(d=>d.rol===r), prg=PROGRAMAS.find(d=>d.rol===r);
-  if(r==='vif') return ['vif']; if(r==='insp_func') return ['inspdep','oirs']; if(['oirs','esp_func','grd_func'].includes(r)) return ['oirs'];
-  if(dep) return dep.id==='insp'?['deptos','inspdep','oirs']:['deptos','oirs']; if(prg) return ['programas'];
-  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible']; if(r==='analista') return ['tablero','reqs','planilla','analisis'];
-  if(r==='directora') return ['tablero','semana','planilla','deptos','programas','oirs'];
-  if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas'];
-  if(r==='supervisor') return ['tablero','reqs','historial'];
-  return ['tablero','reqs','planilla']; }
+  if(r==='vif') return ['vif']; if(r==='insp_func') return ['inspdep','oirs']; if(r==='grd_func') return ['oirs','emerg']; if(['oirs','esp_func'].includes(r)) return ['oirs'];
+  if(dep) return dep.id==='insp'?['deptos','inspdep','oirs']:dep.id==='grd'?['deptos','oirs','emerg']:['deptos','oirs']; if(prg) return ['programas'];
+  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible']; if(r==='analista') return ['tablero','reqs','planilla','analisis','emerg']; if(r==='dir_muni') return ['emerg'];
+  if(r==='directora') return ['tablero','semana','planilla','deptos','programas','oirs','emerg'];
+  if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas','emerg'];
+  if(r==='supervisor') return ['tablero','reqs','historial','emerg'];
+  return ['tablero','reqs','planilla','emerg']; }
 function aplicarRol(){
   const mios=(S.tels||[]).filter(x=>(S.miId && x.uid===S.miId) || (S.miEmail && x.email && String(x.email).toLowerCase()===S.miEmail));
   let roles=[...new Set(mios.map(x=>x.rol||'telefono'))]; if(roles.includes('telefono')) roles=['telefono'];
@@ -1219,6 +1229,7 @@ function aplicarRol(){
     try{ showTab(perm.includes(tab)?tab:perm[0]); }catch(_){}
     return; }
   if(S.rol==='bitacoras' || S.rol==='combustible'){ document.body.classList.add('rol-depto'); try{ showTab(S.rol); }catch(_){} return; }
+  if(S.rol==='dir_muni'){ document.body.classList.add('rol-depto'); try{ emSubscribe(); showTab('emerg'); }catch(_){} return; }
   if(S.rol==='analista'){ try{ showTab(localStorage.getItem('cm-tab')||'analisis'); }catch(_){} return; }
   if(S.rol==='directora'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Dirección: solo lectura. En OIRS puedes indicar a qué unidad va cada una.'; }catch(_){} }, 0); try{ oirsSubscribe(); showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
   if(S.rol==='jefatura'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); const b=$('#banner'); b.textContent='Acceso de Jefatura: solo lectura.'; }catch(_){} }, 0); try{ showTab(localStorage.getItem('cm-tab')||'tablero'); }catch(_){} return; }
@@ -1242,17 +1253,18 @@ function renderVerComo(){
   const sel=$('#ver-como'); if(!sel) return;
   sel.hidden = !(S.isOwner || S.preview) || !!S.preview || S.modoInsp;
   if(sel.dataset.ok) return; sel.dataset.ok='1';
-  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Funcionarios de departamento"><option value="insp_func">Funcionario de Inspección</option><option value="esp_func">Funcionario de Espacios Públicos</option><option value="grd_func">Funcionario de GRD</option></optgroup><optgroup label="OIRS"><option value="oirs">Encargada OIRS</option></optgroup><optgroup label="Dirección"><option value="directora">Directora</option></optgroup><optgroup label="Movilización"><option value="bitacoras">Encargada de bitácoras</option><option value="analista">Analista de datos</option><option value="combustible">Encargada de combustible</option></optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
+  sel.innerHTML=`<option value="">Ver la app como…</option><optgroup label="Central"><option value="central">Central (centralista)</option><option value="analista">Analista de datos</option><option value="supervisor">Supervisor</option><option value="jefatura">Jefatura</option></optgroup><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.rol}">${d.nombre}</option>`).join('')}</optgroup><optgroup label="Funcionarios de departamento"><option value="insp_func">Funcionario de Inspección</option><option value="esp_func">Funcionario de Espacios Públicos</option><option value="grd_func">Funcionario de GRD</option></optgroup><optgroup label="OIRS"><option value="oirs">Encargada OIRS</option></optgroup><optgroup label="Dirección"><option value="directora">Directora</option></optgroup><optgroup label="Movilización"><option value="bitacoras">Encargada de bitácoras</option><option value="dir_muni">Dirección municipal (emergencias)</option><option value="combustible">Encargada de combustible</option></optgroup><optgroup label="Centro de la Mujer"><option value="vif">Funcionaria · Visitas VIF</option></optgroup>`;
   sel.addEventListener('change',()=>{ if(sel.value) verComo(sel.value); });
 }
 function verComo(rol){
-  const nom = (DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol==='esp_func'?'funcionario de Espacios Públicos':rol==='grd_func'?'funcionario de GRD':rol==='oirs'?'encargada OIRS':rol==='directora'?'directora':rol==='bitacoras'?'encargada de bitácoras':rol==='analista'?'analista de datos':rol==='combustible'?'encargada de combustible':rol);
+  const nom = rol==='central'?'central (centralista)':rol==='supervisor'?'supervisor':rol==='jefatura'?'jefatura':(DEPTOS.find(d=>d.rol===rol)||PROGRAMAS.find(d=>d.rol===rol)||{}).nombre || (rol==='vif'?'funcionaria de Visitas VIF':rol==='insp_func'?'funcionario de Inspección':rol==='esp_func'?'funcionario de Espacios Públicos':rol==='grd_func'?'funcionario de GRD':rol==='oirs'?'encargada OIRS':rol==='directora'?'directora':rol==='bitacoras'?'encargada de bitácoras':rol==='analista'?'analista de datos':rol==='dir_muni'?'dirección municipal':rol==='combustible'?'encargada de combustible':rol);
   S.preview=rol; S.isOwner=false; S.rol=rol; S.roles=[rol]; S.miDepto=DEPTOS.find(d=>d.rol===rol)||null; S.miPrg=PROGRAMAS.find(d=>d.rol===rol)||null; S.miId=S.miId||'coordinacion-vista-previa';
-  document.body.classList.add('rol-depto');
+  if(!['central','analista','supervisor','jefatura'].includes(rol)) document.body.classList.add('rol-depto');
+  if(rol==='jefatura'){ document.body.classList.add('rol-lectura'); setTimeout(()=>{ try{ setReadOnly(); }catch(_){} }, 0); }
   const bar=$('#prev-bar'); bar.hidden=false; bar.innerHTML=`👁 Estás viendo la app como <b>${esc(nom)}</b>. Lo que hagas aquí se guarda de verdad. <button class="btn small" id="prev-salir">Volver a mi vista</button>`;
   $('#prev-salir').addEventListener('click',()=>location.reload());
   $('#ver-como').hidden=true;
-  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(rol==='insp_func'){ insSubscribe(); oirsSubscribe(); showTab('inspdep'); renderIns(); } else if(rol==='esp_func'||rol==='grd_func'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='oirs'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='directora'){ setReadOnly(); oirsSubscribe(); showTab('tablero'); } else if(rol==='bitacoras'||rol==='combustible'){ showTab(rol); } else if(rol==='analista'){ showTab('analisis'); renderAn(); } else if(S.miDepto){ oirsSubscribe(); showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
+  try{ if(rol==='vif'){ vifSubscribe(); showTab('vif'); renderVif(); } else if(rol==='insp_func'){ insSubscribe(); oirsSubscribe(); showTab('inspdep'); renderIns(); } else if(rol==='esp_func'||rol==='grd_func'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='oirs'){ oirsSubscribe(); showTab('oirs'); renderOirs(); } else if(rol==='directora'){ setReadOnly(); oirsSubscribe(); showTab('tablero'); } else if(rol==='bitacoras'||rol==='combustible'){ showTab(rol); } else if(rol==='analista'){ showTab('analisis'); renderAn(); } else if(rol==='central'||rol==='supervisor'||rol==='jefatura'){ showTab('tablero'); try{ renderAll(); emAvisos(); }catch(_){} } else if(rol==='dir_muni'){ emSubscribe(); showTab('emerg'); } else if(S.miDepto){ oirsSubscribe(); showTab('deptos'); renderDeptos(); } else { showTab('programas'); renderProgramas(); } }catch(_){}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -1332,7 +1344,7 @@ const opDe = r => r.opId ? S.ops.find(o=>o.id===r.opId && o.estado==='programado
 const opFH = o => { const d=new Date(o.ms); return `${d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')} ${ddmm(o.fecha)} · ${o.hora}`; };
 const opPuede = () => S.canWrite && (S.isOwner || (S.miDepto && S.miDepto.id==='esp'));
 const verPrg = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miPrg;
-const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['esp_func','Funcionario de Espacios Públicos'],['grd_func','Funcionario de GRD'],['oirs','Encargada OIRS'],['directora','Directora'],['bitacoras','Encargada de bitácoras'],['analista','Analista de datos'],['combustible','Encargada de combustible'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
+const ROL_OPTS = sel => [['telefono','Teléfono de móvil'],['insp_func','Funcionario de Inspección'],['esp_func','Funcionario de Espacios Públicos'],['grd_func','Funcionario de GRD'],['oirs','Encargada OIRS'],['directora','Directora'],['bitacoras','Encargada de bitácoras'],['analista','Analista de datos'],['dir_muni','Dirección municipal (solicitudes de emergencia)'],['combustible','Encargada de combustible'],['jefatura','Jefatura (solo lectura)'],['supervisor','Supervisor'],...DEPTOS.map(d=>[d.rol,d.nombre]),...PROGRAMAS.map(d=>[d.rol,d.nombre]),['vif','Visitas VIF · Centro de la Mujer']].map(([v,t])=>`<option value="${v}" ${sel===v?'selected':''}>${t}</option>`).join('');
 S.telRolSel={};
 const PL_DERIV={}; // tipo de requerimiento -> unidad sugerida (configurable desde "Configurar planilla")
 const sugDe = t => PL_DERIV[t]!==undefined ? PL_DERIV[t] : ((DEPTOS.find(d=>d.cat===t)||{}).nombre||'');
@@ -2680,7 +2692,7 @@ function pfCalc(movilId, a, s, regs){
   const T=pfTramos(a,s), dur=Math.max(1,s.fin-s.ini), byQ={};
   const mine=(regs||[]).filter(r=>r.movilId===movilId && r.turnoFecha===s.fecha && r.turno===s.turno && r.finMs);
   T.forEach(t=>{ const q=funCuad(t.fun); if(q) byQ[q]=(byQ[q]||0)+(t.hasta-t.desde)/dur; });
-  let tot=0, hec=0, cap=0; const det=[]; const red=dpFracTurno(movilId, s);
+  let tot=0, hec=0, cap=0; const det=[]; const red=Math.min(1, dpFracTurno(movilId, s)+emFracTurno(s));
   Object.entries(byQ).forEach(([q,frac])=>{ const pts=S.puntos.filter(p=>p.cuadrante===q); if(!pts.length) return; const ids=new Set(pts.map(p=>p.id));
     const h=new Set(mine.filter(r=>ids.has(r.puntoId)).map(r=>r.puntoId)).size, prog0=T.length===1?pts.length:Math.max(1,Math.round(pts.length*frac)), prog=red>0?Math.max(1,Math.round(prog0*(1-red))):prog0;
     tot+=prog; hec+=h; cap+=Math.min(h,prog); det.push({q, prog, h, total:pts.length, frac:Math.round(frac*100)}); });
@@ -4053,13 +4065,15 @@ S.cb={form:null, up:false, list:[], mes:mesKey(new Date()), movil:'', tipo:'', s
 const CB_TIPOS=['Gasolina','Diésel'];
 function cbInspHtml(m, a, s){
   const f=S.cb.form; if(!S.canWrite || !a || !s) return '';
-  if(!f) return `<button class="btn insp-big cb-btn" data-act="cb-abrir">⛽ Cargué combustible</button>`;
-  return `<div class="insp-card cb-card"><h2>Carga de combustible</h2>
+  if(!f){ const k=`${m.id}_${s.fecha}_${s.turno}`; if(S.cb.mk!==k && S.db){ S.cb.mk=k; S.cb.mias=[]; S.db.collection('combustible').where('movilId','==',m.id).get().then(sn=>{ S.cb.mias=sn.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.turnoFecha===s.fecha && c.turno===s.turno).sort((x,y)=>x.ms-y.ms); renderInsp(); }).catch(()=>{}); }
+    const M=S.cb.mias||[];
+    return `<button class="btn insp-big cb-btn" data-act="cb-abrir">⛽ Cargué combustible</button>${M.length?`<div class="cb-mias">${M.map(c=>`<div class="cb-mia"><span>⛽ ${fmtHora(c.ms)} · ${String(c.litros??'').replace('.',',')} L · $${Number(c.total||0).toLocaleString('es-CL')} · voucher ${esc(c.voucher||'—')}${c.corregidoMs?' <span class="muted">(corregida)</span>':''}</span><button class="btn small" data-act="cb-editar" data-id="${c.id}">Editar</button></div>`).join('')}</div>`:''}`; }
+  return `<div class="insp-card cb-card"><h2>${f.editId?'Corregir carga de combustible':'Carga de combustible'}</h2>
     <div class="op-fl"><label>Kilometraje<input type="text" inputmode="numeric" id="cb-km" value="${esc(f.km||'')}"></label><label>Tipo<select id="cb-tipo">${CB_TIPOS.map(t=>`<option ${f.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="op-fl"><label>Litros<input type="text" inputmode="decimal" id="cb-lt" value="${esc(f.lt||'')}" placeholder="Ej.: 35,5"></label><label>Valor por litro<input type="text" inputmode="numeric" id="cb-vl" value="${esc(f.vl||'')}" placeholder="Ej.: 1290"></label></div>
     <div class="op-fl"><label>Total cargado ($)<input type="text" inputmode="numeric" id="cb-tot" value="${esc(f.tot||'')}" placeholder="Se calcula solo"></label><label>N° de voucher<input type="text" id="cb-vo" value="${esc(f.vo||'')}"></label></div>
-    ${S.assets?(f.foto?`<span class="foto-ok">✓ Foto del voucher</span>`:`<label class="foto-btn foto-obl" aria-disabled="${!!S.cb.up}"><input type="file" accept="image/*" id="cb-foto">${S.cb.up?'Subiendo…':'Foto del voucher (obligatoria)'}</label>`):''}
-    <div class="dp-acts"><button class="btn primary insp-big" data-act="cb-guardar">Guardar carga</button><button class="btn" data-act="cb-cancel">Cancelar</button></div></div>`;
+    ${S.assets?(f.foto?(f.editId?`<label class="foto-btn" aria-disabled="${!!S.cb.up}"><input type="file" accept="image/*" id="cb-foto">${S.cb.up?'Subiendo…':'✓ Foto del voucher · cambiar'}</label>`:`<span class="foto-ok">✓ Foto del voucher</span>`):`<label class="foto-btn foto-obl" aria-disabled="${!!S.cb.up}"><input type="file" accept="image/*" id="cb-foto">${S.cb.up?'Subiendo…':'Foto del voucher (obligatoria)'}</label>`):''}
+    <div class="dp-acts"><button class="btn primary insp-big" data-act="cb-guardar">${f.editId?'Guardar corrección':'Guardar carga'}</button><button class="btn" data-act="cb-cancel">Cancelar</button></div></div>`;
 }
 // litros: el punto y la coma siempre son decimales (40.123 L del voucher = 40,123 L)
 const numLt = v => { const t=String(v??'').trim().replace(/[\sLl]/g,''); if(!t) return null; if(t.includes('.')&&t.includes(',')) return numCL(t); const n=Number(t.replace(',','.')); return isFinite(n)?n:null; };
@@ -4074,6 +4088,7 @@ $('#insp-root').addEventListener('change', async e=>{
 async function cbAccion(a, b){
   if(a==='cb-abrir'){ S.cb.form={tipo:'Gasolina'}; return renderInsp(); }
   if(a==='cb-cancel'){ S.cb.form=null; return renderInsp(); }
+  if(a==='cb-editar'){ const c=(S.cb.mias||[]).find(x=>x.id===b.dataset.id); if(!c) return; S.cb.form={editId:c.id, tipo:c.tipo||'Gasolina', km:c.km!=null?String(c.km):'', lt:c.litros!=null?String(c.litros).replace('.',','):'', vl:c.valorLitro!=null?String(c.valorLitro):'', tot:c.total!=null?String(c.total):'', totManual:true, vo:c.voucher||'', foto:(c.fotos||[])[0]||''}; return renderInsp(); }
   const f=S.cb.form, m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id);
   const km=parseKm(f.km), lt=numLt(f.lt), vl=numCL(f.vl), tot=numCL(f.tot);
   if(!esMovPrueba(m)){
@@ -4083,8 +4098,11 @@ async function cbAccion(a, b){
   if(tot>CB_MAX_TOT) return toast(`Revisa el total: $${tot.toLocaleString('es-CL')} es demasiado para una carga.`, true);
   if(vl && Math.abs(lt*vl-tot)>Math.max(500, tot*0.03)) return toast(`El total no calza con litros × valor ($${Math.round(lt*vl).toLocaleString('es-CL')}). Revísalo.`, true); }
   b.disabled=true;
+  if(f.editId){ const c=(S.cb.mias||[]).find(x=>x.id===f.editId)||{};
+    const upd={km, litros:lt, valorLitro:vl, total:tot, tipo:f.tipo||'Gasolina', voucher:(f.vo||'').trim(), fotos:f.foto?[f.foto]:(c.fotos||[]), corregidoMs:Date.now(), corregidoPor:(as?as.conductor:'')+' (inspector)', antes:{km:c.km??null, tipo:c.tipo||'', voucher:c.voucher||'', fotos:c.fotos||[], litros:c.litros??null, valorLitro:c.valorLitro??null, total:c.total??null}};
+    try{ await S.db.doc('combustible/'+f.editId).update(upd); Object.assign(c,upd); S.cb.form=null; toast('Carga corregida.'); }catch(err){ fail(err); b.disabled=false; } return renderInsp(); }
   try{ await S.db.doc('combustible/'+nuevoId()).set({movilId:m.id, movil:String(m.numero), patente:m.patente||m.descripcion||'', conductor:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:toDateInput(Date.now()), ms:Date.now(), km, litros:lt, valorLitro:vl, total:tot, tipo:f.tipo||'Gasolina', voucher:(f.vo||'').trim(), fotos:f.foto?[f.foto]:[]});
-    S.cb.form=null; toast('Carga de combustible registrada.'); }catch(err){ fail(err); b.disabled=false; }
+    S.cb.form=null; S.cb.mk=''; toast('Carga de combustible registrada.'); }catch(err){ fail(err); b.disabled=false; }
   renderInsp();
 }
 // ---- roles y vistas
@@ -4245,7 +4263,8 @@ const cbAlertas = c => { const al=[]; if(!(c.fotos||[]).length) al.push('sin fot
 const cbMal = c => c.litros>CB_MAX_LT || c.total>CB_MAX_TOT;
 function cbEditHtml(c){
   const e=S.cb.edit;
-  return `<tr class="cb-on"><td colspan="10"><div class="bt-ed"><label>Litros<input type="text" inputmode="decimal" id="cbe-lt" value="${esc(e.lt)}"></label><label>Valor por litro<input type="text" inputmode="numeric" id="cbe-vl" value="${esc(e.vl)}"></label><label>Total ($)<input type="text" inputmode="numeric" id="cbe-tot" value="${esc(e.tot)}"></label>
+  return `<tr class="cb-on"><td colspan="10"><div class="bt-ed"><label>Kilometraje<input type="text" inputmode="numeric" id="cbe-km" value="${esc(e.km)}"></label><label>Tipo<select id="cbe-tipo">${CB_TIPOS.map(t=>`<option ${e.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label><label>N° de voucher<input type="text" id="cbe-vo" value="${esc(e.vo)}"></label>
+    ${S.assets?`<label class="foto-btn" style="padding:6px 10px;font-size:13px" aria-disabled="${!!S.cb.eup}"><input type="file" accept="image/*" id="cbe-foto">${S.cb.eup?'Subiendo…':e.foto!==e.foto0?'✓ Foto nueva · cambiar':'📷 Reemplazar foto del voucher'}</label>`:''}</div><div class="bt-ed"><label>Litros<input type="text" inputmode="decimal" id="cbe-lt" value="${esc(e.lt)}"></label><label>Valor por litro<input type="text" inputmode="numeric" id="cbe-vl" value="${esc(e.vl)}"></label><label>Total ($)<input type="text" inputmode="numeric" id="cbe-tot" value="${esc(e.tot)}"></label>
     <button class="btn small primary" data-cb="edit-ok" data-id="${c.id}">Guardar corrección</button><button class="btn small" data-cb="edit-x">Cancelar</button></div>
     ${e.sug?`<p class="note" style="margin-top:6px">Sugerencia: los litros estaban como ${String(c.litros).replace('.',',')} (se leyó el punto como miles). Revisa con la foto del voucher antes de guardar.</p>`:''}</td></tr>`;
 }
@@ -4266,7 +4285,10 @@ function renderComb(){
       <td>${c.revisada?`<span class="tag t-ok">✓ Revisada</span>`:''}${S.canWrite?` <button class="btn small" data-cb="rev" data-id="${c.id}">${c.revisada?'Desmarcar':'Marcar revisada'}</button> <button class="btn small${cbMal(c)?' primary':''}" data-cb="edit" data-id="${c.id}">Corregir</button>`:''}${c.corregidoMs?`<div class="muted" style="font-size:11px">Corregida ${dmy(c.corregidoMs)}</div>`:''}</td></tr>${S.cb.edit&&S.cb.edit.id===c.id?cbEditHtml(c):''}`; }).join('')||'<tr><td colspan="10" class="muted">Sin cargas en este mes.</td></tr>'}</tbody></table></div>
     ${sel?`<div class="insp-card" style="margin-top:10px"><div class="it-dh"><b>Voucher ${esc(sel.voucher||'')} · ${esc(lbl(sel.movil))} · ${dmy(sel.ms)}</b><button class="btn small" data-cb="ver" data-id="">Cerrar</button></div>${fotosHtml(sel.fotos)}</div>`:''}`;
 }
-document.addEventListener('input', e=>{ const t=e.target, E=S.cb.edit; if(!E || !t.closest || !t.closest('#comb-root')) return; const m={'cbe-lt':'lt','cbe-vl':'vl','cbe-tot':'tot'}[t.id]; if(!m) return; E[m]=t.value;
+document.addEventListener('change', async e=>{ const t=e.target, E=S.cb.edit; if(!E || !t.closest || !t.closest('#comb-root')) return;
+  if(t.id==='cbe-tipo') E.tipo=t.value;
+  if(t.id==='cbe-foto' && t.files[0] && S.assets){ S.cb.eup=true; renderComb(); try{ const blob=await comprimirFoto(t.files[0]); E.foto=(await S.assets.upload(blob,{type:'image/jpeg'})).id; toast('Foto cargada; se guarda al pinchar "Guardar corrección".'); }catch(err){ toast(fotoErrTxt(err), true); } S.cb.eup=false; renderComb(); } });
+document.addEventListener('input', e=>{ const t=e.target, E=S.cb.edit; if(!E || !t.closest || !t.closest('#comb-root')) return; const m={'cbe-lt':'lt','cbe-vl':'vl','cbe-tot':'tot','cbe-km':'km','cbe-vo':'vo'}[t.id]; if(!m) return; E[m]=t.value; if(m==='km'||m==='vo') return;
   if(m!=='tot'){ const l=numLt(E.lt), v=numCL(E.vl); if(l&&v){ E.tot=String(Math.round(l*v)); const x=$('#cbe-tot'); if(x) x.value=E.tot; } } });
 document.addEventListener('change', e=>{ const t=e.target; if(!t.closest || !t.closest('#comb-root')) return;
   if(t.id==='cb-mes' && t.value){ S.cb.mes=t.value; S.cb.list=[]; renderComb(); } if(t.id==='cb-fmov'){ S.cb.movil=t.value; renderComb(); } if(t.id==='cb-ftipo'){ S.cb.tipo=t.value; renderComb(); } if(t.id==='cb-fal'){ S.cb.sinV=t.checked; renderComb(); } });
@@ -4280,11 +4302,11 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     try{ await S.downloads.save({filename:`Combustible_${MESES[m-1]}_${y}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
     return; }
   if(a==='edit' && S.canWrite){ const c=S.cb.list.find(x=>x.id===b.dataset.id); if(!c) return; const sug=c.litros>CB_MAX_LT, lt=sug?c.litros/1000:c.litros, vl=c.valorLitro;
-    S.cb.edit={id:c.id, sug, lt:lt!=null?String(lt).replace('.',','):'', vl:vl!=null?String(vl):'', tot:sug&&lt&&vl?String(Math.round(lt*vl)):(c.total!=null?String(c.total):'')}; return renderComb(); }
+    S.cb.edit={id:c.id, sug, lt:lt!=null?String(lt).replace('.',','):'', vl:vl!=null?String(vl):'', tot:sug&&lt&&vl?String(Math.round(lt*vl)):(c.total!=null?String(c.total):''), km:c.km!=null?String(c.km):'', tipo:c.tipo||'Gasolina', vo:c.voucher||'', foto:(c.fotos||[])[0]||'', foto0:(c.fotos||[])[0]||''}; return renderComb(); }
   if(a==='edit-x'){ S.cb.edit=null; return renderComb(); }
   if(a==='edit-ok' && S.cb.edit){ const e=S.cb.edit, c=S.cb.list.find(x=>x.id===e.id); if(!c) return; const lt=numLt(e.lt), vl=numCL(e.vl), tot=numCL(e.tot);
-    if(!lt || lt>CB_MAX_LT) return toast('Revisa los litros.', true); if(!tot || tot>CB_MAX_TOT) return toast('Revisa el total.', true);
-    b.disabled=true; const upd={litros:lt, valorLitro:vl, total:tot, corregidoMs:Date.now(), corregidoPor:S.miEmail||'Coordinación', antes:{litros:c.litros??null, valorLitro:c.valorLitro??null, total:c.total??null}};
+    if(!lt || lt>CB_MAX_LT) return toast('Revisa los litros.', true); if(!tot || tot>CB_MAX_TOT) return toast('Revisa el total.', true); const km=e.km?parseKm(e.km):null; if(e.km && km==null) return toast('Revisa el kilometraje.', true); if(S.cb.eup) return toast('Espera que termine de subir la foto.', true);
+    b.disabled=true; const upd={km, tipo:e.tipo||c.tipo||'Gasolina', voucher:(e.vo||'').trim(), fotos:e.foto?[e.foto]:(c.fotos||[]), litros:lt, valorLitro:vl, total:tot, corregidoMs:Date.now(), corregidoPor:S.miEmail||'Coordinación', antes:{km:c.km??null, tipo:c.tipo||'', voucher:c.voucher||'', fotos:c.fotos||[], litros:c.litros??null, valorLitro:c.valorLitro??null, total:c.total??null}};
     try{ await S.db.doc('combustible/'+c.id).update(upd); Object.assign(c,upd); S.cb.edit=null; toast('Carga corregida.'); }catch(err){ fail(err); b.disabled=false; } return renderComb(); }
   if(a==='rev' && S.canWrite){ const c=S.cb.list.find(x=>x.id===b.dataset.id); if(!c) return; b.disabled=true; try{ await S.db.doc('combustible/'+c.id).update({revisada:!c.revisada, revMs:Date.now(), revPor:S.miEmail||'Coordinación'}); c.revisada=!c.revisada; }catch(err){ fail(err); } renderComb(); } });
 /* ---------- Mesón de análisis (rol Analista de datos): bandeja, selección, carpetas, notas y Excel ---------- */
@@ -4420,6 +4442,245 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     if(a==='revsel'){ b.disabled=true; for(const k of S.an.sel){ await anGuardarNota(k, {rev:true}); } toast(`${S.an.sel.size} marcados como revisados.`); S.an.sel.clear(); return renderAn(); }
   }catch(err){ fail(err); b.disabled=false; }
 });
+/* ---------- Emergencia DSP (GRD): activación con autorización del coordinador, solicitudes, entregas en móviles y bodega ---------- */
+const EM_SIT=['Anegamiento dentro de la vivienda','Agua acumulada en el patio o frente','Filtración del techo','Riesgo de derrumbe o muro','Árbol o rama con riesgo','Otra'];
+const EM_VULN=[['am','Adulto mayor'],['nin','Niños o niñas'],['mov','Movilidad reducida o discapacidad']];
+const EM_VIA=['Teléfono','WhatsApp','Presencial','Otra'];
+const emPideTxt = p => [p&&p.nylon?'Nylon':'', p&&p.sacos?'Sacos de arena':'', p&&p.otro?p.otro:''].filter(Boolean).join(' · ') || '—';
+const EM_EST={pendiente:['Sin asignar','t-bad'], asignada:['Asignada','t-warn'], entregada:['Entregada','t-ok'], noubicado:['No ubicado / no corresponde','t-soft']};
+S.em={list:[], sols:[], sub:false, f:null, sf:null, filtro:'activas', ent:{}, firma:{}, up:{}, ver:'', rech:'', cerrar:false, ing:null, asig:{}};
+const esGRD = () => S.isOwner || tieneRol('dep_grd') || tieneRol('grd_func');
+const esDirMuni = () => tieneRol('dir_muni');
+const emAsigna = () => esGRD() || (!S.modoInsp && !S.rolInsp && (tieneRol('central') || tieneRol('analista') || tieneRol('supervisor')));
+const verEm = () => S.isOwner || esGRD() || esDirMuni() || emAsigna() || tieneRol('directora') || tieneRol('jefatura');
+const emActiva = () => S.em.list.find(e=>e.estado==='activa') || null;
+const emPend = () => S.em.list.find(e=>e.estado==='pendiente') || null;
+const emSolsDe = e => S.em.sols.filter(x=>x.emId===e.id);
+const emPrio = x => (EM_VULN.filter(([k])=>(x.vuln||{})[k]).length ? 2 : 0) + (/derrumbe|Anegamiento dentro/.test(x.situacion||'') ? 1 : 0);
+function emStock(e){
+  const ing=(e.ingresos||[]), E=emSolsDe(e).filter(x=>x.estado==='entregada');
+  const ini={ny:(e.stockIni||{}).nylon||0, sa:(e.stockIni||{}).sacos||0}, mas={ny:ing.reduce((a,x)=>a+(+x.nylon||0),0), sa:ing.reduce((a,x)=>a+(+x.sacos||0),0)};
+  const ent={ny:E.reduce((a,x)=>a+(+((x.ent||{}).nylon)||0),0), sa:E.reduce((a,x)=>a+(+((x.ent||{}).sacos)||0),0)};
+  return {ny:ini.ny+mas.ny-ent.ny, sa:ini.sa+mas.sa-ent.sa, nyT:ini.ny+mas.ny, saT:ini.sa+mas.sa, entNy:ent.ny, entSa:ent.sa};
+}
+// fracción del turno que estuvo en Emergencia DSP (descuenta la meta de puntos fijos)
+function emFracTurno(s){ if(!s) return 0; let ms=0; const dur=Math.max(1,s.fin-s.ini);
+  S.em.list.forEach(e=>{ if(!e.autMs || e.estado==='rechazada' || e.estado==='pendiente') return; const a=Math.max(s.ini,e.autMs), b=Math.min(s.fin, e.cierreMs||Date.now()); if(b>a) ms+=b-a; });
+  return Math.min(1, ms/dur); }
+function emSubscribe(){ if(S.em.sub || !S.db) return; S.em.sub=true;
+  S.db.collection('emergencias').where('creadoMs','>=',Date.now()-400*86400000).onSnapshot(s=>{ S.em.list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creadoMs||0)-(a.creadoMs||0)); emRefrescar(); }, ()=>{});
+  S.db.collection('emSol').where('ms','>=',Date.now()-400*86400000).onSnapshot(s=>{ S.em.sols=s.docs.map(d=>({id:d.id,...d.data()})); emRefrescar(); }, ()=>{}); }
+function emRefrescar(){ try{ renderEm(); }catch(_){} try{ renderRsvAut(); }catch(_){} try{ emAvisos(); }catch(_){} try{ renderInsp(); }catch(_){} }
+// aviso arriba del tablero y la planilla
+function emAvisos(){
+  const P=emPend(), A=emActiva(), tab=$('#tab-emerg'); if(tab){ tab.hidden=!verEm(); const bd=$('#emerg-badge'); if(bd){ const n=(A?emSolsDe(A).filter(x=>x.estado==='pendiente').length:(P&&S.isOwner?1:0)) + (esGRD()?S.em.sols.filter(x=>(x.alb&&emCasoEst(x.alb)==='pendiente')||(x.fibe&&emCasoEst(x.fibe)==='pendiente')).length:0); bd.hidden=!n; bd.textContent=n; } }
+  ['#view-tablero','#view-planilla'].forEach(sel=>{ const v=$(sel); if(!v) return; let box=v.querySelector('.em-aviso'); if(!box){ box=document.createElement('div'); box.className='em-aviso'; v.insertBefore(box, v.firstChild); }
+    const html = A && sel==='#view-planilla' && emAsigna() ? `<div class="em-ban act" style="cursor:default">🚨 <b>EMERGENCIA DSP ACTIVA</b> · ${esc(A.nombre)} · ${emSolsDe(A).filter(x=>x.estado==='pendiente').length} sin asignar <span class="spacer"></span><button class="btn small" data-em-nueva="1">＋ Solicitud de emergencia</button><button class="btn small" data-go="emerg">Ver →</button></div>`
+      : A ? `<button class="em-ban act" data-go="emerg">🚨 <b>EMERGENCIA DSP ACTIVA</b> · ${esc(A.nombre)} · ${emSolsDe(A).filter(x=>x.estado==='pendiente').length} sin asignar · ${emSolsDe(A).filter(x=>x.estado==='asignada').length} en camino <span class="reqs-ver">Ver →</span></button>`
+      : P && S.isOwner ? `<div class="em-ban pend">⚠ <b>GRD solicita activar Emergencia DSP:</b> ${esc(P.nombre)}${P.motivo?' · '+esc(P.motivo):''} <span class="spacer"></span><button class="btn small primary" data-em-aut="${P.id}">Autorizar</button><button class="btn small" data-go="emerg">Ver</button></div>` : '';
+    box.hidden=!html || S.modoInsp; box.innerHTML=html; });
+}
+document.addEventListener('click', e=>{ const g=e.target.closest && e.target.closest('.em-aviso [data-go]'); if(g){ showTab(g.dataset.go); }
+  const n=e.target.closest && e.target.closest('.em-aviso [data-em-nueva]'); if(n){ S.em.sf={via:'Teléfono', vuln:{}}; showTab('emerg'); } });
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('[data-em-aut]'); if(!b || !S.isOwner) return; b.disabled=true;
+  try{ await S.db.doc('emergencias/'+b.dataset.emAut).update({estado:'activa', autMs:Date.now(), autPor:S.miEmail||'Coordinación'}); toast('Emergencia DSP activada. Los móviles cambian a modo emergencia.'); }catch(err){ fail(err); b.disabled=false; } });
+function emSolForm(){
+  const f=S.em.sf, dm=esDirMuni() && !S.isOwner, chk=(k,t)=>`<label><input type="checkbox" data-em-v="${k}" ${(f.vuln||{})[k]?'checked':''}> ${t}</label>`;
+  return `<div class="ins-card em-form" style="max-width:900px"><h3>Nueva solicitud de apoyo</h3>
+    <div class="pl-grid">${dm?`<label>Dirección municipal que solicita<select id="em-dmuni"><option value="">Elige…</option>${[...DIRS_MUNI,'Otra'].map(x=>`<option ${f.dmuni===x?'selected':''}>${x}</option>`).join('')}</select></label>`:`<label>Vía de ingreso<select id="em-via">${EM_VIA.map(x=>`<option ${f.via===x?'selected':''}>${x}</option>`).join('')}</select></label>`}
+      <label>Nombre del vecino<input type="text" id="em-nom" value="${esc(f.nom||'')}"></label><label>Teléfono<input type="tel" id="em-tel" value="${esc(f.tel||'')}"></label>
+      <label class="pl-w2">Dirección<input type="text" id="em-dir" value="${esc(f.dir||'')}" placeholder="Calle, número y referencia"></label><label>Unidad vecinal<input type="text" id="em-uv" value="${esc(f.uv||'')}"></label>
+      <label>Situación<select id="em-sit"><option value="">Elige…</option>${EM_SIT.map(x=>`<option ${f.sit===x?'selected':''}>${x}</option>`).join('')}</select></label><label>N° de personas en el hogar<input type="text" inputmode="numeric" id="em-per" value="${esc(f.per||'')}"></label>
+      <label class="pl-w3">Detalle<textarea id="em-det" rows="2" placeholder="Qué está pasando">${esc(f.det||'')}</textarea></label></div>
+    <div class="ins-l">Hay en el hogar <span class="muted" style="font-weight:400">(para priorizar)</span><div class="oi-us">${EM_VULN.map(([k,t])=>chk(k,t)).join('')}</div></div>
+    <div class="ins-l">Qué solicita <span class="muted" style="font-weight:400">(la cantidad la define el inspector en terreno)</span><div class="oi-us"><label><input type="checkbox" data-em-p="pny" ${f.pny?'checked':''}> Nylon</label><label><input type="checkbox" data-em-p="psa" ${f.psa?'checked':''}> Sacos de arena</label></div></div>
+    <label class="ins-l">Otro (opcional)<input type="text" id="em-pot" value="${esc(f.pot||'')}" placeholder="Ej.: frazadas"></label>
+    <div class="req-acts"><button class="btn primary" data-em="sol-ok">Ingresar solicitud</button><button class="btn" data-em="sol-x">Cancelar</button></div></div>`;
+}
+/* ---- casos de Albergue (coordinado con DIDECO) y FIBE (Ficha Básica de Emergencia) ---- */
+const EM_CASO={
+  alb:{t:'Albergue', e:'🏠', pasos:[['dideco','Informado a DIDECO','A quién se informó'],['confirma','DIDECO confirma albergue','Lugar del albergue'],['traslado','Traslado realizado','']], cierres:['Resuelto','Se quedó con familiares','No acepta']},
+  fibe:{t:'FIBE', e:'📋', pasos:[['asig','Funcionario asignado','Nombre del funcionario'],['aplicada','FIBE aplicada','N° de folio'],['deriv','Derivada a DIDECO / Social','A quién se derivó']], cierres:['Cerrada']}
+};
+const emCasoEst = c => !c ? '' : c.cierre ? 'cerrado' : (c.pasos||[]).length ? 'gestion' : 'pendiente';
+const EM_CEST={pendiente:['Pendiente','t-bad'], gestion:['En gestión','t-warn'], cerrado:['Cerrado','t-ok']};
+const emCasos = (L, k) => L.filter(x=>x[k]).sort((a,b)=>({pendiente:0,gestion:1,cerrado:2}[emCasoEst(a[k])]-{pendiente:0,gestion:1,cerrado:2}[emCasoEst(b[k])]) || emPrio(b)-emPrio(a) || (a[k].ms||0)-(b[k].ms||0));
+S.em.cIn={};
+function emCasoHtml(x, k){
+  const C=x[k], D=EM_CASO[k], est=emCasoEst(C), [et,ec]=EM_CEST[est], puede=esGRD(), hechos=Object.fromEntries((C.pasos||[]).map(p=>[p.k,p]));
+  return `<div class="em-caso ${est}"><div class="em-ci"><div class="em-sh"><b>${D.e} ${esc(x.dir||'—')}</b><span class="tag ${ec}">${et}</span>${emPrio(x)>=2?'<span class="tag t-bad">Prioridad</span>':''}</div>
+      <div>${esc(x.nom||'')}${x.tel?` · <a href="tel:${esc(String(x.tel).replace(/[^\d+]/g,''))}">${esc(x.tel)}</a>`:''}${x.personas?' · '+esc(x.personas)+' personas':''}${EM_VULN.filter(([v])=>(x.vuln||{})[v]).map(([,t])=>` <span class="oi-chip">${t}</span>`).join('')}</div>
+      <div class="muted" style="font-size:12.5px">${esc(x.situacion||'')} · Reportó ${esc(C.por||'')}${C.movil?' ('+esc(lbl(C.movil))+')':''} · ${fFH(C.ms)}</div>${C.obs?`<div style="font-size:13px">“${esc(C.obs)}”</div>`:''}</div>
+    <div class="em-cacc"><b>Acciones</b>${D.pasos.map(([pk,pt,ph])=>{ const h=hechos[pk];
+        return h ? `<div class="em-paso ok">✓ ${pt}${h.txt?': <b>'+esc(h.txt)+'</b>':''}<span class="muted">${fFH(h.ms)}${h.por?' · '+esc(h.por):''}</span></div>`
+          : puede && !C.cierre ? `<div class="em-paso">${ph?`<input type="text" data-emc="${x.id}|${k}|${pk}" placeholder="${ph}" value="${esc(S.em.cIn[x.id+'|'+k+'|'+pk]||'')}">`:''}<button class="btn small" data-em="paso" data-id="${x.id}" data-k="${k}" data-p="${pk}">${pt}</button></div>`
+          : `<div class="em-paso muted">○ ${pt}</div>`; }).join('')}
+      ${C.cierre?`<div class="em-paso ok">■ Cerrado: <b>${esc(C.cierre.txt)}</b><span class="muted">${fFH(C.cierre.ms)}${C.cierre.por?' · '+esc(C.cierre.por):''}</span></div>`
+        : puede ? `<div class="em-paso"><select data-emcc="${x.id}|${k}">${D.cierres.map(c=>`<option>${c}</option>`).join('')}</select><button class="btn small primary" data-em="ccerrar" data-id="${x.id}" data-k="${k}">Cerrar caso</button></div>` : ''}</div></div>`;
+}
+function emSolCard(x, A){
+  const [et,ec]=EM_EST[x.estado]||['',''], p=emPrio(x), ab=S.em.ver===x.id, en=x.ent||{};
+  const pide=emPideTxt(x.pide);
+  const shA=activeShifts(), movs=[...S.moviles].filter(m=>!m.fueraServicio).map(m=>{ let a=null; shA.forEach(t=>{ const z=asigFor(m.id,t); if(z && z.conductor && !cierreInsp(m.id,t)) a=z; }); return a?{...m, _a:a}:null; }).filter(Boolean).sort(numSort);
+  return `<div class="em-sol ${p>=2?'p-alta':p?'p-med':''}"><div class="em-sh"><b>${esc(x.dir||'—')}</b>${x.uv?` <span class="muted">UV ${esc(x.uv)}</span>`:''}<span class="tag ${ec}">${et}</span>${x.movil?`<span class="tag t-soft">🚓 ${esc(lbl(x.movil))}</span>`:''}${p>=2?'<span class="tag t-bad">Prioridad</span>':''}${x.alb?`<span class="tag t-violet">🏠 Albergue · ${EM_CEST[emCasoEst(x.alb)][0]}</span>`:''}${x.fibe?`<span class="tag t-violet">📋 FIBE · ${EM_CEST[emCasoEst(x.fibe)][0]}</span>`:''}<span class="spacer"></span><span class="muted" style="font-size:12px">${fFH(x.ms)} · ${esc(x.origenTxt||'')}</span></div>
+    <div style="font-size:13.5px">${esc(x.situacion||'')}${x.det?' · '+esc(x.det):''} · Pide: <b>${esc(pide)}</b>${EM_VULN.filter(([k])=>(x.vuln||{})[k]).map(([,t])=>` <span class="oi-chip">${t}</span>`).join('')}</div>
+    <div class="muted" style="font-size:12.5px">${esc(x.nom||'')}${x.tel?' · '+esc(x.tel):''}${x.personas?' · '+esc(x.personas)+' personas':''}</div>
+    ${x.estado==='entregada'?`<div class="em-ok">✓ Entregado ${fFH(en.ms)}${en.por?' por '+esc(en.por):''}: ${[en.nylon?en.nylon+' m nylon':'', en.sacos?en.sacos+' sacos':'', en.otro||''].filter(Boolean).join(' · ')}${en.foto?` · <a href="${blobUrl(en.foto)}" target="_blank" rel="noopener">foto</a>`:''}${en.firma?` · <a href="${blobUrl(en.firma)}" target="_blank" rel="noopener">firma</a>`:en.sinFirma?' · sin firma':''}</div>`:''}
+    ${x.estado==='noubicado'?`<div class="muted">No ubicado / no corresponde: ${esc(en.motivo||'')} · ${fFH(en.ms)}</div>`:''}
+    ${A && emAsigna() && (x.estado==='pendiente'||x.estado==='asignada')?`<div class="em-acts"><select data-em-mov="${x.id}"><option value="">${x.estado==='asignada'?'Reasignar a…':'Asignar a móvil…'}</option>${movs.length?movs.map(m=>`<option value="${m.id}" ${S.em.asig[x.id]===m.id?'selected':''}>${esc(lbl(m.numero))} · ${esc(duo(m._a.conductor,m._a.copiloto||''))}</option>`).join(''):'<option value="" disabled>No hay móviles con inspector asignado</option>'}</select><button class="btn small primary" data-em="asignar" data-id="${x.id}">Asignar</button>${x.estado==='asignada'?`<button class="btn small" data-em="desasignar" data-id="${x.id}">Quitar asignación</button>`:''}</div>`:''}</div>`;
+}
+function renderEm(){
+  emAvisos(); const root=$('#emerg-root'); if(!root || !verEm() || $('#view-emerg').hidden) return;
+  emSubscribe();
+  const A=emActiva(), P=emPend(), dm=esDirMuni() && !S.isOwner, yo=S.miEmail||'';
+  if(dm){ // dirección municipal: solo ingresar y ver las suyas
+    const mias=S.em.sols.filter(x=>x.por===yo).sort((a,b)=>b.ms-a.ms);
+    root.innerHTML=`<h2 class="sec-h">Emergencia DSP · solicitudes de apoyo</h2>${A?`<div class="em-ban act" style="cursor:default">🚨 <b>EMERGENCIA DSP ACTIVA</b> · ${esc(A.nombre)}</div>${S.em.sf?emSolForm():`<button class="btn primary" data-em="sol-nueva">＋ Ingresar solicitud de apoyo</button>`}`:'<p class="note">No hay una Emergencia DSP activa. Cuando GRD la active podrás ingresar solicitudes aquí.</p>'}
+      <h3 class="it-g" style="margin-top:14px">Mis solicitudes (${mias.length})</h3>${mias.map(x=>emSolCard(x,null)).join('')||'<p class="note">Aún no ingresas solicitudes.</p>'}`;
+    return; }
+  let h=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Emergencia DSP</h2><span class="muted">GRD la activa con autorización del coordinador; los móviles pasan a modo emergencia para entregar nylon y sacos de arena.</span></div>`;
+  if(A){ const L=emSolsDe(A), st=emStock(A), q=S.em.filtro, F=L.filter(x=>q==='todas'?true:q==='activas'?(x.estado==='pendiente'||x.estado==='asignada'):x.estado===q).sort((a,b)=>({pendiente:0,asignada:1,entregada:2,noubicado:3}[a.estado]-{pendiente:0,asignada:1,entregada:2,noubicado:3}[b.estado]) || emPrio(b)-emPrio(a) || a.ms-b.ms);
+    const bajo=(v,t)=>t>0 && v<=t*0.2;
+    h+=`<div class="em-ban act" style="cursor:default">🚨 <b>EMERGENCIA DSP ACTIVA</b> · ${esc(A.nombre)}${A.motivo?' · '+esc(A.motivo):''} · desde ${fFH(A.autMs)}${A.autPor?' · autorizó '+esc(A.autPor):''}</div>
+      <div class="an-kpis" style="margin:8px 0"><div><b>${L.length}</b><span>solicitudes</span></div><div><b class="${L.some(x=>x.estado==='pendiente')?'col-over':''}">${L.filter(x=>x.estado==='pendiente').length}</b><span>sin asignar</span></div><div><b>${L.filter(x=>x.estado==='asignada').length}</b><span>en camino</span></div><div><b>${L.filter(x=>x.estado==='entregada').length}</b><span>entregadas</span></div>
+        <div><b class="${bajo(st.ny,st.nyT)?'col-over':''}">${fmtKm(st.ny)} m</b><span>nylon en bodega (entregado ${fmtKm(st.entNy)} m)</span></div><div><b class="${bajo(st.sa,st.saT)?'col-over':''}">${fmtKm(st.sa)}</b><span>sacos en bodega (entregados ${fmtKm(st.entSa)})</span></div></div>
+      ${bajo(st.ny,st.nyT)||bajo(st.sa,st.saT)?`<div class="dp-al" style="border-left-color:#dc3c3d;margin-bottom:8px">⚠ Queda poco en bodega${bajo(st.ny,st.nyT)?' · nylon':''}${bajo(st.sa,st.saT)?' · sacos de arena':''}.</div>`:''}
+      <div class="oi-fbar">${S.em.sf?'':`<button class="btn primary" data-em="sol-nueva">＋ Nueva solicitud</button>`}<div class="seg">${[['activas','Por entregar'],['entregada','Entregadas'],['noubicado','No ubicadas'],['todas','Todas'],['alb','🏠 Albergue'],['fibe','📋 FIBE']].map(([k,t])=>{ const n=(k==='alb'||k==='fibe')?emCasos(L,k).filter(x=>!x[k].cierre).length:0; return `<button data-em="filtro" data-f="${k}" aria-pressed="${q===k}">${t}${n?` <b class="col-over">${n}</b>`:''}</button>`; }).join('')}</div><span class="spacer"></span>
+        <button class="btn small" data-em="xlsx" data-id="${A.id}">⬇ Excel</button>${esGRD()?`<button class="btn small" data-em="ing">＋ Ingreso a bodega</button><button class="btn small danger-out" data-em="cerrar">Cerrar emergencia</button>`:''}</div>
+      ${S.em.ing?`<div class="ins-card"><h3>Ingreso a bodega</h3><div class="op-fl"><label>Nylon (metros)<input type="text" inputmode="numeric" id="em-iny" value="${esc(S.em.ing.ny||'')}"></label><label>Sacos de arena<input type="text" inputmode="numeric" id="em-isa" value="${esc(S.em.ing.sa||'')}"></label></div><div class="req-acts"><button class="btn small primary" data-em="ing-ok" data-id="${A.id}">Guardar ingreso</button><button class="btn small" data-em="ing-x">Cancelar</button></div></div>`:''}
+      ${S.em.cerrar?`<div class="oi-del"><b>¿Cerrar la Emergencia DSP?</b> Los móviles vuelven a su pantalla normal. Quedan ${L.filter(x=>x.estado==='pendiente'||x.estado==='asignada').length} solicitudes sin entregar.<span class="spacer"></span><button class="btn small danger" data-em="cerrar-ok" data-id="${A.id}">Sí, cerrar</button><button class="btn small" data-em="cerrar-no">No</button></div>`:''}
+      ${S.em.sf?emSolForm():''}
+      ${q==='alb'||q==='fibe' ? (emCasos(L,q).map(x=>emCasoHtml(x,q)).join('')||`<p class="note">No hay casos de ${EM_CASO[q].t} en esta emergencia.</p>`) : (F.map(x=>emSolCard(x,A)).join('')||'<p class="note">No hay solicitudes en esta vista.</p>')}`;
+  } else if(P){
+    h+=`<div class="em-ban pend">⏳ <b>Pendiente de autorización:</b> ${esc(P.nombre)}${P.motivo?' · '+esc(P.motivo):''} · solicitada ${fFH(P.creadoMs)}${P.creadoPor?' por '+esc(P.creadoPor):''}</div>
+      <p class="note">Bodega inicial: ${fmtKm((P.stockIni||{}).nylon||0)} m de nylon · ${fmtKm((P.stockIni||{}).sacos||0)} sacos.</p>
+      ${S.isOwner?`<div class="req-acts"><button class="btn primary" data-em-aut="${P.id}">Autorizar y activar</button>${S.em.rech===P.id?`<input type="text" id="em-rmot" placeholder="Motivo del rechazo (opcional)"><button class="btn small danger" data-em="rech-ok" data-id="${P.id}">Rechazar</button><button class="btn small" data-em="rech-x">Cancelar</button>`:`<button class="btn" data-em="rech" data-id="${P.id}">Rechazar</button>`}</div>`:'<p class="note">Esperando que el coordinador la autorice.</p>'}
+      ${esGRD()&&!S.isOwner?`<button class="btn small" data-em="anular" data-id="${P.id}">Anular solicitud</button>`:''}`;
+  } else {
+    if(esGRD()) h+= S.em.f ? `<div class="ins-card" style="max-width:760px"><h3>Activar Emergencia DSP</h3>
+        <label class="ins-l">Nombre de la emergencia<input type="text" id="em-nombre" value="${esc(S.em.f.nombre||'')}" placeholder="Ej.: Sistema frontal 12-06"></label>
+        <label class="ins-l">Motivo<input type="text" id="em-motivo" value="${esc(S.em.f.motivo||'')}" placeholder="Ej.: lluvias intensas, anegamientos en sector norte"></label>
+        <div class="op-fl"><label>Nylon en bodega (metros)<input type="text" inputmode="numeric" id="em-sny" value="${esc(S.em.f.ny||'')}"></label><label>Sacos de arena en bodega<input type="text" inputmode="numeric" id="em-ssa" value="${esc(S.em.f.sa||'')}"></label></div>
+        <div class="req-acts"><button class="btn primary" data-em="crear">${S.isOwner?'Activar ahora':'Solicitar autorización al coordinador'}</button><button class="btn" data-em="crear-x">Cancelar</button></div></div>`
+      : `<button class="btn primary em-big" data-em="nueva">🚨 ${S.isOwner?'Activar':'Solicitar activar'} Emergencia DSP</button>`;
+    else h+='<p class="note">No hay una Emergencia DSP activa.</p>';
+  }
+  if(!A){ const ab=S.em.sols.filter(x=>(x.alb&&!x.alb.cierre)||(x.fibe&&!x.fibe.cierre)); if(ab.length) h+=`<h3 class="it-g" style="margin-top:16px">Casos abiertos de emergencias anteriores</h3>${emCasos(ab,'alb').filter(x=>!x.alb.cierre).map(x=>emCasoHtml(x,'alb')).join('')}${emCasos(ab,'fibe').filter(x=>!x.fibe.cierre).map(x=>emCasoHtml(x,'fibe')).join('')}`; }
+  const H=S.em.list.filter(e=>e.estado==='cerrada' || e.estado==='rechazada');
+  if(H.length) h+=`<h3 class="it-g" style="margin-top:18px">Emergencias anteriores</h3><div class="tablewrap"><table class="cum-t" style="min-width:640px"><thead><tr><th>Emergencia</th><th>Período</th><th>Estado</th><th>Solicitudes</th><th>Entregado</th><th></th></tr></thead><tbody>${H.map(e=>{ const L=emSolsDe(e), st=emStock(e); return `<tr><td><b>${esc(e.nombre)}</b>${e.motivo?`<div class="muted" style="font-size:12px">${esc(e.motivo)}</div>`:''}</td><td>${e.autMs?fFH(e.autMs):fFH(e.creadoMs)}${e.cierreMs?' → '+fFH(e.cierreMs):''}</td><td>${e.estado==='cerrada'?'Cerrada':'Rechazada'+(e.rechMot?': '+esc(e.rechMot):'')}</td><td>${L.length} (${L.filter(x=>x.estado==='entregada').length} entregadas)</td><td>${fmtKm(st.entNy)} m nylon · ${fmtKm(st.entSa)} sacos</td><td>${L.length?`<button class="btn small" data-em="xlsx" data-id="${e.id}">⬇ Excel</button>`:''}</td></tr>`; }).join('')}</tbody></table></div>`;
+  root.innerHTML=h;
+}
+const emNum = v => { const n=parseInt(String(v||'').replace(/\D/g,''),10); return isFinite(n)?n:0; };
+document.addEventListener('input', e=>{ const t=e.target; if(!t.closest) return; const f=S.em.sf;
+  if(f){ const m={'em-nom':'nom','em-tel':'tel','em-dir':'dir','em-uv':'uv','em-per':'per','em-det':'det','em-pot':'pot'}; if(m[t.id]) f[m[t.id]]=t.value; }
+  if(S.em.f){ const m={'em-nombre':'nombre','em-motivo':'motivo','em-sny':'ny','em-ssa':'sa'}; if(m[t.id]) S.em.f[m[t.id]]=t.value; }
+  if(S.em.ing){ if(t.id==='em-iny') S.em.ing.ny=t.value; if(t.id==='em-isa') S.em.ing.sa=t.value; }
+  const k=t.dataset&&t.dataset.emk; if(k && S.em.ent[k]){ const d=S.em.ent[k]; if(t.dataset.emf) d[t.dataset.emf]=t.value; }
+  if(t.dataset&&t.dataset.emc) S.em.cIn[t.dataset.emc]=t.value; });
+document.addEventListener('change', e=>{ const t=e.target; if(!t.closest) return; const f=S.em.sf;
+  if(f){ if(t.id==='em-via') f.via=t.value; if(t.id==='em-dmuni') f.dmuni=t.value; if(t.id==='em-sit') f.sit=t.value; if(t.dataset.emV){ f.vuln=f.vuln||{}; f.vuln[t.dataset.emV]=t.checked; } if(t.dataset.emP) f[t.dataset.emP]=t.checked; }
+  if(t.dataset.emMov) S.em.asig[t.dataset.emMov]=t.value;
+  if(t.dataset.emc) S.em.cIn[t.dataset.emc]=t.value;
+  const k=t.dataset&&t.dataset.emk; if(k && S.em.ent[k] && ['sinFirma','alb','fibe'].includes(t.dataset.emf)){ S.em.ent[k][t.dataset.emf]=t.checked; renderInsp(); } });
+async function emAccion(a, b){
+  const A=emActiva(), now=Date.now(), yo=S.miEmail||'';
+  if(a==='nueva'){ S.em.f={}; return renderEm(); }
+  if(a==='crear-x'){ S.em.f=null; return renderEm(); }
+  if(a==='crear'){ const f=S.em.f; if(!(f.nombre||'').trim()) return toast('Escribe el nombre de la emergencia.', true); if(emActiva()||emPend()) return toast('Ya hay una emergencia activa o pendiente.', true);
+    const d={nombre:f.nombre.trim(), motivo:(f.motivo||'').trim(), stockIni:{nylon:emNum(f.ny), sacos:emNum(f.sa)}, ingresos:[], estado:S.isOwner?'activa':'pendiente', creadoMs:now, creadoPor:yo, ...(S.isOwner?{autMs:now, autPor:yo||'Coordinación'}:{})};
+    b.disabled=true; await S.db.doc('emergencias/'+nuevoId()).set(d); S.em.f=null; toast(S.isOwner?'Emergencia DSP activada.':'Solicitud enviada al coordinador para autorizar.'); return; }
+  if(a==='rech'){ S.em.rech=b.dataset.id; return renderEm(); }
+  if(a==='rech-x'){ S.em.rech=''; return renderEm(); }
+  if(a==='rech-ok' && S.isOwner){ b.disabled=true; await S.db.doc('emergencias/'+b.dataset.id).update({estado:'rechazada', rechMs:now, rechPor:yo, rechMot:(($('#em-rmot')||{}).value||'').trim()}); S.em.rech=''; toast('Solicitud de emergencia rechazada.'); return; }
+  if(a==='anular'){ b.disabled=true; await S.db.doc('emergencias/'+b.dataset.id).delete(); toast('Solicitud anulada.'); return; }
+  if(a==='filtro'){ S.em.filtro=b.dataset.f; return renderEm(); }
+  if(a==='sol-nueva'){ S.em.sf={via:'Teléfono', vuln:{}}; return renderEm(); }
+  if(a==='sol-x'){ S.em.sf=null; return renderEm(); }
+  if(a==='sol-ok'){ const f=S.em.sf; if(!A) return toast('No hay una emergencia activa.', true); const dm=esDirMuni() && !S.isOwner;
+    if(dm && !f.dmuni) return toast('Elige la dirección municipal que solicita.', true);
+    if((f.dir||'').trim().length<4) return toast('Escribe la dirección.', true); if(!f.sit) return toast('Elige la situación.', true);
+    if(!f.pny && !f.psa && !(f.pot||'').trim()) return toast('Indica qué solicita (nylon, sacos de arena u otro).', true);
+    const d={emId:A.id, ms:now, por:yo, origen:dm?'direccion':(esGRD()?'grd':'central'), origenTxt:dm?'Dir. '+f.dmuni:(f.via||'Teléfono'), via:dm?'':(f.via||''), dmuni:dm?f.dmuni:'', nom:(f.nom||'').trim(), tel:(f.tel||'').trim(), dir:f.dir.trim(), uv:(f.uv||'').trim(),
+      situacion:f.sit, det:(f.det||'').trim(), personas:emNum(f.per)||'', vuln:f.vuln||{}, pide:{nylon:!!f.pny, sacos:!!f.psa, otro:(f.pot||'').trim()}, estado:'pendiente'};
+    b.disabled=true; await S.db.doc('emSol/'+nuevoId()).set(d); S.em.sf=null; toast('Solicitud ingresada.'); return; }
+  if(a==='asignar'){ const id=b.dataset.id, mid=S.em.asig[id], m=S.moviles.find(x=>x.id===mid); if(!m) return toast('Elige el móvil.', true);
+    b.disabled=true; await S.db.doc('emSol/'+id).update({estado:'asignada', movilId:m.id, movil:String(m.numero), asignMs:now, asignPor:yo}); delete S.em.asig[id]; toast(`Asignada a ${lbl(m.numero)}.`); return; }
+  if(a==='desasignar'){ b.disabled=true; await S.db.doc('emSol/'+b.dataset.id).update({estado:'pendiente', movilId:'', movil:'', asignMs:null}); return; }
+  if(a==='paso' || a==='ccerrar'){ const x=S.em.sols.find(z=>z.id===b.dataset.id), k=b.dataset.k; if(!x || !x[k] || !esGRD()) return; const C={...x[k]};
+    if(a==='paso'){ const pk=b.dataset.p, ph=(EM_CASO[k].pasos.find(z=>z[0]===pk)||[])[2], txt=(S.em.cIn[x.id+'|'+k+'|'+pk]||'').trim(); if(ph && !txt) return toast(ph+': complétalo.', true);
+      C.pasos=[...(C.pasos||[]).filter(z=>z.k!==pk), {k:pk, txt, ms:now, por:yo}]; delete S.em.cIn[x.id+'|'+k+'|'+pk]; }
+    else { const sel=document.querySelector(`select[data-emcc="${x.id}|${k}"]`); C.cierre={txt:sel?sel.value:EM_CASO[k].cierres[0], ms:now, por:yo}; }
+    b.disabled=true; await S.db.doc('emSol/'+x.id).update({[k]:C}); x[k]=C; toast(a==='paso'?'Acción registrada.':'Caso cerrado.'); return; }
+  if(a==='ing'){ S.em.ing={}; return renderEm(); }
+  if(a==='ing-x'){ S.em.ing=null; return renderEm(); }
+  if(a==='ing-ok' && A){ const ny=emNum(S.em.ing.ny), sa=emNum(S.em.ing.sa); if(!ny && !sa) return toast('Indica la cantidad que ingresó.', true); b.disabled=true;
+    await S.db.doc('emergencias/'+A.id).update({ingresos:[...(A.ingresos||[]), {ms:now, nylon:ny, sacos:sa, por:yo}]}); S.em.ing=null; toast('Ingreso a bodega registrado.'); return; }
+  if(a==='cerrar'){ S.em.cerrar=true; return renderEm(); }
+  if(a==='cerrar-no'){ S.em.cerrar=false; return renderEm(); }
+  if(a==='cerrar-ok' && A){ b.disabled=true; await S.db.doc('emergencias/'+A.id).update({estado:'cerrada', cierreMs:now, cierrePor:yo}); S.em.cerrar=false; toast('Emergencia DSP cerrada. Los móviles vuelven a la normalidad.'); return; }
+  if(a==='xlsx'){ const E=S.em.list.find(x=>x.id===b.dataset.id); if(!E) return; const L=emSolsDe(E).sort((x,y)=>x.ms-y.ms), st=emStock(E);
+    const rows=[['Fecha','Hora','Origen','Vecino','Teléfono','Dirección','UV','Situación','Detalle','Personas','Adulto mayor','Niños','Movilidad reducida','Solicita nylon','Solicita sacos','Solicita otro','Estado','Móvil','Entregado','Nylon entregado (m)','Sacos entregados','Otro entregado','Entregó','Foto','Firma','Motivo no ubicado']]
+      .concat(L.map(x=>{ const en=x.ent||{}; return [dmy(x.ms), fmtHora(x.ms), x.origenTxt||'', x.nom||'', x.tel||'', x.dir||'', x.uv||'', x.situacion||'', x.det||'', x.personas||'', (x.vuln||{}).am?'Sí':'', (x.vuln||{}).nin?'Sí':'', (x.vuln||{}).mov?'Sí':'', (x.pide||{}).nylon?'Sí':'', (x.pide||{}).sacos?'Sí':'', (x.pide||{}).otro||'', (EM_EST[x.estado]||[''])[0], x.movil?lbl(x.movil):'', en.ms?dmy(en.ms)+' '+fmtHora(en.ms):'', en.nylon||'', en.sacos||'', en.otro||'', en.por||'', en.foto?blobUrl(en.foto):'', en.firma?blobUrl(en.firma):(en.sinFirma?'Sin firma':''), en.motivo||'']; }));
+    const res=[['Emergencia',E.nombre],['Motivo',E.motivo||''],['Activada',E.autMs?dmy(E.autMs)+' '+fmtHora(E.autMs):''],['Cerrada',E.cierreMs?dmy(E.cierreMs)+' '+fmtHora(E.cierreMs):'(activa)'],['Solicitudes',L.length],['Entregadas',L.filter(x=>x.estado==='entregada').length],['No ubicadas',L.filter(x=>x.estado==='noubicado').length],['Nylon entregado (m)',st.entNy],['Sacos entregados',st.entSa],['Casos de albergue',emCasos(L,'alb').length],['Casos FIBE',emCasos(L,'fibe').length],['Nylon en bodega (m)',st.ny],['Sacos en bodega',st.sa]];
+    const cas=k=>{ const D=EM_CASO[k]; return [['Dirección','Vecino','Teléfono','Personas','Prioridad','Reportó','Fecha reporte','Observación','Estado',...D.pasos.map(p=>p[1]),'Cierre']].concat(emCasos(L,k).map(x=>{ const C=x[k], h=Object.fromEntries((C.pasos||[]).map(p=>[p.k,p])); return [x.dir||'', x.nom||'', x.tel||'', x.personas||'', EM_VULN.filter(([v])=>(x.vuln||{})[v]).map(([,t])=>t).join(', '), (C.por||'')+(C.movil?' ('+lbl(C.movil)+')':''), C.ms?dmy(C.ms)+' '+fmtHora(C.ms):'', C.obs||'', EM_CEST[emCasoEst(C)][0], ...D.pasos.map(([pk])=>h[pk]?((h[pk].txt?h[pk].txt+' · ':'')+dmy(h[pk].ms)+' '+fmtHora(h[pk].ms)):''), C.cierre?C.cierre.txt+' · '+dmy(C.cierre.ms):'']; })); };
+    const bytes=xlsxBytes([{name:'Solicitudes', rows, widths:[11,7,16,22,13,30,8,26,30,9,8,8,10,10,9,14,14,9,15,10,9,14,22,30,30,24]},{name:'Albergue', rows:cas('alb'), widths:[30,22,13,9,24,22,15,36,11,26,26,22,26]},{name:'FIBE', rows:cas('fibe'), widths:[30,22,13,9,24,22,15,36,11,26,26,26,18]},{name:'Resumen', rows:res, widths:[22,40]}]);
+    try{ await S.downloads.save({filename:`Emergencia_DSP_${E.nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ -]/g,'').trim().replace(/\s+/g,'_')}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
+    return; }
+}
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#emerg-root [data-em]'); if(!b) return; try{ await emAccion(b.dataset.em, b); }catch(err){ fail(err); b.disabled=false; } renderEm(); });
+/* ---- pantalla del móvil en Emergencia DSP ---- */
+function emFirmaPad(k){ return `<div class="em-firma"><canvas id="em-cv-${k}" width="600" height="220" data-emcv="${k}"></canvas><button class="btn small" data-act="em-flimpiar" data-k="${k}">Borrar firma</button></div>`; }
+function emInspHtml(m, a, s){
+  const A=emActiva(), L=emSolsDe(A), mias=L.filter(x=>x.estado==='asignada' && x.movilId===m.id).sort((x,y)=>emPrio(y)-emPrio(x)||x.asignMs-y.asignMs), libres=L.filter(x=>x.estado==='pendiente').sort((x,y)=>emPrio(y)-emPrio(x)||x.ms-y.ms), hechas=L.filter(x=>x.estado==='entregada' && x.movilId===m.id);
+  const card=(x, mia)=>{ const d=S.em.ent[x.id], p=emPrio(x);
+    return `<div class="insp-card em-card ${p>=2?'p-alta':''}"><div class="em-sh"><b>${esc(x.dir)}</b>${p>=2?'<span class="tag t-bad">Prioridad</span>':''}</div>
+      <div>${esc(x.situacion||'')}${x.det?' · '+esc(x.det):''}</div><div>Solicita: <b>${esc(emPideTxt(x.pide))}</b></div>
+      <div class="muted">${esc(x.nom||'')}${x.personas?' · '+x.personas+' personas':''}${EM_VULN.filter(([k])=>(x.vuln||{})[k]).map(([,t])=>' · '+t).join('')}</div>
+      ${x.tel?`<div class="dp-vec"><a class="btn small" href="tel:${esc(String(x.tel).replace(/[^\d+]/g,''))}">📞 Llamar</a></div>`:''}<a class="pf-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.dir||'')+', San Ramón, Chile')}" target="_blank" rel="noopener">🗺 Ver en el mapa</a>
+      ${!mia?`<button class="btn primary insp-big" data-act="em-tomar" data-id="${x.id}">Tomar esta entrega</button>`
+      : !d?`<button class="btn out insp-big" data-act="em-abrir" data-id="${x.id}">Llegué · registrar entrega</button>`
+      : `<div class="em-ent"><div class="op-fl"><label>Nylon entregado (m)<input type="text" inputmode="numeric" data-emk="${x.id}" data-emf="ny" value="${esc(d.ny)}"></label><label>Sacos entregados<input type="text" inputmode="numeric" data-emk="${x.id}" data-emf="sa" value="${esc(d.sa)}"></label></div>
+        <label class="px-l">Otro entregado<input type="text" data-emk="${x.id}" data-emf="ot" value="${esc(d.ot)}"></label>
+        ${S.assets?(d.foto?`<span class="foto-ok">✓ Foto de la entrega</span>`:`<label class="foto-btn foto-obl" aria-disabled="${!!S.em.up[x.id]}"><input type="file" accept="image/*" data-emfoto="${x.id}">${S.em.up[x.id]?'Subiendo…':'📷 Foto de la entrega (obligatoria)'}</label>`):''}
+        <div class="px-l">Firma del vecino</div>${d.sinFirma?'':emFirmaPad(x.id)}<label class="radio"><input type="checkbox" data-emk="${x.id}" data-emf="sinFirma" ${d.sinFirma?'checked':''}> El vecino no pudo firmar</label>
+        <div class="em-flags"><b>¿La vivienda está en condiciones?</b>${x.alb?`<span class="tag t-violet">🏠 Albergue ya informado</span>`:`<label class="radio"><input type="checkbox" data-emk="${x.id}" data-emf="alb" ${d.alb?'checked':''}> 🏠 Requiere albergue (no se puede pernoctar)</label>`}${x.fibe?`<span class="tag t-violet">📋 FIBE ya informada</span>`:`<label class="radio"><input type="checkbox" data-emk="${x.id}" data-emf="fibe" ${d.fibe?'checked':''}> 📋 Requiere FIBE (Ficha Básica de Emergencia)</label>`}
+          ${d.alb||d.fibe?`<input type="text" data-emk="${x.id}" data-emf="aobs" value="${esc(d.aobs||'')}" placeholder="Observación: daño, n° de personas, etc."><button class="btn" data-act="em-informar" data-id="${x.id}">Informar a GRD ahora</button>`:''}</div>
+        <button class="btn primary insp-big" data-act="em-entregar" data-id="${x.id}" ${S.em.up[x.id]?'disabled':''}>✓ Entregado</button>
+        <div class="op-fl"><input type="text" data-emk="${x.id}" data-emf="mot" value="${esc(d.mot||'')}" placeholder="Si no se pudo: motivo (no estaba, dirección errónea…)"><button class="btn" data-act="em-noub" data-id="${x.id}">No ubicado</button></div>
+        <button class="link anular-link" data-act="em-cerrarf" data-id="${x.id}">Cerrar formulario</button></div>`}</div>`; };
+  const st=emStock(A);
+  return `<div class="em-ban act" style="cursor:default">🚨 <b>EMERGENCIA DSP</b> · ${esc(A.nombre)}<div style="font-weight:400;font-size:13px">Los puntos fijos quedan suspendidos mientras dure la emergencia.</div></div>
+    <h3 class="it-g">Mis entregas (${mias.length})</h3>${mias.map(x=>card(x,true)).join('')||'<p class="note">No tienes entregas asignadas. Puedes tomar una de las pendientes.</p>'}
+    ${libres.length?`<details class="insp-card" ${mias.length?'':'open'}><summary><b>Pendientes sin asignar (${libres.length})</b></summary>${libres.map(x=>card(x,false)).join('')}</details>`:''}
+    ${hechas.length?`<p class="note">✓ Entregaste ${hechas.length} apoyo${hechas.length>1?'s':''} en esta emergencia.</p>`:''}`;
+}
+// firma: dibujar con el dedo
+document.addEventListener('pointerdown', e=>{ const cv=e.target.closest && e.target.closest('canvas[data-emcv]'); if(!cv) return; e.preventDefault(); const c=cv.getContext('2d'), r=cv.getBoundingClientRect(), k=cv.dataset.emcv, sx=cv.width/r.width, sy=cv.height/r.height;
+  c.lineWidth=3; c.lineCap='round'; c.strokeStyle='#111'; c.beginPath(); c.moveTo((e.clientX-r.left)*sx,(e.clientY-r.top)*sy); S.em.firma[k]=true; cv.setPointerCapture(e.pointerId);
+  const mv=ev=>{ c.lineTo((ev.clientX-r.left)*sx,(ev.clientY-r.top)*sy); c.stroke(); }, up=()=>{ cv.removeEventListener('pointermove',mv); cv.removeEventListener('pointerup',up); };
+  cv.addEventListener('pointermove',mv); cv.addEventListener('pointerup',up); });
+$('#insp-root').addEventListener('change', async e=>{ const t=e.target, k=t.dataset&&t.dataset.emfoto; if(!k || !t.files[0] || !S.assets || !S.em.ent[k]) return;
+  S.em.up[k]=true; renderInsp(); try{ const blob=await comprimirFoto(t.files[0]); const up=await S.assets.upload(blob,{type:'image/jpeg'}); S.em.ent[k].foto=up.id; toast('Foto guardada.'); }catch(err){ toast(fotoErrTxt(err), true); } delete S.em.up[k]; renderInsp(); });
+async function emInspAccion(a, b){
+  const id=b.dataset.id, m=S.moviles.find(x=>x.id===S.inspMovil), {a:as}=inspShiftInfo(m.id), now=Date.now(), quien=as?as.conductor:(S.miEmail||'');
+  if(a==='em-tomar'){ b.disabled=true; await S.db.doc('emSol/'+id).update({estado:'asignada', movilId:m.id, movil:String(m.numero), asignMs:now, asignPor:quien+' (la tomó el móvil)'}); return; }
+  if(a==='em-abrir'){ S.em.ent[id]={ny:'', sa:'', ot:'', foto:'', sinFirma:false, mot:''}; const x=S.em.sols.find(z=>z.id===id); if(x&&x.pide) S.em.ent[id].ot=x.pide.otro||''; delete S.em.firma[id]; return renderInsp(); }
+  if(a==='em-cerrarf'){ delete S.em.ent[id]; return renderInsp(); }
+  if(a==='em-flimpiar'){ const cv=document.getElementById('em-cv-'+b.dataset.k); if(cv) cv.getContext('2d').clearRect(0,0,cv.width,cv.height); delete S.em.firma[b.dataset.k]; return; }
+  const d=S.em.ent[id]; if(!d) return;
+  const x0=S.em.sols.find(z=>z.id===id)||{}, flags=()=>{ const u={}, base={ms:now, por:quien, movil:String(m.numero), obs:(d.aobs||'').trim(), pasos:[]}; if(d.alb && !x0.alb) u.alb={...base}; if(d.fibe && !x0.fibe) u.fibe={...base}; return u; };
+  if(a==='em-informar'){ const u=flags(); if(!Object.keys(u).length) return toast('Marca albergue o FIBE.', true); b.disabled=true; await S.db.doc('emSol/'+id).update(u); Object.assign(x0,u); d.alb=false; d.fibe=false; toast('Informado a GRD.'); return renderInsp(); }
+  if(a==='em-noub'){ if((d.mot||'').trim().length<3) return toast('Escribe el motivo.', true); b.disabled=true;
+    await S.db.doc('emSol/'+id).update({estado:'noubicado', ent:{ms:now, por:quien, movil:String(m.numero), motivo:d.mot.trim()}, ...flags()}); delete S.em.ent[id]; toast('Registrado como no ubicado.'); return renderInsp(); }
+  if(a==='em-entregar'){ const ny=emNum(d.ny), sa=emNum(d.sa), ot=(d.ot||'').trim(), prueba=esMovPrueba(m);
+    if(!ny && !sa && !ot) return toast('Indica qué entregaste.', true);
+    if(S.assets && !d.foto && !prueba) return toast('Toma la foto de la entrega.', true);
+    if(!d.sinFirma && !S.em.firma[id] && !prueba) return toast('Pide la firma del vecino o marca que no pudo firmar.', true);
+    b.disabled=true; let firma='';
+    if(!d.sinFirma && S.em.firma[id] && S.assets){ const cv=document.getElementById('em-cv-'+id); if(cv){ const blob=await new Promise(r=>cv.toBlob(r,'image/png')); try{ firma=(await S.assets.upload(blob,{type:'image/png'})).id; }catch(err){ b.disabled=false; return toast(fotoErrTxt(err), true); } } }
+    await S.db.doc('emSol/'+id).update({estado:'entregada', ent:{ms:now, por:quien, movil:String(m.numero), nylon:ny, sacos:sa, otro:ot, foto:d.foto||'', firma, sinFirma:!!d.sinFirma}, ...flags()});
+    delete S.em.ent[id]; delete S.em.firma[id]; toast('Entrega registrada. ¡Gracias!'); return renderInsp(); }
+}
 /* ---------- Despacho de requerimientos de la central a los móviles (semáforo de prioridad) ---------- */
 const DP_PRIO={rojo:{t:'Urgente', e:'🔴', c:'#dc3c3d', min:2}, amarillo:{t:'Prioritario', e:'🟡', c:'#e0a100', min:5}, verde:{t:'Puede esperar', e:'🟢', c:'#0aac23', min:15}};
 const DP_ORD={rojo:0, amarillo:1, verde:2};
@@ -4614,7 +4875,7 @@ function inspShiftInfo(movilId){
 function renderInsp(){
   if(!S.modoInsp) return;
   const root=$('#insp-root'), ae=document.activeElement;
-  if(ae && ae.closest && ae.closest('#insp-root') && (ae.tagName==='TEXTAREA' || ((ae.closest('.it-card')||ae.closest('.cb-card')||ae.closest('.px')) && ae.tagName==='INPUT' && ae.type==='text') || ae.closest('.req-form') || (ae.closest('#vif-insp') && /INPUT|SELECT/.test(ae.tagName)))) return;
+  if(ae && ae.closest && ae.closest('#insp-root') && (ae.tagName==='TEXTAREA' || ((ae.closest('.it-card')||ae.closest('.cb-card')||ae.closest('.px')) && ae.tagName==='INPUT' && ae.type==='text') || ae.closest('.req-form') || (ae.closest('.em-card') && /INPUT|TEXTAREA/.test(ae.tagName) && ae.type!=='checkbox' && ae.type!=='file') || (ae.closest('#vif-insp') && /INPUT|SELECT/.test(ae.tagName)))) return;
   const ms=[...S.moviles].filter(m=>!m.fueraServicio).sort(numSort);
   if(!S.inspMovil || !ms.some(m=>m.id===S.inspMovil)){
     const asg=ms.filter(m=>inspShiftInfo(m.id).a);
@@ -4646,6 +4907,11 @@ function renderInsp(){
     root.innerHTML=colaBanner()+topCard+dpInspHtml(dpBloq[0], true)+(dps.length>1?`<p class="note" style="margin:0 0 6px">También tienes pendiente${dps.length>2?'s':''}:</p>`+dps.slice(1).map(d=>dpInspHtml(d,false)).join(''):'');
     return; }
   const dpV=dps.map(d=>dpInspHtml(d,false)).join('');
+  if(emActiva() && s){ // Emergencia DSP: la pantalla cambia y los puntos fijos se suspenden
+    const fir={}; document.querySelectorAll('#insp-root canvas[data-emcv]').forEach(cv=>{ if(S.em.firma[cv.dataset.emcv]) fir[cv.dataset.emcv]=cv.toDataURL(); });
+    root.innerHTML=colaBanner()+topCard+dpV+emInspHtml(m,a,s);
+    Object.entries(fir).forEach(([k,u])=>{ const cv=document.getElementById('em-cv-'+k); if(cv){ const im=new Image(); im.onload=()=>cv.getContext('2d').drawImage(im,0,0); im.src=u; } });
+    return; }
   if(itPend && !itYaInicio){
     root.innerHTML=colaBanner()+topCard+dpV+vifInspHtml(a)+cambioBanner+itInspHtml(m,a,s);
     return;
@@ -4741,6 +5007,7 @@ $('#insp-root').addEventListener('click', async e=>{
   if(a==='fin-ok'){ return finOk(b); }
   if(a==='fin-volver'){ S.fin=null; renderInsp(); return; }
   if(a==='it-listo'){ return itListo(b.dataset.k, b); }
+  if(a.startsWith('em-')){ try{ await emInspAccion(a, b); }catch(err){ fail(err); b.disabled=false; } return; }
   if(a==='dp-rec'||a==='dp-lugar'||a==='dp-fin'||a==='dp-no-ok'){ return dpAccion(a, b.dataset.id, b); }
   if(a==='dp-no'){ S.dpNo=b.dataset.id; renderInsp(); return; }
   if(a==='dp-copiar'){ const v=b.dataset.tel; try{ await navigator.clipboard.writeText(v); toast('Número copiado: '+v); }catch(_){ try{ const ta=document.createElement('textarea'); ta.value=v; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Número copiado: '+v); }catch(__){ toast('No se pudo copiar. El número es '+v, true); } } return; }
@@ -4752,7 +5019,7 @@ $('#insp-root').addEventListener('click', async e=>{
       else { const nd={movilId:m.id, movil:String(m.numero), turno:s.turno, turnoNombre:s.nombre, turnoFecha:s.fecha, inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', creadoMs:now, fotos:{}, ...base}; await S.db.doc('inicioTurno/'+k).set(nd); S.it.list.push({id:k,...nd}); }
       S.it.abrir=false; toast('Inicio de turno saltado (móvil Prueba).'); }catch(err){ fail(err); b.disabled=false; }
     renderInsp(); return; }
-  if(a==='cb-abrir'||a==='cb-cancel'||a==='cb-guardar'){ return cbAccion(a, b); }
+  if(a==='cb-abrir'||a==='cb-cancel'||a==='cb-guardar'||a==='cb-editar'){ return cbAccion(a, b); }
   if(a==='px-abrir'||a==='px-cancel'||a==='px-llegue'){ return pxAccion(a, b); }
   if(a==='i-anular'){ S.inspAnular=b.dataset.id; renderInsp(); return; }
   if(a==='i-anular-no'){ S.inspAnular=null; renderInsp(); return; }
@@ -4970,7 +5237,7 @@ function renderReqs(){
   const nN=R.filter(r=>r.estado==='nuevo').length, bd=$('#reqs-badge'); if(bd){ bd.textContent=nN; bd.hidden=!nN; }
   const av=$('#reqs-aviso');
   if(av){ const ok=!S.modoInsp && !S.rolInsp && nN>0; av.hidden=!ok;
-    av.innerHTML = ok ? `<button class="reqs-aviso" data-go="reqs"><span>🔔 <b>${nN} requerimiento${nN===1?'':'s'} de la calle sin derivar</b></span><span class="reqs-ver">Ver →</span></button>` : ''; }
+    av.innerHTML = ok ? `<button class="reqs-aviso" data-go="reqs"><span>🔔 <b>${nN} solicitud${nN===1?'':'es'} de la calle sin derivar</b></span><span class="reqs-ver">Ver →</span></button>` : ''; }
   if(S.modoInsp || S.rolInsp){ box.innerHTML=''; return; }
   if(!R.length){ box.innerHTML='<div class="empty">Aún no hay requerimientos. Aparecen aquí apenas un inspector los envía desde un punto fijo.</div>'; return; }
   const ae=document.activeElement; if(ae && ae.closest && ae.closest('#reqs-box') && ae.tagName==='SELECT') return;
@@ -6303,7 +6570,7 @@ function oirsBadge(){
   if(m==='dir') n=S.oi.list.filter(o=>o.estado!=='cerrada' && !(o.unidades||[]).length && !o.dirUnis).length;
   if(m==='jefe'||m==='func'){ const k=oiMiUni(), yo=oiYo(); S.oi.list.forEach(o=>{ if(o.estado==='cerrada') return; (o.unidades||[]).forEach(u=>{ if(u.u!==k) return; const e=oirsUEst(o,u); if(m==='jefe' && e.k==='der') n++; if(m==='func' && u.asig===yo && ['asig','proc'].includes(e.k)) n++; }); }); }
   b.hidden=!n; b.textContent=n;
-  const br=$('#oirsrsv-badge'); if(br){ const r=S.isOwner ? S.oi.list.filter(o=>o.estado!=='cerrada' && (o.unidades||[]).some(u=>u.u==='RSV' && oirsUEst(o,u).k==='der')).length : 0; br.hidden=!r; br.textContent=r; }
+  S.oiRsvN = S.isOwner ? S.oi.list.filter(o=>o.estado!=='cerrada' && (o.unidades||[]).some(u=>u.u==='RSV' && oirsUEst(o,u).k==='der')).length : 0; rsvBadge();
 }
 function oirsEquipoHtml(k){
   if(k==='insp') return `<div class="ins-card" style="max-width:620px"><h3>Equipo de Inspección</h3><p class="note">La lista de funcionarios de Inspección se edita en la pestaña Inspección → Listas.</p></div>`;
@@ -6323,6 +6590,19 @@ function oirsUnidadHtml(k, m){
       <div class="oi-fbar"><div class="dep-vis" style="margin:0">${[['pend','Pendientes'],['resp','Respondidas'],['todas','Todas']].map(([x,t])=>`<button data-oi="ufiltro" data-f="${x}" class="${S.oi.uFiltro===x?'on':''}">${t}</button>`).join('')}</div></div>
       ${F.map(([o,u])=>oirsUFila(o,u)).join('')||'<p class="note">No hay OIRS en esta vista.</p>'}`;
 }
+// pestaña RSV: autorizaciones del coordinador (Emergencia DSP) + OIRS de RSV
+function rsvBadge(){ const br=$('#oirsrsv-badge'); if(!br) return; const n=(S.oiRsvN||0)+(S.isOwner && emPend()?1:0); br.hidden=!n; br.textContent=n; }
+function renderRsvAut(){
+  rsvBadge(); const box=$('#rsv-aut'); if(!box || !S.isOwner) return;
+  const P=emPend(), A=emActiva();
+  box.innerHTML=`<div class="insp-card"><h3 style="margin:0 0 6px">Autorizaciones pendientes</h3>${P?`<div class="em-ban pend">⚠ <b>GRD solicita activar Emergencia DSP:</b> ${esc(P.nombre)}${P.motivo?' · '+esc(P.motivo):''} · ${fFH(P.creadoMs)}${P.creadoPor?' · '+esc(P.creadoPor):''} · bodega ${fmtKm((P.stockIni||{}).nylon||0)} m nylon / ${fmtKm((P.stockIni||{}).sacos||0)} sacos
+      <span class="spacer"></span><button class="btn small primary" data-em-aut="${P.id}">Autorizar</button>${S.em.rech===P.id?`<input type="text" id="rsv-rmot" placeholder="Motivo (opcional)"><button class="btn small" data-rsv="rech-ok" data-id="${P.id}">Confirmar rechazo</button><button class="btn small" data-rsv="rech-x">Cancelar</button>`:`<button class="btn small" data-rsv="rech" data-id="${P.id}">Rechazar</button>`}</div>`:'<p class="note">No hay autorizaciones pendientes.</p>'}
+    ${A?(()=>{ const L=emSolsDe(A), st=emStock(A); return `<div class="em-ban act" style="cursor:default;margin-top:8px">🚨 <b>EMERGENCIA DSP ACTIVA</b> · ${esc(A.nombre)} · desde ${fFH(A.autMs)} · ${L.filter(x=>x.estado==='pendiente').length} sin asignar · ${L.filter(x=>x.estado==='asignada').length} en camino · ${L.filter(x=>x.estado==='entregada').length} entregadas · bodega ${fmtKm(st.ny)} m / ${fmtKm(st.sa)} sacos <span class="spacer"></span><button class="btn small" data-go="emerg">Ver →</button></div>`; })():''}</div>`;
+}
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#rsv-aut [data-rsv], #rsv-aut [data-go]'); if(!b || !S.isOwner) return;
+  if(b.dataset.go) return showTab(b.dataset.go);
+  const a=b.dataset.rsv; if(a==='rech'){ S.em.rech=b.dataset.id; return renderRsvAut(); } if(a==='rech-x'){ S.em.rech=''; return renderRsvAut(); }
+  if(a==='rech-ok'){ b.disabled=true; try{ await S.db.doc('emergencias/'+b.dataset.id).update({estado:'rechazada', rechMs:Date.now(), rechPor:S.miEmail||'', rechMot:(($('#rsv-rmot')||{}).value||'').trim()}); S.em.rech=''; toast('Solicitud de emergencia rechazada.'); }catch(err){ fail(err); b.disabled=false; } } });
 function renderOirsRsv(){
   const root=$('#oirsrsv-root'); if(!root || !S.isOwner || $('#view-oirsrsv').hidden) return;
   const ae=document.activeElement; if(ae && root.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type!=='checkbox') return;
@@ -6546,7 +6826,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest && e.target.clo
   if(a==='next' && addDays(S.sem.ws,7)<=Date.now()){ S.sem.ws=addDays(S.sem.ws,7); semCargar(); }
   if(a==='recargar'){ delete S.sem.cache[S.sem.ws]; semCargar(true); }
   if(a==='pdf'){ document.body.classList.add('print-sem'); setTimeout(()=>{ try{ window.print(); }catch(_){ toast('Usa Ctrl+P para imprimir o guardar en PDF.'); } setTimeout(()=>document.body.classList.remove('print-sem'),500); },100); } });
-function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tan=$('#tab-analisis'); if(tan) tan.hidden=!verAn(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
+function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tan=$('#tab-analisis'); if(tan) tan.hidden=!verAn(); const tem=$('#tab-emerg'); if(tem) tem.hidden=!verEm(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
 
 /* ---------- arranque ---------- */
 (async ()=>{
@@ -6580,7 +6860,7 @@ function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSeman
   S.db.collection('pfCierre').where('ms','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfCierreSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfCierre=aplicarCola('pfCierre',S.pfCierreSrv); renderInsp(); try{ renderTablero(); }catch(_){} }, ()=>{});
   setTimeout(vaciarCola, 3000);
   S.db.collection('reqs').orderBy('ms','desc').limit(500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} }, ()=>{});
-  rucoSubscribe(); plCfgSubscribe(); itSubscribe(); dpSubscribe();
+  rucoSubscribe(); plCfgSubscribe(); itSubscribe(); dpSubscribe(); emSubscribe();
   if(!S.acTimer){ S.acTimer=setInterval(()=>autoCierre(), 3*60000); setTimeout(()=>autoCierre(), 15000); }
   if(!S.nroTimer){ nroSubscribe(); S.nroTimer=setInterval(()=>nroAsignar(), 60000); setTimeout(()=>nroAsignar(), 8000); }
   S.db.collection('pfReg').where('inicioMs','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfRegSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfReg=aplicarCola('pfReg',S.pfRegSrv); renderPuntos(); renderInsp(); }, ()=>{});
