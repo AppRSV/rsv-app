@@ -1,9 +1,13 @@
-APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 2.4
+APP RSV · CONTROL DE GESTIÓN DSP — VERSIÓN 2.5
 ===============================================
 Trae 3 archivos: index.html, sw.js y rsv.js. Súbelos a GitHub y reemplaza los que están
-(rsv-app → Add file → Upload files → Commit changes). Los demás archivos se quedan como están.
-La pantalla de ingreso ahora dice "versión 2.4". En rsv.js solo cambió el número de versión.
+(rsv-app → Add file → Upload files → Commit changes). La pantalla de ingreso dice "versión 2.5".
+Incluye todo lo de la 2.4.
 
-Incluye todo lo anterior (2.1 a 2.3) y además, en la planilla central:
-- Si en "Familia de delitos" se elige un delito, "Tipo de requerimiento" y "Sub-categoría"
-  quedan vacíos y bloqueados ("No aplica: es delito") y no son obligatorios.
+Novedades (OIRS):
+- Nueva OIRS con dos fechas: "Fecha del documento" (informativa) y "Fecha de entrega".
+  Los 10 días hábiles corren desde la fecha de entrega.
+- Se muestra cuántos días hábiles tardó en llegar: "Doc. 01-12 · Entrega 04-12 (+3 háb.)".
+- Botón "📅 Editar fechas" en cada OIRS (coordinador y encargada): recalcula el vencimiento.
+- Excel de OIRS: columnas Fecha documento, Fecha entrega y Días hábiles hasta la entrega.
+- Las OIRS ya ingresadas mantienen su fecha como fecha de entrega (su plazo no cambia).

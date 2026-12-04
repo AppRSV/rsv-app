@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=2.4"></script>
+<script src="rsv.js?v=2.5"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -441,6 +441,7 @@ tr.editing td{background:var(--accent-soft)}
 .oi-us{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}.oi-us label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-weight:500;cursor:pointer;white-space:nowrap;width:auto!important;flex:none!important;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.oi-us input{width:auto!important;margin:0;flex:none}
 .oi-fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.oi-fbar select,.oi-fbar input{width:auto;max-width:260px}
 .oi-f .ins-th{color:inherit}
+.oi-atr{color:#a8520a;font-weight:600}.oi-vence .oi-atr{display:block;font-size:12px;margin-top:2px}
 .oi-vence{display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;color:var(--muted);padding-bottom:4px}.oi-vence b{font-size:15px;color:var(--ink,#3b2448)}
 .oi-chip.ext{background:#eef0f3;color:#3d4a5c}.oi-chip.dir{background:#e8f2fb;color:#1d5a8a}.oi-dirbox{border:1px dashed #9cc3e6;background:#f3f8fd;border-radius:10px;padding:10px;display:grid;gap:8px;margin-top:6px}
 .oi-chip.asig{background:#fff3d6;color:#8a5a00}
@@ -1032,7 +1033,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='2.4'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='2.5'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -2933,7 +2934,7 @@ async function enviarVifMes(mes, desde, hasta){
 }
 // --- OIRS del mes
 function oirsRows(L){
-  return [['Folio','Fecha ingreso','Vía','Plazo','Estado','Unidades: estado, asignado y respuesta','Cerrada','Días hábiles en responder','Dentro de plazo','Nota de cierre']].concat(L.map(o=>[o.folio||'', o.fecha?dmy(fromDate(o.fecha)):'', o.via||'', o.plazo?dmy(fromDate(o.plazo)):'', oirsSem(o)[1],
+  return [['Folio','Fecha documento','Fecha entrega','Días hábiles hasta la entrega','Vía','Plazo','Estado','Unidades: estado, asignado y respuesta','Cerrada','Días hábiles en responder','Dentro de plazo','Nota de cierre']].concat(L.map(o=>[o.folio||'', o.fechaDoc?dmy(fromDate(o.fechaDoc)):(o.fecha?dmy(fromDate(o.fecha)):''), o.fecha?dmy(fromDate(o.fecha)):'', oiAtraso(o), o.via||'', o.plazo?dmy(fromDate(o.plazo)):'', oirsSem(o)[1],
     ((o.unidades||[]).length ? (o.unidades||[]).map(u=>{ const e=oirsUEst(o,u); return `${oiUniNom(u.u)}: ${e.k==='asig'||e.k==='proc'?e.t:e.t+(u.asig?' (asignada a '+u.asig+')':'')}${e.resp?' — '+e.resp:''}${e.ms&&e.k==='resp'?' ['+dmy(e.ms)+']':''}`; }).join(' | ') : (o.dirUnis?'Directora indicó: '+o.dirUnis.map(oiUniNom).join(', ')+' (sin derivar)':'Esperando indicación de la directora')), o.cerradaMs?dmy(o.cerradaMs):'', oirsDiasResp(o)??'', o.cerradaMs?(oirsCont(o.plazo,o.cerradaMs)[0]==='bad'?'No':'Sí'):'', o.notaCierre||'']));
 }
 async function enviarOirsMes(mes){
@@ -6041,6 +6042,11 @@ const FERIADOS_FIJOS=['01-01','05-01','05-21','08-15','09-18','09-19','12-08','1
 const esHabil = ms => { const d=new Date(ms), w=d.getDay(); return w!==0 && w!==6 && !FERIADOS_FIJOS.includes(toDateInput(ms).slice(5)); };
 const habiles = (desde, n) => { let d=fromDate(desde)||startOfDay(Date.now()), k=0; while(k<n){ d=addDays(d,1); if(esHabil(d)) k++; } return toDateInput(d); };
 const habEntre = (a, b) => { let d=fromDate(a), e=fromDate(b), k=0; if(d==null||e==null) return 0; const sg=e<d?-1:1; if(sg<0){ const t=d; d=e; e=t; } while(d<e){ d=addDays(d,1); if(esHabil(d)) k++; } return sg*k; };
+// fechas de la OIRS: fechaDoc (documento, informativa) y fecha (entrega a la DSP; desde ahí corre el plazo)
+const oiAtraso = o => o && o.fechaDoc && o.fecha ? habEntre(o.fechaDoc, o.fecha) : 0;
+const oiFechasTxt = o => { const f=o.fecha||toDateInput(o.creadoMs), n=oiAtraso(o); return `${o.fechaDoc&&o.fechaDoc!==f?'Doc. '+ddmm(o.fechaDoc)+' · ':''}Entrega ${ddmm(f)}${n>0?` <b class="oi-atr">(+${n} háb.)</b>`:''}`; };
+const oiVenceHtml = f => { const hoy=toDateInput(Date.now()), fe=f.fecha||hoy, fd=f.fechaDoc||fe, n=habEntre(fd, fe);
+  return `Plazo: 10 días hábiles desde la entrega<b>Vence el ${dmy(fromDate(habiles(fe,OIRS_PLAZO_DIAS)))}</b>${n>0?`<span class="oi-atr">El documento llegó ${n} día${n===1?'':'s'} hábil${n===1?'':'es'} después de su fecha</span>`:''}${n<0?'<span class="oi-atr">La fecha del documento es posterior a la entrega</span>':''}`; };
 // contador del plazo: [clase, texto corto, texto largo]
 function oirsCont(plazo, cerradaMs){
   if(!plazo) return ['nt','Sin plazo','Sin plazo'];
@@ -6113,8 +6119,8 @@ function oiAccHtml(o, u){
 function oirsFormHtml(){
   const f=S.oi.f;
   return `<div class="ins-card" style="max-width:860px"><h3>Nueva OIRS</h3>
-    <div class="op-fl" style="margin:0"><label>Folio OIRS<input type="text" id="oi-folio" value="${esc(f.folio||'')}" style="width:140px"></label><label>Fecha de ingreso<input type="date" id="oi-fecha" value="${esc(f.fecha||toDateInput(Date.now()))}"></label>
-      <label>Vía<select id="oi-via">${['Online','Presencial'].map(v=>`<option ${f.via===v?'selected':''}>${v}</option>`).join('')}</select></label><div class="oi-vence">Plazo: 10 días hábiles<b>Vence el ${dmy(fromDate(habiles(f.fecha||toDateInput(Date.now()),OIRS_PLAZO_DIAS)))}</b></div></div>
+    <div class="op-fl" style="margin:0"><label>Folio OIRS<input type="text" id="oi-folio" value="${esc(f.folio||'')}" style="width:140px"></label><label>Fecha del documento<input type="date" id="oi-fdoc" value="${esc(f.fechaDoc||toDateInput(Date.now()))}"></label><label>Fecha de entrega<input type="date" id="oi-fecha" value="${esc(f.fecha||toDateInput(Date.now()))}"></label>
+      <label>Vía<select id="oi-via">${['Online','Presencial'].map(v=>`<option ${f.via===v?'selected':''}>${v}</option>`).join('')}</select></label><div class="oi-vence">${oiVenceHtml(f)}</div></div>
     <div class="ins-l">Dirigida a <span class="muted" style="font-weight:400">(si la directora aún no lo indica, déjalo en blanco: ella lo marca en la app y después tú la derivas)</span><div class="oi-us">${OIRS_UNI.map(([k,t])=>`<label><input type="checkbox" data-oi-u="${k}" ${(f.us||[]).includes(k)?'checked':''}> ${t}</label>`).join('')}</div></div>
     <div class="req-acts"><button class="btn primary" data-oi="guardar">Guardar y derivar</button><button class="btn" data-oi="cancelar">Cancelar</button></div></div>`;
 }
@@ -6131,7 +6137,7 @@ function oirsFila(o){
   const ab=S.oi.abierta===o.id, [sc,st]=oirsSem(o), E=(o.unidades||[]).map(u=>[u,oirsUEst(o,u)]);
   const pend=!E.length && o.estado!=='cerrada';
   const chips=pend ? (o.dirUnis&&o.dirUnis.length ? `<span class="oi-chip asig">Directora indicó: ${o.dirUnis.map(oiUniNom).join(', ')} · falta derivar</span>` : `<span class="oi-chip dir">⏳ Esperando indicación de la directora</span>`) : E.map(([u,e])=>`<span class="oi-chip ${e.k}">${esc(oiUniNom(u.u))}: ${esc(e.t)}</span>`).join('');
-  return `<div class="oi-f s-${sc}"><button class="ins-th" data-oi="abrir" data-id="${o.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>OIRS folio ${esc(o.folio||'—')}${o.tema?' · '+esc(o.tema):''}</b><span class="muted">Ingreso ${ddmm(o.fecha||toDateInput(o.creadoMs))} · ${esc(o.via||'')}</span><span>${chips}</span></span><span class="oi-sem s-${sc}">${st}</span></button>
+  return `<div class="oi-f s-${sc}"><button class="ins-th" data-oi="abrir" data-id="${o.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>OIRS folio ${esc(o.folio||'—')}${o.tema?' · '+esc(o.tema):''}</b><span class="muted">${oiFechasTxt(o)} · ${esc(o.via||'')}</span><span>${chips}</span></span><span class="oi-sem s-${sc}">${st}</span></button>
     ${ab?`<div class="ins-tb">${o.det?`<p style="margin:0">${esc(o.det)}</p>`:''}${pend?oiDirBox(o):''}
       ${E.length?`<table class="cum-t" style="min-width:0;margin-top:6px"><thead><tr><th>Unidad</th><th>Estado</th><th>Respuesta</th></tr></thead><tbody>
       ${E.map(([u,e],i)=>`<tr><td><b>${esc(u.u==='RSV'?'RSV':(oirsDep(u.u)||{}).nombre||u.u)}</b>${u.previa?`<div class="muted" style="font-size:11.5px">antes: ${esc(oiUniNom(u.previa))}</div>`:''}</td><td><span class="oi-chip ${e.k}">${esc(e.t)}</span>${e.k==='resp'?`<div class="muted" style="font-size:11.5px">${esc(oiUCont(o,u)[1])}</div>`:''}</td><td>${esc(e.resp||'')}${e.ms?`<div class="muted" style="font-size:11.5px">${fFH(e.ms)}${e.por?' · '+esc(e.por):''}</div>`:''}
@@ -6139,13 +6145,14 @@ function oirsFila(o){
           <div class="oi-rsv"><input type="text" data-oi-ext="${o.id}|${i}" placeholder="O derivada a otra dirección (ej.: Aseo y Ornato, DIDECO)" value="${esc(S.oi.ext[o.id+'|'+i]||'')}"><button class="btn small" data-oi="externa" data-id="${o.id}" data-i="${i}">Derivada a otra dirección</button></div></div>` : oiAccHtml(o,u)}</td></tr>`).join('')}</tbody></table>`:''}
       ${pend ? '' : o.estado==='cerrada' ? `<p class="note">Cerrada ${o.cerradaMs?fFH(o.cerradaMs):''}${o.cerradaPor?' · '+esc(o.cerradaPor):''}${o.notaCierre?' · '+esc(o.notaCierre):''}</p>`
         : oirsEdita() ? (oirsTodas(o) ? `<div class="oi-rsv"><input type="text" data-oi-cierre="${o.id}" placeholder="Observación (opcional)" value="${esc(S.oi.nota['c'+o.id]||'')}"><button class="btn small primary" data-oi="cerrar" data-id="${o.id}">✓ Cerrar OIRS</button></div>` : `<p class="note">Se podrá cerrar cuando todas las unidades la devuelvan con respuesta o queden derivadas a otra dirección.</p>`) : ''}
+      ${oirsEdita() ? (S.oi.fed&&S.oi.fed.id===o.id ? `<div class="oi-dirbox"><b>Editar fechas</b><div class="op-fl" style="margin:0"><label>Fecha del documento<input type="date" data-oi-fed="doc" value="${esc(S.oi.fed.doc)}"></label><label>Fecha de entrega<input type="date" data-oi-fed="ent" value="${esc(S.oi.fed.ent)}"></label><div class="oi-vence oi-fed-v">${oiVenceHtml({fecha:S.oi.fed.ent, fechaDoc:S.oi.fed.doc})}</div></div><div class="req-acts"><button class="btn small primary" data-oi="fechas-ok" data-id="${o.id}">Guardar fechas</button><button class="btn small" data-oi="fechas-x">Cancelar</button></div></div>` : `<div class="oi-delb" style="justify-content:flex-start"><button class="btn small" data-oi="fechas" data-id="${o.id}">📅 Editar fechas</button></div>`) : ''}
       ${oirsEdita() ? (S.oi.borrar===o.id ? `<div class="oi-del"><b>¿Borrar la OIRS folio ${esc(o.folio||'')}?</b> Desaparece para todas las unidades. No se puede deshacer.<span class="spacer"></span><button class="btn small danger" data-oi="borrar-ok" data-id="${o.id}">Sí, borrar</button><button class="btn small" data-oi="borrar-no">Cancelar</button></div>` : `<div class="oi-delb"><button class="btn small ghost-danger" data-oi="borrar" data-id="${o.id}">Borrar OIRS</button></div>`) : ''}
     </div>`:''}</div>`;
 }
 // tarjeta de una unidad (coordinador de departamento y funcionario)
 function oirsUFila(o, u){
   const ab=S.oi.abierta===o.id, e=oirsUEst(o,u), c=oiUCont(o,u), sc=e.k==='resp'?(c[0]==='bad'?'bad':'ok'):c[0];
-  return `<div class="oi-f s-${sc}"><button class="ins-th" data-oi="abrir" data-id="${o.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>OIRS folio ${esc(o.folio||'—')}</b><span class="muted">Ingreso ${ddmm(o.fecha||toDateInput(o.creadoMs))} · ${esc(o.via||'')} · vence el ${o.plazo?ddmm(o.plazo):'—'}</span><span><span class="oi-chip ${e.k}">${esc(e.t)}</span></span></span><span class="oi-sem s-${sc}">${esc(e.k==='resp'?c[1]:c[2])}</span></button>
+  return `<div class="oi-f s-${sc}"><button class="ins-th" data-oi="abrir" data-id="${o.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><span class="ins-tt"><b>OIRS folio ${esc(o.folio||'—')}</b><span class="muted">${oiFechasTxt(o)} · ${esc(o.via||'')} · vence el ${o.plazo?ddmm(o.plazo):'—'}</span><span><span class="oi-chip ${e.k}">${esc(e.t)}</span></span></span><span class="oi-sem s-${sc}">${esc(e.k==='resp'?c[1]:c[2])}</span></button>
     ${ab?`<div class="ins-tb">${e.k==='resp'?`<p style="margin:0"><b>Respuesta:</b> ${esc(e.resp||'')}</p><div class="muted" style="font-size:12px">${fFH(e.ms)}${e.por?' · '+esc(e.por):''}</div>`:''}${e.k==='dev'?`<p class="note">Devuelta a la oficina OIRS sin respuesta: ${esc((u.devol||{}).motivo||'')}</p>`:''}${e.k==='ext'?`<p class="note">La oficina OIRS la derivó a ${esc((u.externa||{}).dir||'otra dirección')}.</p>`:''}${oiAccHtml(o,u)||(e.k!=='resp'&&e.k!=='dev'&&oiModo()==='func'?'<p class="note">Esta OIRS está asignada a otra persona.</p>':'')}</div>`:''}</div>`;
 }
 function oirsBadge(){
@@ -6200,7 +6207,8 @@ function renderOirs(){
 document.addEventListener('input', e=>{ const t=e.target; if(!t.closest || !t.closest('#oirs-root,#oirsrsv-root')) return; const f=S.oi.f, m={'oi-folio':'folio'}; if(m[t.id]) f[m[t.id]]=t.value;
   if(t.dataset.oiNota) S.oi.nota[t.dataset.oiNota]=t.value; if(t.dataset.oiCierre) S.oi.nota['c'+t.dataset.oiCierre]=t.value; if(t.dataset.oiAsig) S.oi.asig[t.dataset.oiAsig]=t.value; if(t.dataset.oiExt) S.oi.ext[t.dataset.oiExt]=t.value; if(t.id==='oi-eq') S.oi.eqDraft=t.value; });
 document.addEventListener('change', e=>{ const t=e.target; if(!t.closest || !t.closest('#oirs-root,#oirsrsv-root')) return; const f=S.oi.f;
-  if(t.id==='oi-fecha'){ f.fecha=t.value; const v=document.querySelector('#oirs-root .oi-vence'); if(v) v.innerHTML=`Plazo: 10 días hábiles<b>Vence el ${dmy(fromDate(habiles(t.value||toDateInput(Date.now()),OIRS_PLAZO_DIAS)))}</b>`; }
+  if(t.id==='oi-fecha' || t.id==='oi-fdoc'){ if(t.id==='oi-fecha') f.fecha=t.value; else f.fechaDoc=t.value; const v=document.querySelector('#oirs-root .oi-vence'); if(v) v.innerHTML=oiVenceHtml(f); }
+  if(t.dataset.oiFed && S.oi.fed){ S.oi.fed[t.dataset.oiFed]=t.value; const v=document.querySelector('#oirs-root .oi-fed-v'); if(v) v.innerHTML=oiVenceHtml({fecha:S.oi.fed.ent, fechaDoc:S.oi.fed.doc}); }
   if(t.id==='oi-via') f.via=t.value;
   if(t.dataset.oiU){ f.us=f.us||[]; if(t.checked) f.us.push(t.dataset.oiU); else f.us=f.us.filter(x=>x!==t.dataset.oiU); }
   if(t.id==='oi-funi'){ S.oi.uni=t.value; t.blur(); renderOirs(); } if(t.id==='oi-fmes'){ S.oi.mes=t.value; t.blur(); renderOirs(); }
@@ -6224,10 +6232,15 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     if(a==='guardar'){ const f=S.oi.f;
       if(!(f.folio||'').trim()) throw {msg:'Escribe el folio OIRS.'}; 
       if(S.oi.list.some(x=>String(x.folio).trim()===f.folio.trim())) throw {msg:'Ya existe una OIRS con ese folio.'};
-      const id=nuevoId(), fecha=f.fecha||toDateInput(now);
+      const id=nuevoId(), fecha=f.fecha||toDateInput(now), fechaDoc=f.fechaDoc||toDateInput(now);
+      if(fechaDoc>fecha) throw {msg:'La fecha del documento no puede ser posterior a la fecha de entrega.'};
       const unidades=OIRS_UNI.map(x=>x[0]).filter(k=>f.us.includes(k)).map(k=>({u:k, derivMs:now}));
-      await S.db.doc('oirs/'+id).set({folio:f.folio.trim(), fecha, via:f.via||'Online', plazo:habiles(fecha,OIRS_PLAZO_DIAS), estado:'abierta', creadoMs:now, por, unidades});
+      await S.db.doc('oirs/'+id).set({folio:f.folio.trim(), fecha, fechaDoc, via:f.via||'Online', plazo:habiles(fecha,OIRS_PLAZO_DIAS), estado:'abierta', creadoMs:now, por, unidades});
       S.oi.edit=false; S.oi.f={}; toast(unidades.length?`OIRS ${f.folio.trim()} derivada a ${unidades.map(u=>oiUniNom(u.u)).join(', ')}.`:`OIRS ${f.folio.trim()} registrada. Queda esperando que la directora indique a quién va.`); }
+    if(a==='fechas' && o && oirsEdita()){ const fe=o.fecha||toDateInput(o.creadoMs); S.oi.fed={id:o.id, doc:o.fechaDoc||fe, ent:fe}; }
+    if(a==='fechas-x'){ S.oi.fed=null; }
+    if(a==='fechas-ok' && o && oirsEdita() && S.oi.fed){ const {doc, ent}=S.oi.fed; if(!doc || !ent) throw {msg:'Completa las dos fechas.'}; if(doc>ent) throw {msg:'La fecha del documento no puede ser posterior a la fecha de entrega.'};
+      const upd={fechaDoc:doc, fecha:ent, plazo:habiles(ent,OIRS_PLAZO_DIAS)}; await S.db.doc('oirs/'+o.id).update(upd); Object.assign(o,upd); S.oi.fed=null; toast('Fechas actualizadas. Vence el '+dmy(fromDate(upd.plazo))+'.'); }
     if(a==='dir-ind' && o && oiModo()==='dir'){ const L=OIRS_UNI.map(x=>x[0]).filter(k=>(S.oi.dsel[o.id]||new Set()).has(k)); if(!L.length) throw {msg:'Marca al menos una unidad.'};
       await S.db.doc('oirs/'+o.id).update({dirUnis:L, dirMs:now, dirPor:S.miEmail||'Directora'}); o.dirUnis=L; o.dirMs=now; toast('Indicación enviada a la encargada OIRS.'); }
     if(a==='derivar-dir' && o && oirsEdita()){ const L=OIRS_UNI.map(x=>x[0]).filter(k=>(S.oi.dsel[o.id]||new Set()).has(k)); if(!L.length) throw {msg:'Marca al menos una unidad.'};
