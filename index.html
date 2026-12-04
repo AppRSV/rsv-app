@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=1.8"></script>
+<script src="rsv.js?v=2.4"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -494,7 +494,7 @@ tr.editing td{background:var(--accent-soft)}
 .ins-head #cb-mes{width:auto}.bt-dia{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.bt-dia input{width:auto}
 .bt-f{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:var(--surface)}.bt-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.bt-h b{font-family:var(--f-display);font-size:20px;color:var(--deep)}
 .bt-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.bt-ed label{display:grid;gap:3px;font-size:12.5px;font-weight:600;color:var(--muted)}
-tr.cb-on td{background:var(--accent-soft)}
+tr.cb-on td{background:var(--accent-soft)}tr.cb-mal td{background:#fde8e6}
 #bit-print{display:none}
 @media print{body.print-bit>*:not(#bit-print){display:none!important}body.print-bit #bit-print{display:block!important}@page{size:A4 landscape;margin:10mm}}
 .bh-pag{break-after:page;font-family:Arial,sans-serif;color:#000;font-size:11px;padding:4mm}.bh-pag:last-child{break-after:auto}
@@ -1032,7 +1032,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='2.2'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='2.4'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -3351,9 +3351,10 @@ function renderPlForm(){
   </div>
   <div class="pl-sec">Clasificación</div>
   <div class="pl-grid">
-    <label>Tipo de requerimiento${plSel('pl-tipoReq',Object.keys(PL_REQ),d.tipoReq)}</label>
-    <label>Sub-categoría${subs.length?plSel('pl-subReq',subs,d.subReq):`<select id="pl-subReq" disabled><option value="">—</option></select>`}</label>
-    ${d.subReq===RUCO?`<div class="pl-ruco">${rucoHtml(d.ruco,{cuad:d.cuadrante, dir:d.direccion})}</div>`:''}
+    ${plEsDelito(d)?`<label>Tipo de requerimiento<select id="pl-tipoReq" disabled><option value="">No aplica: es delito</option></select></label>
+    <label>Sub-categoría<select id="pl-subReq" disabled><option value="">No aplica: es delito</option></select></label>`:`<label>Tipo de requerimiento${plSel('pl-tipoReq',Object.keys(PL_REQ),d.tipoReq)}</label>
+    <label>Sub-categoría${subs.length?plSel('pl-subReq',subs,d.subReq):`<select id="pl-subReq" disabled><option value="">—</option></select>`}</label>`}
+    ${!plEsDelito(d)&&d.subReq===RUCO?`<div class="pl-ruco">${rucoHtml(d.ruco,{cuad:d.cuadrante, dir:d.direccion})}</div>`:''}
     <label>Familia de delitos${plSel('pl-familia',[PL_NODEL,...Object.keys(PL_CEAD)],d.familia)}</label>
     <label>Grupo de delitos${grupos.length?plSel('pl-grupo',grupos,d.grupo):`<select id="pl-grupo" disabled><option value="">—</option></select>`}</label>
     <label>Subgrupo de delitos${subg.length?plSel('pl-subgrupo',subg,d.subgrupo):`<select id="pl-subgrupo" disabled><option value="">—</option></select>`}</label>
@@ -3368,6 +3369,8 @@ function renderPlForm(){
     <button class="btn" data-act="pl-cancel">Cancelar</button><button class="btn primary" data-act="pl-save" ${f.saving?'disabled':''}>${f.saving?'Guardando…':'Guardar'}</button></div></div>`;
 }
 const PL_NODEL='No corresponde (no es delito)';
+// si la familia es un delito, no se usa tipo de requerimiento ni sub-categoría
+const plEsDelito = d => !!(d && d.familia && d.familia!==PL_NODEL);
 const PL_LBL=Object.fromEntries(PL_COLS.map(([k,t])=>[k,t.charAt(0)+t.slice(1).toLowerCase()]));
 /* ---------- configurar planilla: listas, tipos, clasificación y campos obligatorios (solo el coordinador) ---------- */
 const PL_OBLIG={};
@@ -3474,8 +3477,8 @@ document.addEventListener('click', async e=>{
 });
 function plFaltantes(d){
   const f=[], req=k=>{ if(PL_OBLIG[k]===false) return; if(!String(d[k]||'').trim()) f.push(k); };
-  ['operador','fecha','hora','via','nombre','telefono','direccion','uv','cuadrante','despacho','vehiculo','tipoReq'].forEach(req);
-  if((PL_REQ[d.tipoReq]||[]).length) req('subReq');
+  ['operador','fecha','hora','via','nombre','telefono','direccion','uv','cuadrante','despacho','vehiculo'].forEach(req);
+  if(!plEsDelito(d)){ req('tipoReq'); if((PL_REQ[d.tipoReq]||[]).length) req('subReq'); }
   req('familia');
   if(d.familia && d.familia!==PL_NODEL){ const G=PL_CEAD[d.familia]||{}; if(Object.keys(G).length) req('grupo'); if(d.grupo && (G[d.grupo]||[]).length) req('subgrupo'); }
   ['detalle','estado','obs'].forEach(req);
@@ -3693,7 +3696,7 @@ document.addEventListener('change', e=>{
   if(S.pl.form && ['pl-despacho','pl-vehiculo','pl-tipoReq','pl-subReq','pl-familia','pl-grupo'].includes(id)){
     const d=plLeerForm();
     if(id==='pl-tipoReq') d.subReq='';
-    if(id==='pl-familia'){ d.grupo=''; d.subgrupo=''; }
+    if(id==='pl-familia'){ d.grupo=''; d.subgrupo=''; if(plEsDelito(d)){ d.tipoReq=''; d.subReq=''; } }
     if(id==='pl-grupo') d.subgrupo='';
     if(id==='pl-despacho' && d.despacho && d.despacho!=='No'){
       const m=S.moviles.find(x=>plNorm(x.numero)===d.despacho), sh=activeShifts();
@@ -3737,6 +3740,7 @@ document.addEventListener('click', async e=>{
   if(a==='pl-save'){
     const d=plLeerForm();
     if(d.familia===PL_NODEL){ d.grupo=''; d.subgrupo=''; }
+    if(plEsDelito(d)){ d.tipoReq=''; d.subReq=''; }
     if(d.subReq===RUCO && rucoFaltaElegir(d.ruco)) return toast('En Datos del ruco, indica si es un ruco ya conocido o uno nuevo.', true);
     if(d.subReq===RUCO && !rucosVivos().length) d.ruco={...rucoVal(d.ruco), nuevo:true};
     const falta=plFaltantes(d);
@@ -4047,8 +4051,11 @@ function cbInspHtml(m, a, s){
     ${S.assets?(f.foto?`<span class="foto-ok">✓ Foto del voucher</span>`:`<label class="foto-btn foto-obl" aria-disabled="${!!S.cb.up}"><input type="file" accept="image/*" id="cb-foto">${S.cb.up?'Subiendo…':'Foto del voucher (obligatoria)'}</label>`):''}
     <div class="dp-acts"><button class="btn primary insp-big" data-act="cb-guardar">Guardar carga</button><button class="btn" data-act="cb-cancel">Cancelar</button></div></div>`;
 }
+// litros: el punto y la coma siempre son decimales (40.123 L del voucher = 40,123 L)
+const numLt = v => { const t=String(v??'').trim().replace(/[\sLl]/g,''); if(!t) return null; if(t.includes('.')&&t.includes(',')) return numCL(t); const n=Number(t.replace(',','.')); return isFinite(n)?n:null; };
+const CB_MAX_LT=150, CB_MAX_TOT=400000;
 const numCL = v => { const t=String(v??'').trim().replace(/\$/g,'').replace(/\s/g,''); if(!t) return null; const n=Number(t.includes(',')?t.replace(/\./g,'').replace(',','.'):t.replace(/\.(?=\d{3}(\D|$))/g,'')); return isFinite(n)?n:null; };
-$('#insp-root').addEventListener('input', e=>{ const f=S.cb.form; if(!f) return; const m={'cb-km':'km','cb-lt':'lt','cb-vl':'vl','cb-tot':'tot','cb-vo':'vo'}; if(m[e.target.id]){ f[m[e.target.id]]=e.target.value; if((e.target.id==='cb-lt'||e.target.id==='cb-vl') && !f.totManual){ const l=numCL(f.lt), v=numCL(f.vl); if(l&&v){ f.tot=String(Math.round(l*v)); const t=$('#cb-tot'); if(t) t.value=f.tot; } } if(e.target.id==='cb-tot') f.totManual=true; } });
+$('#insp-root').addEventListener('input', e=>{ const f=S.cb.form; if(!f) return; const m={'cb-km':'km','cb-lt':'lt','cb-vl':'vl','cb-tot':'tot','cb-vo':'vo'}; if(m[e.target.id]){ f[m[e.target.id]]=e.target.value; if((e.target.id==='cb-lt'||e.target.id==='cb-vl') && !f.totManual){ const l=numLt(f.lt), v=numCL(f.vl); if(l&&v){ f.tot=String(Math.round(l*v)); const t=$('#cb-tot'); if(t) t.value=f.tot; } } if(e.target.id==='cb-tot') f.totManual=true; } });
 $('#insp-root').addEventListener('change', async e=>{ const f=S.cb.form; if(!f) return; if(e.target.id==='cb-tipo') f.tipo=e.target.value;
   if(e.target.id==='cb-foto' && e.target.files[0] && S.assets){ S.cb.up=true; renderInsp(); try{ const blob=await comprimirFoto(e.target.files[0]); const up=await S.assets.upload(blob,{type: blob.type && /^image\/(jpeg|png|webp|gif)$/.test(blob.type) ? blob.type : 'image/jpeg'}); f.foto=up.id; toast('Foto guardada.'); }catch(err){ toast(fotoErrTxt(err), true); } S.cb.up=false; try{ document.activeElement.blur(); }catch(_){} renderInsp(); } });
 $('#insp-root').addEventListener('change', async e=>{
@@ -4058,10 +4065,13 @@ async function cbAccion(a, b){
   if(a==='cb-abrir'){ S.cb.form={tipo:'Gasolina'}; return renderInsp(); }
   if(a==='cb-cancel'){ S.cb.form=null; return renderInsp(); }
   const f=S.cb.form, m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id);
-  const km=parseKm(f.km), lt=numCL(f.lt), vl=numCL(f.vl), tot=numCL(f.tot);
+  const km=parseKm(f.km), lt=numLt(f.lt), vl=numCL(f.vl), tot=numCL(f.tot);
   if(!esMovPrueba(m)){
   if(km==null) return toast('Escribe el kilometraje.', true); if(!lt) return toast('Escribe los litros.', true); if(!tot) return toast('Escribe el total cargado.', true); if(!(f.vo||'').trim()) return toast('Escribe el N° de voucher.', true);
-  if(S.assets && !f.foto) return toast('Saca la foto del voucher.', true); }
+  if(S.assets && !f.foto) return toast('Saca la foto del voucher.', true);
+  if(lt>CB_MAX_LT) return toast(`Revisa los litros: ${String(lt).replace('.',',')} L es demasiado para una carga.`, true);
+  if(tot>CB_MAX_TOT) return toast(`Revisa el total: $${tot.toLocaleString('es-CL')} es demasiado para una carga.`, true);
+  if(vl && Math.abs(lt*vl-tot)>Math.max(500, tot*0.03)) return toast(`El total no calza con litros × valor ($${Math.round(lt*vl).toLocaleString('es-CL')}). Revísalo.`, true); }
   b.disabled=true;
   try{ await S.db.doc('combustible/'+nuevoId()).set({movilId:m.id, movil:String(m.numero), patente:m.patente||m.descripcion||'', conductor:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:toDateInput(Date.now()), ms:Date.now(), km, litros:lt, valorLitro:vl, total:tot, tipo:f.tipo||'Gasolina', voucher:(f.vo||'').trim(), fotos:f.foto?[f.foto]:[]});
     S.cb.form=null; toast('Carga de combustible registrada.'); }catch(err){ fail(err); b.disabled=false; }
@@ -4221,7 +4231,14 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
 function cbSubscribe(){ if(S.cb.sub && S.cb.subMes===S.cb.mes) return; try{ S.cb.sub&&S.cb.sub(); }catch(_){} S.cb.subMes=S.cb.mes;
   const [y,m]=S.cb.mes.split('-').map(Number), a=mesIni(y,m-1), b=mesIni(y,m);
   S.cb.sub=S.db.collection('combustible').where('ms','>=',a).where('ms','<',b).onSnapshot(s=>{ S.cb.list=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>y.ms-x.ms); renderComb(); }, ()=>{}); }
-const cbAlertas = c => { const al=[]; if(!(c.fotos||[]).length) al.push('sin foto del voucher'); if(c.litros && c.valorLitro && c.total && Math.abs(c.litros*c.valorLitro-c.total)>Math.max(200,c.total*0.03)) al.push('litros × valor no cuadra con el total'); if(c.litros>90) al.push('litros muy altos'); return al; };
+const cbAlertas = c => { const al=[]; if(!(c.fotos||[]).length) al.push('sin foto del voucher'); if(c.litros && c.valorLitro && c.total && Math.abs(c.litros*c.valorLitro-c.total)>Math.max(200,c.total*0.03)) al.push('litros × valor no cuadra con el total'); if(c.litros>CB_MAX_LT) al.push('litros imposibles (revisa el decimal)'); else if(c.litros>90) al.push('litros muy altos'); if(c.total>CB_MAX_TOT) al.push('monto imposible'); return al; };
+const cbMal = c => c.litros>CB_MAX_LT || c.total>CB_MAX_TOT;
+function cbEditHtml(c){
+  const e=S.cb.edit;
+  return `<tr class="cb-on"><td colspan="10"><div class="bt-ed"><label>Litros<input type="text" inputmode="decimal" id="cbe-lt" value="${esc(e.lt)}"></label><label>Valor por litro<input type="text" inputmode="numeric" id="cbe-vl" value="${esc(e.vl)}"></label><label>Total ($)<input type="text" inputmode="numeric" id="cbe-tot" value="${esc(e.tot)}"></label>
+    <button class="btn small primary" data-cb="edit-ok" data-id="${c.id}">Guardar corrección</button><button class="btn small" data-cb="edit-x">Cancelar</button></div>
+    ${e.sug?`<p class="note" style="margin-top:6px">Sugerencia: los litros estaban como ${String(c.litros).replace('.',',')} (se leyó el punto como miles). Revisa con la foto del voucher antes de guardar.</p>`:''}</td></tr>`;
+}
 function renderComb(){
   const tab=$('#tab-combustible'); if(tab) tab.hidden=!verComb();
   const root=$('#comb-root'); if(!root || !verComb() || $('#view-combustible').hidden) return;
@@ -4234,11 +4251,13 @@ function renderComb(){
     <div class="oi-fbar"><select id="cb-fmov"><option value="">Todos los móviles</option>${[...S.moviles].sort(numSort).map(m=>`<option value="${m.id}" ${S.cb.movil===m.id?'selected':''}>${esc(lbl(m.numero))}</option>`).join('')}</select><select id="cb-ftipo"><option value="">Gasolina y diésel</option>${CB_TIPOS.map(t=>`<option ${S.cb.tipo===t?'selected':''}>${t}</option>`).join('')}</select><label class="radio"><input type="checkbox" id="cb-fal" ${S.cb.sinV?'checked':''}> Solo con alerta</label></div>
     ${Object.keys(PM).length?`<p class="note">${Object.entries(PM).sort((a,b)=>b[1].t-a[1].t).map(([mv,p])=>`<b>${esc(lbl(mv))}</b>: ${p.n} carga${p.n>1?'s':''} · ${p.l.toLocaleString('es-CL',{maximumFractionDigits:1})} L · $${p.t.toLocaleString('es-CL')}`).join(' &nbsp;|&nbsp; ')}</p>`:''}
     <div class="tablewrap"><table class="cum-t" style="min-width:900px"><thead><tr><th>Fecha</th><th>Móvil</th><th>Conductor</th><th>Km</th><th>Tipo</th><th>Litros</th><th>$/litro</th><th>Total</th><th>Voucher</th><th>Revisión</th></tr></thead><tbody>
-    ${L.map(c=>{ const al=cbAlertas(c); return `<tr class="${sel&&sel.id===c.id?'cb-on':''}"><td>${dmy(c.ms)} ${fmtHora(c.ms)}<div class="muted" style="font-size:11px">${esc(c.turnoNombre||'')}</div></td><td><b>${esc(lbl(c.movil))}</b></td><td>${esc(c.conductor||'')}</td><td class="mono">${c.km!=null?fmtKm(c.km):''}</td><td>${esc(c.tipo||'')}</td><td>${String(c.litros??'').replace('.',',')}</td><td>${c.valorLitro?'$'+Number(c.valorLitro).toLocaleString('es-CL'):''}</td><td><b>$${Number(c.total||0).toLocaleString('es-CL')}</b></td>
+    ${L.map(c=>{ const al=cbAlertas(c); return `<tr class="${sel&&sel.id===c.id?'cb-on':''}${cbMal(c)?' cb-mal':''}"><td>${dmy(c.ms)} ${fmtHora(c.ms)}<div class="muted" style="font-size:11px">${esc(c.turnoNombre||'')}</div></td><td><b>${esc(lbl(c.movil))}</b></td><td>${esc(c.conductor||'')}</td><td class="mono">${c.km!=null?fmtKm(c.km):''}</td><td>${esc(c.tipo||'')}</td><td>${String(c.litros??'').replace('.',',')}</td><td>${c.valorLitro?'$'+Number(c.valorLitro).toLocaleString('es-CL'):''}</td><td><b>$${Number(c.total||0).toLocaleString('es-CL')}</b></td>
       <td>${esc(c.voucher||'')}${(c.fotos||[]).length?` <button class="xbtn" data-cb="ver" data-id="${c.id}">📷 ver</button>`:''}${al.length?`<div class="col-over" style="font-size:11px">⚠ ${al.join(' · ')}</div>`:''}</td>
-      <td>${c.revisada?`<span class="tag t-ok">✓ Revisada</span>`:''}${S.canWrite?` <button class="btn small" data-cb="rev" data-id="${c.id}">${c.revisada?'Desmarcar':'Marcar revisada'}</button>`:''}</td></tr>`; }).join('')||'<tr><td colspan="10" class="muted">Sin cargas en este mes.</td></tr>'}</tbody></table></div>
+      <td>${c.revisada?`<span class="tag t-ok">✓ Revisada</span>`:''}${S.canWrite?` <button class="btn small" data-cb="rev" data-id="${c.id}">${c.revisada?'Desmarcar':'Marcar revisada'}</button> <button class="btn small${cbMal(c)?' primary':''}" data-cb="edit" data-id="${c.id}">Corregir</button>`:''}${c.corregidoMs?`<div class="muted" style="font-size:11px">Corregida ${dmy(c.corregidoMs)}</div>`:''}</td></tr>${S.cb.edit&&S.cb.edit.id===c.id?cbEditHtml(c):''}`; }).join('')||'<tr><td colspan="10" class="muted">Sin cargas en este mes.</td></tr>'}</tbody></table></div>
     ${sel?`<div class="insp-card" style="margin-top:10px"><div class="it-dh"><b>Voucher ${esc(sel.voucher||'')} · ${esc(lbl(sel.movil))} · ${dmy(sel.ms)}</b><button class="btn small" data-cb="ver" data-id="">Cerrar</button></div>${fotosHtml(sel.fotos)}</div>`:''}`;
 }
+document.addEventListener('input', e=>{ const t=e.target, E=S.cb.edit; if(!E || !t.closest || !t.closest('#comb-root')) return; const m={'cbe-lt':'lt','cbe-vl':'vl','cbe-tot':'tot'}[t.id]; if(!m) return; E[m]=t.value;
+  if(m!=='tot'){ const l=numLt(E.lt), v=numCL(E.vl); if(l&&v){ E.tot=String(Math.round(l*v)); const x=$('#cbe-tot'); if(x) x.value=E.tot; } } });
 document.addEventListener('change', e=>{ const t=e.target; if(!t.closest || !t.closest('#comb-root')) return;
   if(t.id==='cb-mes' && t.value){ S.cb.mes=t.value; S.cb.list=[]; renderComb(); } if(t.id==='cb-fmov'){ S.cb.movil=t.value; renderComb(); } if(t.id==='cb-ftipo'){ S.cb.tipo=t.value; renderComb(); } if(t.id==='cb-fal'){ S.cb.sinV=t.checked; renderComb(); } });
 document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#comb-root [data-cb]'); if(!b) return; const a=b.dataset.cb;
@@ -4250,6 +4269,13 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     const [y,m]=S.cb.mes.split('-').map(Number), bytes=xlsxBytes([{name:'Cargas', rows, widths:[11,7,10,9,12,22,18,11,10,8,10,11,14,9,30]},{name:'Por móvil', rows:res, widths:[12,8,10,12]}]);
     try{ await S.downloads.save({filename:`Combustible_${MESES[m-1]}_${y}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
     return; }
+  if(a==='edit' && S.canWrite){ const c=S.cb.list.find(x=>x.id===b.dataset.id); if(!c) return; const sug=c.litros>CB_MAX_LT, lt=sug?c.litros/1000:c.litros, vl=c.valorLitro;
+    S.cb.edit={id:c.id, sug, lt:lt!=null?String(lt).replace('.',','):'', vl:vl!=null?String(vl):'', tot:sug&&lt&&vl?String(Math.round(lt*vl)):(c.total!=null?String(c.total):'')}; return renderComb(); }
+  if(a==='edit-x'){ S.cb.edit=null; return renderComb(); }
+  if(a==='edit-ok' && S.cb.edit){ const e=S.cb.edit, c=S.cb.list.find(x=>x.id===e.id); if(!c) return; const lt=numLt(e.lt), vl=numCL(e.vl), tot=numCL(e.tot);
+    if(!lt || lt>CB_MAX_LT) return toast('Revisa los litros.', true); if(!tot || tot>CB_MAX_TOT) return toast('Revisa el total.', true);
+    b.disabled=true; const upd={litros:lt, valorLitro:vl, total:tot, corregidoMs:Date.now(), corregidoPor:S.miEmail||'Coordinación', antes:{litros:c.litros??null, valorLitro:c.valorLitro??null, total:c.total??null}};
+    try{ await S.db.doc('combustible/'+c.id).update(upd); Object.assign(c,upd); S.cb.edit=null; toast('Carga corregida.'); }catch(err){ fail(err); b.disabled=false; } return renderComb(); }
   if(a==='rev' && S.canWrite){ const c=S.cb.list.find(x=>x.id===b.dataset.id); if(!c) return; b.disabled=true; try{ await S.db.doc('combustible/'+c.id).update({revisada:!c.revisada, revMs:Date.now(), revPor:S.miEmail||'Coordinación'}); c.revisada=!c.revisada; }catch(err){ fail(err); } renderComb(); } });
 /* ---------- Despacho de requerimientos de la central a los móviles (semáforo de prioridad) ---------- */
 const DP_PRIO={rojo:{t:'Urgente', e:'🔴', c:'#dc3c3d', min:2}, amarillo:{t:'Prioritario', e:'🟡', c:'#e0a100', min:5}, verde:{t:'Puede esperar', e:'🟢', c:'#0aac23', min:15}};
