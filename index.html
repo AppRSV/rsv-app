@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.2"></script>
+<script src="rsv.js?v=3.3"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -102,6 +102,7 @@ body.modo-insp .band .clock small,body.modo-insp .rsv-wrap{display:none}
 .insp-top .tn{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
 .insp-mv{font-family:var(--f-display);font-size:34px;font-weight:700;color:var(--deep);line-height:1}
 .insp-mov{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.mis-btn{width:100%;margin-bottom:12px;background:#f4eef8;border-color:#cbb8d8}.mis-btn b{font-size:16px}.mis-t{border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 12px;margin:8px 0}.mis-h{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.mis-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}.mis-g>div{display:flex;flex-direction:column}.mis-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .insp-mbtn{display:grid;gap:2px;text-align:left;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
 .insp-mbtn b{font-family:var(--f-display);font-size:24px;color:var(--deep)}
 .insp-mbtn span{font-size:12.5px}
@@ -624,6 +625,7 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .pl-calle-del{margin-left:auto;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .insp-pt.sinpf{border:2px dashed #0f8b8d;background:#f2fafa}.sinpf-n{background:#0f8b8d!important}
 .arch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fdf0dc;color:#7a4300;border:1px solid #f3d3a3;font-size:14px}.arch-bar span{flex:1 1 300px}.arch-bar.info{background:#f3edf6;color:#3b2448;border-color:#e7e1ed}
+.pl-dins{margin-top:4px;padding:3px 6px;border-left:3px solid #1f7a4d;background:#eef8f1;border-radius:4px;max-width:320px}.pl-dins b{font-size:11px;color:#1f7a4d;display:block}.pl-ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#eef8f1;border-radius:4px;padding:1px 5px;margin-bottom:2px}
 .pl-deriv-btn{margin-top:4px;white-space:nowrap}
 .pl-deriv-ok{margin-top:4px;display:grid;gap:2px}
 .pl-deriv-row td{background:#f2fafa}
@@ -916,7 +918,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   <section id="view-semana" hidden><div id="sem-root"></div></section>
   <section id="view-inspdep" hidden><div id="ins-root"></div></section>
   <section id="view-oirs" hidden><div id="oirs-root"></div></section>
-  <section id="view-oirsrsv" hidden><h2 class="sec-h">RSV · coordinación</h2><div id="rsv-aut" style="margin-bottom:16px"></div><div id="oirsrsv-root"></div></section>
+  <section id="view-oirsrsv" hidden><h2 class="sec-h">RSV · coordinación</h2><div id="rsv-aut" style="margin-bottom:16px"></div><div id="rsv-reqs" style="margin-bottom:16px"></div><div id="oirsrsv-root"></div></section>
   <section id="view-bitacoras" hidden><div id="bit-root"></div></section>
   <section id="view-analisis" hidden><div id="an-root"></div></section>
   <section id="view-emerg" hidden><div id="emerg-root"></div></section>
@@ -1070,7 +1072,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.2'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.3'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1169,7 +1171,7 @@ function showTab(name){
   if(name==='semana') semCargar();
   if(name==='inspdep'){ insSubscribe(); renderIns(); }
   if(name==='oirs'){ oirsSubscribe(); renderOirs(); }
-  if(name==='oirsrsv'){ oirsSubscribe(); renderOirs(); emSubscribe(); renderRsvAut(); }
+  if(name==='oirsrsv'){ oirsSubscribe(); renderOirs(); emSubscribe(); renderRsvAut(); renderRsvReqs(); }
   if(name==='bitacoras') renderBit();
   if(name==='analisis') renderAn();
   if(name==='emerg') renderEm();
@@ -1327,6 +1329,7 @@ const PROGRAMAS=[{id:'lazos',rol:'prg_lazos',nombre:'Programa Lazos',corto:'Lazo
   {id:'ec',rol:'prg_ec',nombre:'Programa Estamos Contigo',corto:'Estamos Contigo',col:'#4a87c6',desc:'Apoyo a víctimas de delitos.'}];
 const prgDe = u => PROGRAMAS.find(p=>p.nombre===u);
 const deptoDe = u => DEPTOS.find(d=>d.nombre===u);
+const RSV_U='Coordinación RSV', D_RSV={id:'rsv', nombre:RSV_U, corto:'Requerimientos derivados a RSV', cat:'requerimientos que la central deriva desde la planilla', col:'#5b2c83'};
 const verPlanilla = () => S.isOwner || tieneRol('directora') || (!S.modoInsp && !S.rolInsp && (tieneRol('central') || tieneRol('analista')));
 const verDeptos = () => S.isOwner || tieneRol('jefatura') || tieneRol('directora') || !!S.miDepto;
 /* ---------- retiros de Espacios Públicos: datos del ruco y programación de operativos ---------- */
@@ -1617,7 +1620,7 @@ function condOptions(sel, ph, ex){
   return `<option value="">${ph||'Elige inspector…'}</option>`+cs.map(c=>`<option value="${esc(c.nombre)}" ${c.nombre===sel?'selected':''}>${esc(c.nombre)}</option>`).join('');
 }
 function salidaForm(m, shifts){
-  const now=Date.now(), act=(shifts||[]).filter(x=>x.ini<=now && now<x.fin), overlap=act.length>1;
+  const now=Date.now(), act=(shifts||[]).filter(x=>x.ini-TURNO_ANTICIPO<=now && now<x.fin), overlap=act.length>1;
   const f=S.form; if(!f.turnoKey || !act.some(x=>x.key===f.turnoKey)) f.turnoKey=(cardShift(m, shifts)||{}).key;
   const sel=act.find(x=>x.key===f.turnoKey) || cardShift(m, shifts);
   const a=sel?asigFor(m.id,sel):null;
@@ -3036,19 +3039,19 @@ const mailSimpleHtml = (titulo, lineas) => `<div style="font-family:Arial,sans-s
 function plHojas(rowsPl, calle, mixtas, mes){
   const toSerial = ymd => { const [y,m,d]=ymd.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/86400000); };
   const toFrac = hm => { const mm=/^(\d{1,2}):(\d{2})$/.exec(hm||''); return mm ? (+mm[1]*60 + +mm[2])/1440 : null; };
-  const rows=[['N° REQUERIMIENTO', ...PL_COLS.map(c=>c[1]), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
-  [...rowsPl, ...calle].sort((a,b)=>((a.fecha||'')+(a.hora||'')).localeCompare((b.fecha||'')+(b.hora||''))).forEach(r=>rows.push([r.nro||'', ...PL_COLS.map(([k])=>{
+  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
+  [...rowsPl, ...calle].sort((a,b)=>((a.fecha||'')+(a.hora||'')).localeCompare((b.fecha||'')+(b.hora||''))).forEach(r=>rows.push([r.nro||'', ...PL_COLS.flatMap(([k])=>{ if(k==='detalle'){ const d=plDet(r); return [d.central, plDetInsTxt(r)]; } return [(()=>{
     const v=r[k]||'';
     if(k==='fecha' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return {n:toSerial(v), s:2};
     if(['hora','hDespacho','hLlegada','hLlegadaEmerg'].includes(k)){ const f=toFrac(v); return f!=null?{n:f,s:3}:v; }
     if(['uv','cuadrante'].includes(k) && /^\d+$/.test(v)) return +v;
     if(k==='telefono' && /^\d+$/.test(v)) return +v;
-    return v; }), r.apoyo||'', r.hLlegadaApoyo||'']));
+    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'']));
   const [y,m]=mes.split('-').map(Number), dias=new Date(y,m,0).getDate(), M=mixtas||{};
   const mx=[['DÍAS','1T','2T','3T','MIXTAS DIARIAS']]; let tot=0;
   for(let d=1; d<=dias; d++){ const r=M[d]||{}; const n=['T1','T2','T3'].filter(t=>r[t]==='SI').length; tot+=n; mx.push([d, r.T1||'', r.T2||'', r.T3||'', n]); }
   mx.push(['Total','','','',tot]);
-  return [{name:MESES[m-1].toUpperCase(), rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}];
+  return [{name:MESES[m-1].toUpperCase(), rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}];
 }
 async function enviarPlanillaMes(mes, desde, hasta){
   const [y,m]=mes.split('-').map(Number), sig=mesKey(new Date(y,m,1));
@@ -3435,6 +3438,15 @@ const PL_CEAD={"Delitos contra la vida o integridad de las personas": {"Homicidi
 const PL_COLS=[['operador','OPERADOR'],['fecha','FECHA LLAMADA'],['hora','HORA LLAMADA'],['nombre','NOMBRE Y APELLIDO DE USUARIO/A'],['telefono','NÚMERO TELEFÓNICO'],['direccion','DIRECCIÓN'],['uv','UNIDAD VECINAL'],['cuadrante','CUADRANTE'],['via','VÍA DE INGRESO DEL REQUERIMIENTO'],['despacho','DESPACHO DE MÓVIL'],['vehiculo','VEHÍCULO DE EMERGENCIA'],['patrulla','TIPO DE PATRULLA'],['inspector','INSPECTOR/A A CARGO'],['ayudante','INSPECTOR_AYUDANTE'],['hDespacho','HORA DESPACHO MÓVIL'],['hLlegada','HORA LLEGADA MÓVIL'],['hLlegadaEmerg','HORA LLEGADA VEHÍCULO DE EMERGENCIA'],['tipoReq','TIPO DE REQUERIMIENTO'],['subReq','SUB-CATEGORÍA DE REQUERIMIENTO'],['familia','FAMILIA DE DELITOS'],['grupo','GRUPO DE DELITOS'],['subgrupo','SUBGRUPO DE DELITOS'],['detalle','DETALLE DEL PROCEDIMIENTO'],['estado','ESTADO DEL REQUERIMIENTO'],['obs','OBSERVACIONES']];
 S.pl={mes:mesKey(new Date()), rows:[], unsub:null, q:'', est:'', form:null, confirmDel:null, loaded:false, mixtas:{}, mixUnsub:null};
 const plNorm = v => String(v||'').replace(/[-\s]/g,'').toUpperCase();
+// detalle: separa lo que escribió la central de lo que agregó el inspector desde la app
+const PL_INS_RE=/^(Apoyo · )?Inspector (.*?) \((.+?), (\d{1,2}:\d{2})\): ([\s\S]*)$/;
+function plDet(r){ const ins=[], cen=[];
+  String(r.detalle||'').split('\n').forEach(l=>{ const m=PL_INS_RE.exec(l.trim()); if(m) ins.push({cab:`${m[1]?'Apoyo · ':''}${m[2]} · ${m[3]} · ${m[4]}`, txt:m[5]}); else if(l.trim()) cen.push(l); });
+  (r.detInsp||[]).forEach(x=>ins.push({cab:`${x.apoyo?'Apoyo · ':''}${x.insp||''} · ${lbl(x.movil||'')} · ${fmtHora(x.ms)}`, txt:x.txt||''}));
+  return r._req ? {central:'', calle:cen.join('\n'), ins} : {central:cen.join('\n'), calle:'', ins}; }
+const plDetInsTxt = r => { const d=plDet(r); return [d.calle?'Ingresado por inspector: '+d.calle:'', ...d.ins.map(x=>x.cab+': '+x.txt)].filter(Boolean).join('\n'); };
+const plDetFull = r => [plDet(r).central, plDetInsTxt(r)].filter(Boolean).join('\n');
+const PL_HDR = () => PL_COLS.flatMap(c=>c[0]==='detalle'?[c[1],'DETALLE INSPECTOR']:[c[1]]);
 const uniq = a => [...new Set(a.filter(Boolean).map(x=>String(x).trim()))];
 // clave para comparar nombres sin importar tildes, mayúsculas, espacios ni letras repetidas (Bárbara = Barbara, Paullette = Paulette)
 const nomKey = x => String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(.)\1+/g,'$1');
@@ -3729,7 +3741,7 @@ function plDerivCelda(r){
 function plDerivFila(r){
   const q0=r.reqId && (S.reqs||[]).find(x=>x.id===r.reqId), sug=q0&&devuelto(q0)?sugReq(q0):sugDe(r.tipoReq), v=S.pl.derivSel!=null?S.pl.derivSel:sug;
   return `<tr class="pl-deriv-row"><td colspan="16"><div class="pl-deriv-box"><b>Derivar requerimiento</b>${sug?`<span class="req-sug">Sugerido: <b>${esc(sug)}</b> (por la categoría ${esc(r.tipoReq)})</span>`:''}
-    <select id="pl-deriv-sel"><option value="">Derivar a…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}</select>
+    <select id="pl-deriv-sel"><option value="">Derivar a…</option><optgroup label="RSV"><option value="${RSV_U}" ${v===RSV_U?'selected':''}>${RSV_U}</option></optgroup><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}</select>
     <button class="btn small primary" data-pl-deriv-ok="${r.id}">Derivar</button><button class="btn small" data-pl-deriv-no="1">Cancelar</button></div></td></tr>`;
 }
 document.addEventListener('change', e=>{ if(e.target.id==='pl-deriv-sel') S.pl.derivSel=e.target.value; });
@@ -3745,15 +3757,15 @@ document.addEventListener('click', async e=>{
     const q0=r.reqId && (S.reqs||[]).find(x=>x.id===r.reqId), sug=q0&&devuelto(q0)?sugReq(q0):sugDe(r.tipoReq), u=S.pl.derivSel!=null?S.pl.derivSel:sug;
     if(!u) return toast('Elige a qué unidad derivar.', true);
     if(q0 && devuelto(q0)){ const now=Date.now(); t.disabled=true;
-      try{ await S.db.doc('reqs/'+q0.id).update({estado:'derivado', unidad:u, derivMs:now, derivPor:centralActual()||r.operador||'', devolMs:null, ...(deptoDe(u)?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{})});
+      try{ await S.db.doc('reqs/'+q0.id).update({estado:'derivado', unidad:u, derivMs:now, derivPor:centralActual()||r.operador||'', devolMs:null, ...(deptoDe(u)||u===RSV_U?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{})});
         await S.db.doc('planilla/'+r.id).update({derivUnidad:u, derivMs:now, devueltoMs:null}); S.pl.deriv=null; toast(`Folio ${q0.folio} derivado de nuevo a ${u}.`); }
       catch(err){ fail(err); t.disabled=false; } renderPlanilla(); return; }
     if(!r.detalle) return toast('El registro no tiene detalle del procedimiento. Complétalo con ✎ antes de derivar.', true);
     const now=Date.now(), mm=/^(\d{1,2}):(\d{2})$/.exec(r.hora||''), d0=fromDate(r.fecha), ms=d0!=null&&mm?d0+(+mm[1]*60 + +mm[2])*60000:now;
     const id=nuevoId(), desp=r.despacho&&r.despacho!=='No'?r.despacho:'';
     const doc={folio:nuevoFolio('C'), ms, origen:'central', via:r.via||'', operador:r.operador||'', tipoReq:r.tipoReq||'', subReq:r.subReq||'', tipo:r.subReq||r.tipoReq||'Requerimiento',
-      det:r.detalle||'', dir:r.direccion||'', nom:(r.nombre&&r.nombre!=='ANONIMO')?r.nombre:'', tel:r.telefono||'', movil:desp, insp:r.inspector||'', cop:r.ayudante||'',
-      estado:'derivado', unidad:u, derivMs:now, derivPor:centralActual()||r.operador||'', plId:r.id, cuadrante:r.cuadrante||'', ...(r.nro?{nro:r.nro, nroN:r.nroN, nroAnio:r.nroAnio}:{}), ...(r.ruco?{ruco:r.ruco}:{}), ...(deptoDe(u)?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{})};
+      det:plDetFull(r), dir:r.direccion||'', nom:(r.nombre&&r.nombre!=='ANONIMO')?r.nombre:'', tel:r.telefono||'', movil:desp, insp:r.inspector||'', cop:r.ayudante||'',
+      estado:'derivado', unidad:u, derivMs:now, derivPor:centralActual()||r.operador||'', plId:r.id, cuadrante:r.cuadrante||'', ...(r.nro?{nro:r.nro, nroN:r.nroN, nroAnio:r.nroAnio}:{}), ...(r.ruco?{ruco:r.ruco}:{}), ...(deptoDe(u)||u===RSV_U?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{})};
     t.disabled=true;
     try{ await S.db.doc('reqs/'+id).set(doc); await S.db.doc('planilla/'+r.id).update({reqId:id, derivUnidad:u, derivMs:now}); S.pl.deriv=null; toast(`Derivado a ${u}${r.nro?' · N° '+r.nro:''}.`); }
     catch(err){ fail(err); t.disabled=false; }
@@ -3803,7 +3815,7 @@ function renderPlanilla(){
       <td>${r.despacho&&r.despacho!=='No'?`<b>${esc(r.despacho)}</b>${r.hDespacho?`<div class="muted mono" style="font-size:11px">${esc(r.hDespacho)}${r.hLlegada?'→'+esc(r.hLlegada):''}</div>`:''}`:'<span class="muted">No</span>'}</td>
       <td>${esc(duo(r.inspector||'', r.ayudante||''))}</td><td>${esc(r.vehiculo||'')}</td>
       <td>${req?`<div>${esc(req)}</div>`:''}${del?`<div class="muted">${esc(del)}</div>`:''}</td>
-      <td title="${esc(r.detalle||'')}"><div class="pl-det">${esc(r.detalle||'')}</div></td>
+      <td title="${esc(plDetFull(r))}">${(()=>{ const d=plDet(r); return `${d.calle?`<span class="pl-ins-tag">🚓 Ingresado por inspector</span><div class="pl-det">${esc(d.calle)}</div>`:d.central?`<div class="pl-det">${esc(d.central)}</div>`:''}${d.ins.map(x=>`<div class="pl-dins"><b>🚓 ${esc(x.cab)}</b><div class="pl-det">${esc(x.txt)}</div></div>`).join('')}`; })()}</td>
       <td>${r.estado?`<span class="pl-est ${r.estado==='Concluido'?'ok':'proc'}">${esc(r.estado)}</span>`:'<span class="pl-est sin">Sin estado</span>'}${r.obs?`<div class="col-over" style="font-size:11px">${esc(r.obs)}</div>`:''}</td>
       <td>${S.canWrite?(r._req?`<button class="xbtn" data-pl-req="${r._req}" title="Editar">✎</button>`:`<button class="xbtn" data-pl-edit="${r.id}" title="Editar">✎</button>`):''}${plDerivCelda(r)}${plDespCelda(r)}</td></tr>${!r._req && S.pl.deriv===r.id ? plDerivFila(r) : ''}${!r._req && S.pl.desp===r.id ? plDespFila(r) : ''}`; };
     const [yy,mm]=S.pl.mes.split('-').map(Number), ult=new Date(yy,mm,0).getDate(), off=(new Date(yy,mm-1,1).getDay()+6)%7;
@@ -3910,20 +3922,20 @@ async function plExportar(){
   if(!S.downloads) return;
   const toSerial = ymd => { const [y,m,d]=ymd.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/86400000); };
   const toFrac = hm => { const mm=/^(\d{1,2}):(\d{2})$/.exec(hm||''); return mm ? (+mm[1]*60 + +mm[2])/1440 : null; };
-  const rows=[['N° REQUERIMIENTO', ...PL_COLS.map(c=>c[1]), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
-  [...S.pl.rows, ...plCalle()].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).forEach(r=>rows.push([r.nro||'', ...PL_COLS.map(([k])=>{
+  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
+  [...S.pl.rows, ...plCalle()].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).forEach(r=>rows.push([r.nro||'', ...PL_COLS.flatMap(([k])=>{ if(k==='detalle'){ const d=plDet(r); return [d.central, plDetInsTxt(r)]; } return [(()=>{
     const v=r[k]||'';
     if(k==='fecha' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return {n:toSerial(v), s:2};
     if(['hora','hDespacho','hLlegada','hLlegadaEmerg'].includes(k)){ const f=toFrac(v); return f!=null?{n:f,s:3}:v; }
     if(['uv','cuadrante'].includes(k) && /^\d+$/.test(v)) return +v;
     if(k==='telefono' && /^\d+$/.test(v)) return +v;
-    return v; }), r.apoyo||'', r.hLlegadaApoyo||'']));
+    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'']));
   const [y,m]=S.pl.mes.split('-').map(Number), dias=new Date(y,m,0).getDate(), M=S.pl.mixtas||{};
   const mx=[['DÍAS','1T','2T','3T','MIXTAS DIARIAS']]; let tot=0;
   for(let d=1; d<=dias; d++){ const r=M[d]||{}; const n=['T1','T2','T3'].filter(t=>r[t]==='SI').length; tot+=n; mx.push([d, r.T1||'', r.T2||'', r.T3||'', n]); }
   mx.push(['Total','','','',tot]);
   const nombre=MESES[m-1].toUpperCase();
-  const bytes=xlsxBytes([{name:nombre, rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}]);
+  const bytes=xlsxBytes([{name:nombre, rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}]);
   try{ await S.downloads.save({filename:`Planilla_RSV_${nombre}_${y}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); }
   catch(err){ if(!(err && (err.code==='cancelled'||err.code==='declined'))) toast('No se pudo descargar el Excel.', true); }
 }
@@ -4108,14 +4120,14 @@ function finPantalla(pct, pend){
 }
 // línea en la tarjeta del tablero
 function itLinea(m, s, a){
-  if(!a || !s || s.ini>Date.now() || s.fin<Date.now()-2*3600000) return '';
+  if(!a || !s || s.ini-TURNO_ANTICIPO>Date.now() || s.fin<Date.now()-2*3600000) return '';
   const d=itDe(m.id,s);
   if(d && d.listoMs) return `<div class="it-s ok">✓ Inicio de turno ${fmtHora(d.listoMs)}${d.novedad?' · <b class="it-alerta">⚠ informó daño o faltante</b>':''} <button class="xbtn" data-it-ver="${d.id}">ver fotos</button>${d.kmFin!=null?` · 🏁 Cierre ${d.finMs?fmtHora(d.finMs):''} · km ${fmtKm(d.kmFin)}`:''}</div>`;
   return `<div class="it-s bad">⚠ Sin inicio de turno${d?` · ${itFotosDe(d.movil).length-itFalta(d).length} de ${itFotosDe(d.movil).length} fotos`:''}${d?` <button class="xbtn" data-it-ver="${d.id}">ver</button>`:''}</div>`;
 }
 async function itCargarHist(movilId){ try{ const sn=await S.db.collection('inicioTurno').where('movilId','==',movilId).get(); S.it.hist={movilId, L:sn.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.creadoMs||0)-(x.creadoMs||0)).slice(0,20)}; }catch(_){ S.it.hist={movilId, L:[]}; } itModal(); }
 function itModal(){
-  let box=$('#it-modal'); const d=S.it.list.find(x=>x.id===S.it.ver) || ((S.it.hist||{}).L||[]).find(x=>x.id===S.it.ver);
+  let box=$('#it-modal'); const d=S.it.list.find(x=>x.id===S.it.ver) || ((S.it.hist||{}).L||[]).find(x=>x.id===S.it.ver) || (S.mis&&S.mis.L||[]).find(x=>x.id===S.it.ver);
   if(!S.it.ver || !d){ if(box) box.remove(); return; }
   if(!box){ box=document.createElement('div'); box.id='it-modal'; document.body.appendChild(box); }
   const F=d.fotos||{}, H=S.it.hist && S.it.hist.movilId===d.movilId ? S.it.hist.L : null;
@@ -4124,12 +4136,12 @@ function itModal(){
     ${d.novedad?`<div class="it-novbox">⚠ <b>Daño o faltante:</b> ${esc(d.obs||'')}${S.isOwner&&S.canWrite?(d.fallaId?` <span class="muted">· ya está en Mantención</span>`:` <button class="btn small" data-it-falla="${d.id}">Pasar a Mantención</button>`):''}</div>`:''}
     ${IT_GRUPOS.map(([g,t])=>`<h3 class="it-g">${t}</h3><div class="it-grid">${itFotosDe(d.movil).filter(x=>x[2]===g).map(([k,l])=>{ const ids=F[k]||[]; return `<div class="it-f${ids.length?' ok':''}">${ids.length?`<a href="${blobUrl(ids[0])}" target="_blank" rel="noopener"><img src="${blobUrl(ids[0])}" alt="${esc(l)}" loading="lazy"></a>`:'<div class="it-ph">—</div>'}<span>${esc(l)}</span></div>`; }).join('')}</div>`).join('')}
     ${(F.dano||[]).length?`<h3 class="it-g">Daño informado</h3><div class="it-grid"><div class="it-f ok"><a href="${blobUrl(F.dano[0])}" target="_blank" rel="noopener"><img src="${blobUrl(F.dano[0])}" alt="Daño"></a></div></div>`:''}
-    <h3 class="it-g">Turnos anteriores de este móvil</h3>${H?(H.length?`<div class="it-hist">${H.map(x=>`<button class="${x.id===d.id?'on':''}" data-it-ir="${x.id}">${x.turnoFecha?ddmm(x.turnoFecha):''} · ${esc(x.turnoNombre||x.turno||'')} · ${esc((x.inspector||'').split(' ')[0])}${x.novedad?' ⚠':''}${x.listoMs?'':' (incompleto)'}</button>`).join('')}</div>`:'<p class="note">Sin registros anteriores.</p>'):`<button class="btn small" data-it-hist="${esc(d.movilId)}">Ver turnos anteriores</button>`}
+    ${S.it.mis?'':`<h3 class="it-g">Turnos anteriores de este móvil</h3>`}${S.it.mis?'':H?(H.length?`<div class="it-hist">${H.map(x=>`<button class="${x.id===d.id?'on':''}" data-it-ir="${x.id}">${x.turnoFecha?ddmm(x.turnoFecha):''} · ${esc(x.turnoNombre||x.turno||'')} · ${esc((x.inspector||'').split(' ')[0])}${x.novedad?' ⚠':''}${x.listoMs?'':' (incompleto)'}</button>`).join('')}</div>`:'<p class="note">Sin registros anteriores.</p>'):`<button class="btn small" data-it-hist="${esc(d.movilId)}">Ver turnos anteriores</button>`}
   </div>`;
 }
 document.addEventListener('click', async e=>{
   const t=e.target.closest && e.target.closest('[data-it-ver],[data-it-cerrar],[data-it-hist],[data-it-ir],[data-it-falla]'); if(!t) return;
-  if(t.dataset.itVer){ S.it.ver=t.dataset.itVer; S.it.hist=null; return itModal(); }
+  if(t.dataset.itVer){ S.it.ver=t.dataset.itVer; S.it.hist=null; S.it.mis=!!t.dataset.mis; return itModal(); }
   if(t.dataset.itCerrar){ S.it.ver=null; S.it.hist=null; return itModal(); }
   if(t.dataset.itHist){ t.disabled=true; return itCargarHist(t.dataset.itHist); }
   if(t.dataset.itIr){ S.it.ver=t.dataset.itIr; return itModal(); }
@@ -5176,7 +5188,7 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
   renderCompras(); });
 /* ---------- Dirección (directora): panel de avance y Encargos de Dirección a las unidades ---------- */
 S.enc={list:[], sub:false, f:null, act:null, up:false, vista:'pend', uni:''}; S.dir={uni:'', sec:'res'};
-const DIR_UNI=[{k:'RSV',n:'RSV',cp:['RSV'],oi:'RSV'},...DEPTOS.map(d=>({k:d.nombre,n:d.corto,cp:[d.nombre],oi:d.id,req:d.nombre,rol:d.rol})),
+const DIR_UNI=[{k:'RSV',n:'RSV',cp:['RSV'],oi:'RSV',req:RSV_U},...DEPTOS.map(d=>({k:d.nombre,n:d.corto,cp:[d.nombre],oi:d.id,req:d.nombre,rol:d.rol})),
   {k:'SENDA',n:'SENDA',cp:['SENDA']},{k:'Programa Lazos',n:'Lazos',cp:['Lazos EDT','Lazos Triple P','Lazos Multisistémico'],rol:'prg_lazos'},{k:'Somos Barrios',n:'Somos Barrios',cp:['Somos Barrios']},{k:'Somos Barrio Comercial',n:'Somos Barrio Comercial',cp:['Somos Barrio Comercial']},{k:'Programa Estamos Contigo',n:'Estamos Contigo',cp:[],rol:'prg_ec'}];
 const ENC_EST={pendiente:['Pendiente','t-warn'], curso:['En curso','t-blue'], lista:['Terminada · por revisar','t-blue'], devuelta:['Devuelta por la directora','t-bad'], ok:['Cumplido','t-ok']};
 const verDir = () => S.isOwner || tieneRol('directora');
@@ -5623,7 +5635,7 @@ async function dpAccion(a, id, b){
     if(a==='dp-fin'){ const res=(S.dpTxt[id]||'').trim(); if(res.length<4){ b.disabled=false; return toast('Escribe qué se hizo.', true); }
       if(d.prio!=='verde' && !esMovPrueba(d) && S.assets && !(d.fotos||[]).length){ b.disabled=false; return toast('Sube la foto para finalizar.', true); }
       await S.db.doc('despachos/'+id).update({estado:'finalizado', finMs:now, resultado:res, hist:H('finalizado')}); Object.assign(d,{estado:'finalizado', finMs:now, resultado:res});
-      try{ const g=await S.db.doc('planilla/'+d.plId).get(), pl=g.exists?g.data():{}; await S.db.doc('planilla/'+d.plId).update({...(d.apoyoDe?{}:{estado:'Concluido'}), detalle:[pl.detalle||'', `${d.apoyoDe?'Apoyo · ':''}Inspector ${d.inspector||''} (${lbl(d.movil)}, ${hhmm(now)}): ${res}`].filter(Boolean).join('\n')}); }catch(_){}
+      try{ const g=await S.db.doc('planilla/'+d.plId).get(), pl=g.exists?g.data():{}; await S.db.doc('planilla/'+d.plId).update({...(d.apoyoDe?{}:{estado:'Concluido'}), detInsp:[...(pl.detInsp||[]), {ms:now, insp:d.inspector||'', movil:d.movil||'', txt:res, ...(d.apoyoDe?{apoyo:true}:{})}]}); }catch(_){}
       delete S.dpTxt[id]; toast('Requerimiento finalizado. ¡Bien hecho!'); window.scrollTo(0,0); }
     if(a==='dp-no-ok'){ const mot=(S.dpTxt['no'+id]||'').trim(); if(mot.length<4){ b.disabled=false; return toast('Escribe el motivo.', true); }
       await S.db.doc('despachos/'+id).update({estado:'rechazado', rechazo:{motivo:mot, ms:now}, hist:H('no puede: '+mot)}); Object.assign(d,{estado:'rechazado'}); S.dpNo=null; toast('Devuelto a la central.'); }
@@ -5669,6 +5681,45 @@ async function pxAccion(a, b){
     S.px=null; toast(r==='cola'?'Sin señal: el operativo quedó guardado y se enviará solo.':`Operativo / punto extra registrado: ${dir}.`); }catch(err){ fail(err); b.disabled=false; }
   renderInsp();
 }
+/* ---------- Mis marcaciones (inspector con cuenta personal): sus inicios y cierres de turno del mes ---------- */
+S.mis={open:false, nombre:null, mes:mesKey(new Date()), L:null, pf:{}, cargando:false, quien:''};
+function misNombre(){ if(S.mis.nombre!=null) return S.mis.nombre; try{ const v=localStorage.getItem('cm-mis-nombre'); if(v) return S.mis.nombre=v; }catch(_){}
+  S.mis.nombre=''; if(S.db) S.db.doc('inspCuentas/'+(S.miId||'yo')).get().then(d=>{ if(d.exists && d.data().nombre){ S.mis.nombre=d.data().nombre; try{ localStorage.setItem('cm-mis-nombre',S.mis.nombre); }catch(_){} renderInsp(); } }).catch(()=>{}); return ''; }
+async function misCargar(){ const n=S.mis.nombre; if(!n || !S.db) return; S.mis.cargando=true; renderInsp();
+  try{ const [a,b]=await Promise.all([S.db.collection('inicioTurno').where('inspector','==',n).get(), S.db.collection('inicioTurno').where('copiloto','==',n).get()]);
+    const M={}; [...a.docs,...b.docs].forEach(d=>M[d.id]={id:d.id,...d.data()}); S.mis.L=Object.values(M);
+    const pf={}; await Promise.all(S.mis.L.filter(x=>(x.turnoFecha||'').startsWith(S.mis.mes)).map(async x=>{ try{ const d=await S.db.doc('pfCierre/'+x.id).get(); if(d.exists) pf[x.id]=d.data(); }catch(_){} })); S.mis.pf=pf;
+  }catch(err){ S.mis.L=[]; toast('No se pudieron cargar tus marcaciones.', true); }
+  S.mis.cargando=false; renderInsp(); }
+function misHtml(){ const n=misNombre();
+  if(!n) return `<div class="insp-card"><div class="it-dh"><h2 style="margin:0">📋 Mis marcaciones</h2><button class="btn small" data-act="mis-x">Volver</button></div><p class="note">Elige tu nombre una sola vez; quedará asociado a tu cuenta.</p>
+    <select id="mis-quien"><option value="">Elige tu nombre…</option>${uniqN((S.conductores||[]).map(c=>c.nombre)).sort((a,b)=>a.localeCompare(b,'es')).map(x=>`<option ${S.mis.quien===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <div class="req-acts"><button class="btn primary" data-act="mis-quien">Guardar</button></div></div>`;
+  if(S.mis.L==null && !S.mis.cargando){ setTimeout(misCargar,0); }
+  const L=(S.mis.L||[]).filter(x=>(x.turnoFecha||toDateInput(x.creadoMs||0)).startsWith(S.mis.mes)).sort((x,y)=>(y.creadoMs||0)-(x.creadoMs||0));
+  const rec=L.reduce((t,x)=>t+(x.km!=null&&x.kmFin!=null&&x.kmFin>=x.km?x.kmFin-x.km:0),0), cerr=L.filter(x=>x.finMs).length;
+  const fila=x=>{ const F=x.fotos||{}, pf=S.mis.pf[x.id], pan=(F.panelFin||[])[0];
+    return `<div class="mis-t"><div class="mis-h"><b>${x.turnoFecha?dmy(fromDate(x.turnoFecha)):''} · ${esc(x.turnoNombre||x.turno||'')}</b><span>${esc(lbl(x.movil||''))}</span></div>
+      <div class="mis-g"><div><span class="muted">Inicio</span><b>${x.listoMs?fmtHora(x.listoMs):'<span class="col-over">incompleto</span>'}</b><span>${x.km!=null?fmtKm(x.km)+' km':'—'}${x.comb?' · '+esc(x.comb):''}</span></div>
+        <div><span class="muted">Cierre</span><b>${x.finMs?fmtHora(x.finMs):'<span class="col-over">sin cierre</span>'}</b><span>${x.kmFin!=null?fmtKm(x.kmFin)+' km':'—'}${x.combFin?' · '+esc(x.combFin):''}</span></div>
+        <div><span class="muted">Recorrido</span><b>${x.km!=null&&x.kmFin!=null?fmtKm(x.kmFin-x.km)+' km':'—'}</b>${pf?`<span>Puntos ${pf.realizados??'?'}/${pf.programados??'?'} (${pf.pct??0}%)</span>`:''}</div></div>
+      <div class="mis-acts">${pan?`<a class="btn small" href="${blobUrl(pan)}" target="_blank" rel="noopener">📷 Foto del panel al cierre</a>`:''}<button class="btn small" data-it-ver="${x.id}" data-mis="1">Ver inicio y fotos</button></div></div>`; };
+  return `<div class="insp-card"><div class="it-dh"><h2 style="margin:0">📋 Mis marcaciones</h2><button class="btn small" data-act="mis-x">Volver</button></div>
+    <p class="note" style="margin:2px 0 8px">${esc(n)} · <button class="link" data-act="mis-otro">no soy yo</button></p>
+    <label class="px-l">Mes<input type="month" id="mis-mes" value="${esc(S.mis.mes)}"></label>
+    ${S.mis.cargando?'<p class="note">Cargando…</p>':`<div class="an-kpis" style="margin:8px 0"><div><b>${L.length}</b><span>turnos</span></div><div><b>${cerr}</b><span>con cierre</span></div><div><b>${fmtKm(rec)}</b><span>km recorridos</span></div></div>
+    ${L.map(fila).join('')||'<p class="note">No tienes marcaciones en este mes.</p>'}`}</div>`; }
+document.addEventListener('change', e=>{ const t=e.target; if(!t.closest || !t.closest('#insp-root')) return;
+  if(t.id==='mis-quien') S.mis.quien=t.value;
+  if(t.id==='mis-mes' && t.value){ S.mis.mes=t.value; S.mis.L=null; renderInsp(); } });
+async function misAccion(a, b){
+  if(a==='mis-abrir'){ S.mis.open=true; S.mis.L=null; }
+  if(a==='mis-x') S.mis.open=false;
+  if(a==='mis-otro'){ S.mis.nombre=''; S.mis.quien=''; S.mis.L=null; try{ localStorage.removeItem('cm-mis-nombre'); }catch(_){} }
+  if(a==='mis-quien'){ const n=S.mis.quien; if(!n) return toast('Elige tu nombre.', true); b.disabled=true;
+    try{ await S.db.doc('inspCuentas/'+(S.miId||'yo')).set({nombre:n, email:S.miEmail||'', ms:Date.now()}); }catch(_){}
+    S.mis.nombre=n; S.mis.L=null; try{ localStorage.setItem('cm-mis-nombre',n); }catch(_){} }
+  renderInsp(); }
 /* ---------- modo inspector (#inspector) ---------- */
 function inspShiftInfo(movilId){
   // el formulario de puntos fijos se mantiene en el turno del inspector hasta que él haga el cierre,
@@ -5696,8 +5747,9 @@ function renderInsp(){
   if(ae && ae.closest && ae.closest('#insp-root') && (ae.tagName==='TEXTAREA' || ((ae.closest('.it-card')||ae.closest('.cb-card')||ae.closest('.px')) && ae.tagName==='INPUT' && ae.type==='text') || ae.closest('.req-form') || (ae.closest('.em-card') && /INPUT|TEXTAREA/.test(ae.tagName) && ae.type!=='checkbox' && ae.type!=='file') || (ae.closest('#vif-insp') && /INPUT|SELECT/.test(ae.tagName)))) return;
   const ms=[...S.moviles].filter(m=>!m.fueraServicio).sort(numSort);
   if(!S.inspMovil || !ms.some(m=>m.id===S.inspMovil)){
+    if(S.mis.open){ root.innerHTML=misHtml(); return; }
     const asg=ms.filter(m=>inspShiftInfo(m.id).a);
-    root.innerHTML=`<div class="insp-card"><h2>¿En qué móvil estás?</h2><p class="note">Elige tu móvil para ver los puntos fijos de tu turno.</p>
+    root.innerHTML=`<button class="insp-mbtn mis-btn" data-act="mis-abrir"><b>📋 Mis marcaciones</b><span>Tus inicios y cierres de turno del mes: km, combustible y foto del panel</span></button><div class="insp-card"><h2>¿En qué móvil estás?</h2><p class="note">Elige tu móvil para ver los puntos fijos de tu turno.</p>
       <div class="insp-mov">${(asg.length?asg:ms).map(m=>{ const {a}=inspShiftInfo(m.id); return `<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b>${a?`<span>${esc(duo(a.conductor,a.copiloto))}</span>`:'<span class="muted">Sin asignación</span>'}</button>`; }).join('')}</div>
       ${asg.length && asg.length<ms.length?`<details style="margin-top:10px"><summary class="note">Ver todos los móviles</summary><div class="insp-mov" style="margin-top:8px">${ms.filter(m=>!asg.includes(m)).map(m=>`<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b><span class="muted">Sin asignación</span></button>`).join('')}</div></details>`:''}</div>`;
     return;
@@ -5711,7 +5763,7 @@ function renderInsp(){
   const ultCambio = a && s ? (a.funHist||[]).filter(h=>h.ms>=s.ini).slice(-1)[0] : null;
   // inicio de turno: fotos obligatorias antes de los puntos fijos
   const itD = s && a ? itDe(m.id,s) : null, itCerr = s ? S.pfCierre.some(x=>x.id===`${m.id}_${s.fecha}_${s.turno}`) : true;
-  const itPend = !!(s && a && S.assets && S.canWrite && !itCerr && !(itD && itD.listoMs) && s.ini<=Date.now());
+  const itPend = !!(s && a && S.assets && S.canWrite && !itCerr && !(itD && itD.listoMs) && s.ini-TURNO_ANTICIPO<=Date.now());
   const itYaInicio = itPend && S.pfReg.some(r=>r.movilId===m.id && r.turnoFecha===s.fecha && r.turno===s.turno);
   const itRec = itPend && itYaInicio ? (S.it.abrir ? itInspHtml(m,a,s) : `<div class="insp-card it-rec">⚠ Falta el <b>inicio de turno</b> (fotos del móvil, documentos y botiquín). <button class="btn small primary" data-act="it-abrir">Completar ahora</button></div>`) : '';
   const cambioBanner = ultCambio ? `<div class="insp-card fn-aviso">🔄 La central cambió tu función a <b>${esc(ultCambio.a)}</b> a las ${fmtHora(ultCambio.ms)}${ultCambio.motivo?' · '+esc(ultCambio.motivo):''}.${cuad!==cuadFun?` Termina el punto en curso de <b>${esc(cuad)}</b>; después verás los puntos de ${esc(cuadFun||ultCambio.a)}.`:''}</div>` : '';
@@ -5873,7 +5925,8 @@ $('#insp-root').addEventListener('click', async e=>{
       S.reqForm=null; document.activeElement?.blur?.(); toast(res==='cola'?`Sin señal: el requerimiento ${folio} quedó guardado y se enviará solo.`:`Enviado a la central · folio ${folio}`); renderInsp(); }
     catch(err){ fail(err); b.disabled=false; }
     return; }
-  if(a==='i-mov'){ S.inspMovil=b.dataset.id; try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
+  if(a.startsWith('mis-')) return misAccion(a, b);
+  if(a==='i-mov'){ S.mis.open=false; S.inspMovil=b.dataset.id; try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
   if(a==='i-gps'){ pedirGps(); }
   if(a==='i-change' && S.inspFijo) return;
   if(a==='i-change'){ S.inspMovil=''; try{ localStorage.removeItem('cm-insp-movil'); }catch(_){} renderInsp(); }
@@ -6088,7 +6141,7 @@ document.addEventListener('click', async e=>{
   if(a==='rq-pl'){ const mk=toDateInput(r.ms).slice(0,7); if(S.pl.mes!==mk){ S.pl.mes=mk; const mi=$('#pl-mes'); if(mi) mi.value=mk; plSubscribe(); }
     S.pl.calleOpen=true; showTab('planilla'); const {id,_req,folio,...data}=reqToPl(r); S.pl.form={id:null, reqId:r.id, data}; renderPlanilla(); renderPlForm(); setTimeout(()=>$('#pl-form')?.scrollIntoView({behavior:'smooth',block:'start'}),50); return; }
   let upd=null;
-  if(a==='rq-derivar'){ const u=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); if(!u) return toast('Elige a qué unidad derivar.', true); upd={estado:'derivado', unidad:u, derivMs:now, derivPor:cen, ...(deptoDe(u)?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{}), ...(r.devolMs?{devolMs:null}:{})};
+  if(a==='rq-derivar'){ const u=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); if(!u) return toast('Elige a qué unidad derivar.', true); upd={estado:'derivado', unidad:u, derivMs:now, derivPor:cen, ...(deptoDe(u)||u===RSV_U?{deptoEstado:'pendiente'}:{}), ...(prgDe(u)?{prgEstado:'pen'}:{}), ...(r.devolMs?{devolMs:null}:{})};
     if(r.plId) try{ await S.db.doc('planilla/'+r.plId).update({derivUnidad:u, derivMs:now, devueltoMs:null}); }catch(_){} }
   if(a==='rq-dirsug' && r.dirSug){ upd={estado:'derivado', unidad:r.deptoOrigen, derivMs:now, derivPor:cen, deptoEstado:'proceso', deptoProcMs:now, dirs:[...(r.dirs||[]), {dir:r.dirSug, memo:'', ms:now, por:cen||'Central RSV'}], ...(r.devolMs?{devolMs:null}:{})}; }
   if(a==='rq-rsv') upd={estado:'cerrado', unidad:'Seguridad Pública (RSV)', derivMs:now, cierreMs:now, cierrePor:cen};
@@ -6339,7 +6392,10 @@ document.addEventListener('click', async e=>{
       await S.db.doc('operativos/'+o.id).update({estado:'ejecutado', ejecMs:now, ejecPor:por}); toast(`Operativo ejecutado: ${n} retiro${n===1?'':'s'} resuelto${n===1?'':'s'}.`); }
   }catch(err){ if(err && err.msg) toast(err.msg, true); else fail(err); b.disabled=false; }
 });
-function renderDeptos(){ renderDeptos0(); try{ if($('#inv-root')) renderInv(); }catch(_){} }
+function renderDeptos(){ renderDeptos0(); try{ if($('#inv-root')) renderInv(); }catch(_){} try{ renderRsvReqs(); }catch(_){} }
+function renderRsvReqs(){ const root=$('#rsv-reqs'); if(!root) return; if(!S.isOwner){ root.innerHTML=''; return; } if($('#view-oirsrsv').hidden) return;
+  const ae=document.activeElement; if(ae && ae.closest && ae.closest('#rsv-reqs') && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+  root.innerHTML=depBandHtml(D_RSV, S.reqs||[]); try{ rsvBadge(); }catch(_){} }
 function renderDeptos0(){
   const tab=$('#tab-deptos'); if(tab) tab.hidden=!verDeptos();
   const root=$('#dep-root'); if(!root || !verDeptos() || $('#view-deptos').hidden) return;
@@ -6347,7 +6403,9 @@ function renderDeptos0(){
   const intro=$('#dep-intro'); if(intro) intro.textContent = S.miDepto ? `Requerimientos derivados a ${S.miDepto.nombre}. Toca "Gestionar" para derivarlos a otra dirección, registrar respuestas y cerrarlos.` : 'Requerimientos de la calle derivados a cada departamento de la Dirección de Seguridad Pública.';
   const ae=document.activeElement; if(ae && ae.closest && ae.closest('#dep-root') && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
   const R=(S.reqs||[]); opSubscribe();
-  root.innerHTML=depReqHtml()+DL.map(d=>{
+  root.innerHTML=depReqHtml()+DL.map(d=>depBandHtml(d,R)).join('');
+}
+function depBandHtml(d, R){
     const L=R.filter(r=>r.unidad===d.nombre), res=L.filter(depResuelto).sort((a,b)=>(b.cierreMs||0)-(a.cierreMs||0)), act=L.filter(r=>!depResuelto(r)).sort((a,b)=>(a.derivMs||a.ms)-(b.derivMs||b.ms));
     const esp=act.filter(r=>dirsPend(r).length), proc=act.filter(r=>!dirsPend(r).length && r.deptoEstado==='proceso'), pend=act.length-esp.length-proc.length;
     const tRes=res.filter(r=>r.deptoResMs||r.cierreMs), prom=tRes.length?tRes.reduce((a,r)=>a+((r.deptoResMs||r.cierreMs)-(r.derivMs||r.ms)),0)/tRes.length:0;
@@ -6375,8 +6433,8 @@ function renderDeptos0(){
         ${act.length?`<div class="tablewrap"><table class="dep-t">${head}<tbody>${act.map(fila).join('')}</tbody></table></div>`:'<p class="note">Sin requerimientos abiertos.</p>'}
         ${res.length?`<details class="req-det" ${S.depOpen[d.id]?'open':''} data-dep="${d.id}"><summary>Resueltos (${res.length})</summary><div class="tablewrap"><table class="dep-t">${head}<tbody>${res.map(fila).join('')}</tbody></table></div></details>`:''}`}
       </div>`:''}
-    </section>`; }).join('');
-}
+    </section>`; }
+
 document.addEventListener('input', e=>{ const id=e.target.id||'';
   if(id.startsWith('dn-')) S.depNota[id.slice(3)]=e.target.value;
   if(id.startsWith('dd-memo-')){ const k=id.slice(8); (S.depDir[k]=S.depDir[k]||{}).memo=e.target.value; }
@@ -6385,9 +6443,9 @@ document.addEventListener('input', e=>{ const id=e.target.id||'';
 document.addEventListener('change', e=>{ const id=e.target.id||''; if(id.startsWith('dd-dir-')){ const k=id.slice(7); (S.depDir[k]=S.depDir[k]||{}).dir=e.target.value; e.target.blur(); renderDeptos(); } });
 document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset && d.dataset.dep) S.depOpen[d.dataset.dep]=d.open; }, true);
 document.addEventListener('click', async e=>{
-  const bb=e.target.closest && e.target.closest('#dep-root [data-dep-band]');
+  const bb=e.target.closest && e.target.closest('#dep-root [data-dep-band], #rsv-reqs [data-dep-band]');
   if(bb){ const k=bb.dataset.depBand; S.depBand[k]=bb.getAttribute('aria-expanded')!=='true'; renderDeptos(); return; }
-  const b=e.target.closest && e.target.closest('#dep-root button[data-act]'); if(!b) return;
+  const b=e.target.closest && e.target.closest('#dep-root button[data-act], #rsv-reqs button[data-act]'); if(!b) return;
   if(b.dataset.act==='dp-gest'){ S.depGest = S.depGest===b.dataset.id ? null : b.dataset.id; renderDeptos(); return; }
   if(!S.canWrite) return;
   const r=(S.reqs||[]).find(x=>x.id===b.dataset.id); if(!r) return; if(!(S.isOwner || (S.miDepto && r.unidad===S.miDepto.nombre))) return;
@@ -6401,7 +6459,7 @@ document.addEventListener('click', async e=>{
   if(b.dataset.act==='dp-proc'){ upd={deptoEstado:'proceso', deptoProcMs:now, ...(nota?{deptoNota:nota, deptoPor:por}:{})}; msg=`Folio ${r.folio}: en proceso.`; }
   if(b.dataset.act==='dp-res'){ if(!nota && !r.deptoNota) return toast('Escribe la respuesta antes de marcarlo resuelto.', true);
     upd = esVerificable(r) ? {deptoEstado:'resuelto', deptoResMs:now, estado:'verificar', verifDesde:now, ...(nota?{deptoNota:nota, deptoPor:por}:{})}
-      : {deptoEstado:'resuelto', deptoResMs:now, estado:'cerrado', cierreMs:now, cierrePor:dep?dep.nombre:'', ...(nota?{deptoNota:nota, deptoPor:por}:{})};
+      : {deptoEstado:'resuelto', deptoResMs:now, estado:'cerrado', cierreMs:now, cierrePor:dep?dep.nombre:(r.unidad===RSV_U?RSV_U:''), ...(nota?{deptoNota:nota, deptoPor:por}:{})};
     msg = esVerificable(r) ? `Folio ${r.folio}: resuelto. Queda por verificar en terreno por RSV.` : `Folio ${r.folio}: resuelto.`; }
   if(!upd) return; b.disabled=true;
   try{ await S.db.doc('reqs/'+r.id).update(upd); if(b.dataset.act!=='dp-dir'&&b.dataset.act!=='dp-dresp') delete S.depNota[r.id]; if(b.dataset.act==='dp-res') S.depGest=null; toast(msg); }catch(err){ fail(err); b.disabled=false; }
@@ -7413,7 +7471,7 @@ function oirsUnidadHtml(k, m){
       ${F.map(([o,u])=>oirsUFila(o,u)).join('')||'<p class="note">No hay OIRS en esta vista.</p>'}`;
 }
 // pestaña RSV: autorizaciones del coordinador (Emergencia DSP) + OIRS de RSV
-function rsvBadge(){ const br=$('#oirsrsv-badge'); if(!br) return; let g=0; try{ if(S.isOwner){ const A=grdAlertas(); g=A.cp.length+A.bajo.length+A.prest.length; const P=pjAlertas(); g+=P.atr.length+P.sobre.length+P.riesgo.length; } }catch(_){} const n=(S.oiRsvN||0)+(S.isOwner && emPend()?1:0)+g; br.hidden=!n; br.textContent=n; }
+function rsvBadge(){ const br=$('#oirsrsv-badge'); if(!br) return; let g=0; try{ if(S.isOwner){ const A=grdAlertas(); g=A.cp.length+A.bajo.length+A.prest.length; const P=pjAlertas(); g+=P.atr.length+P.sobre.length+P.riesgo.length; } }catch(_){} const n=(S.oiRsvN||0)+(S.isOwner && emPend()?1:0)+g+(S.isOwner?(S.reqs||[]).filter(r=>r.unidad===RSV_U && !depResuelto(r) && r.deptoEstado!=='proceso').length:0); br.hidden=!n; br.textContent=n; }
 function renderRsvAut(){
   rsvBadge(); const box=$('#rsv-aut'); if(!box || !S.isOwner) return;
   const P=emPend(), A=emActiva();
