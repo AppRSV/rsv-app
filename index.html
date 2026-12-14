@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.3"></script>
+<script src="rsv.js?v=3.5"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -625,6 +625,8 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .pl-calle-del{margin-left:auto;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .insp-pt.sinpf{border:2px dashed #0f8b8d;background:#f2fafa}.sinpf-n{background:#0f8b8d!important}
 .arch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fdf0dc;color:#7a4300;border:1px solid #f3d3a3;font-size:14px}.arch-bar span{flex:1 1 300px}.arch-bar.info{background:#f3edf6;color:#3b2448;border-color:#e7e1ed}
+#mapa-wrap{position:relative}#mapa-canvas{height:68vh;min-height:380px;border-radius:12px;border:1px solid var(--line,#ddd);background:#eef0f2;z-index:0}.map-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:middle}
+.push-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
 .pl-dins{margin-top:4px;padding:3px 6px;border-left:3px solid #1f7a4d;background:#eef8f1;border-radius:4px;max-width:320px}.pl-dins b{font-size:11px;color:#1f7a4d;display:block}.pl-ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#eef8f1;border-radius:4px;padding:1px 5px;margin-bottom:2px}
 .pl-deriv-btn{margin-top:4px;white-space:nowrap}
 .pl-deriv-ok{margin-top:4px;display:grid;gap:2px}
@@ -798,6 +800,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
     <button role="tab" id="tab-oirs" data-tab="oirs" aria-selected="false" hidden>OIRS <span class="tab-badge" id="oirs-badge" hidden></span></button>
     <button role="tab" id="tab-bitacoras" data-tab="bitacoras" aria-selected="false" hidden>Bitácoras</button>
     <button role="tab" id="tab-analisis" data-tab="analisis" aria-selected="false" hidden>Mesón de análisis</button>
+    <button role="tab" id="tab-mapa" data-tab="mapa" aria-selected="false" hidden>🗺 Mapa</button>
     <button role="tab" id="tab-emerg" data-tab="emerg" aria-selected="false" hidden>🚨 Emergencias <span class="tab-badge" id="emerg-badge" hidden></span></button>
     <button role="tab" id="tab-compras" data-tab="compras" aria-selected="false" hidden>🛒 Compras DSP <span class="tab-badge" id="compras-badge" hidden></span></button>
     <button role="tab" id="tab-proy" data-tab="proy" aria-selected="false" hidden>📁 Proyectos DSP <span class="tab-badge" id="proy-badge" hidden></span></button>
@@ -925,6 +928,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
   <section id="view-compras" hidden><div id="compras-root"></div></section>
   <section id="view-proy" hidden><div id="proy-root"></div></section>
   <section id="view-dir" hidden><div id="dir-root"></div></section>
+  <section id="view-mapa" hidden><div id="mapa-root"></div></section>
   <section id="view-enc" hidden><div id="enc-root"></div></section>
   <section id="view-combustible" hidden><div id="comb-root"></div></section>
 
@@ -1034,6 +1038,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
         <ul class="list" id="list-guas"></ul>
       </div>
       <div class="panel" id="correo-panel" hidden></div>
+      <div class="panel" id="push-panel" hidden></div>
       <div class="panel">
         <h2>Cuentas y roles</h2>
         <form class="addrow" id="f-tel">
@@ -1072,7 +1077,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.3'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.5'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1158,13 +1163,13 @@ setInterval(tick,1000); setInterval(tickDur,30000); tick();
 
 /* ---------- pestañas ---------- */
 function showTab(name){
-  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
+  if(S.modoInsp){ $('nav.tabs').hidden=true; ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','mapa','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>$('#view-'+t).hidden=true); $('#view-insp').hidden=false; return; }
   $('#view-insp').hidden=true;
   const perm = S.isOwner ? null : [...new Set([...(S.roles||[S.rol]).flatMap(permDe), ...(verProy()?['proy']:[]), ...(verEnc()?['enc']:[])])];
   if(perm && !perm.includes(name)) name=perm[0];
   $('nav.tabs').hidden = !!perm && perm.length<2;
-  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
-  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
+  if(perm) ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','mapa','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ const tb=$('#tab-'+t); if(tb) tb.hidden=!perm.includes(t); });
+  ['tablero','semana','reqs','historial','puntos','mant','planilla','turnos','deptos','inspdep','oirs','oirsrsv','bitacoras','analisis','mapa','emerg','compras','proy','dir','enc','combustible','programas','vif','espacio','ajustes'].forEach(t=>{ $('#view-'+t).hidden = t!==name; $('#tab-'+t).setAttribute('aria-selected', String(t===name)); });
   try{ localStorage.setItem('cm-tab',name); }catch(e){}
   if(name==='historial' && !S.histUnsub) subscribeHist();
   if(name==='historial') gaCargar();
@@ -1178,6 +1183,7 @@ function showTab(name){
   if(name==='compras'){ invSubscribe(); renderCompras(); }
   if(name==='proy'){ pjSubscribe(); renderProy(); }
   if(name==='dir'){ encSubscribe(); renderDir(); }
+  if(name==='mapa') renderMapa();
   if(name==='enc'){ encSubscribe(); renderEnc(); }
   if(name==='combustible') renderComb();
   if(name==='espacio' && !S.esp.counts && !S.esp.cargando) cargarEspacio();
@@ -1185,7 +1191,7 @@ function showTab(name){
   if(name==='programas' && verPrg()) renderProgramas();
   if(name==='vif' && verVif()){ vifSubscribe(); renderVif(); }
   if(name==='reqs' || name==='deptos'){ try{ avisarNuevos(); }catch(_){} }
-  if(name==='ajustes'){ try{ renderAsigDia(); }catch(_){} }
+  if(name==='ajustes'){ try{ renderAsigDia(); }catch(_){} try{ renderCorreo(); }catch(_){} try{ renderPushPanel(); }catch(_){} }
   if(name==='turnos' && S.isOwner){ if(!S.tu.unsub) tuSubscribe(); else renderTurnos(); }
   if(name==='planilla' && verPlanilla()){ if(!S.pl.unsub) plSubscribe(); renderPlanilla(); }
   if(name==='puntos' && (S.isOwner||tieneRol('jefatura'))){ renderPuntos(); renderCumpl(); if(!S.cum.cargando) cargarCumpl(); }
@@ -1237,11 +1243,11 @@ const ROL_LECTURA=['jefatura','directora'];
 function permDe(r){ const dep=DEPTOS.find(d=>d.rol===r), prg=PROGRAMAS.find(d=>d.rol===r);
   if(r==='vif') return ['vif']; if(r==='insp_func') return ['inspdep','oirs']; if(r==='grd_func') return ['oirs','emerg','compras']; if(r==='enc_compras') return ['compras']; if(['oirs','esp_func'].includes(r)) return ['oirs'];
   if(dep) return dep.id==='insp'?['deptos','inspdep','oirs','compras']:dep.id==='grd'?['deptos','oirs','emerg','compras']:['deptos','oirs','compras']; if(prg) return prg.id==='lazos'?['programas','compras']:['programas'];
-  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible']; if(r==='analista') return ['tablero','reqs','planilla','analisis','emerg']; if(r==='dir_muni') return ['emerg'];
-  if(r==='directora') return ['dir','tablero','semana','planilla','deptos','programas','oirs','emerg','compras'];
-  if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','deptos','inspdep','oirs','bitacoras','combustible','programas','emerg'];
+  if(r==='bitacoras') return ['bitacoras']; if(r==='combustible') return ['combustible']; if(r==='analista') return ['tablero','reqs','planilla','analisis','mapa','emerg']; if(r==='dir_muni') return ['emerg'];
+  if(r==='directora') return ['dir','tablero','semana','planilla','mapa','deptos','programas','oirs','emerg','compras'];
+  if(r==='jefatura') return ['tablero','semana','reqs','historial','puntos','mapa','deptos','inspdep','oirs','bitacoras','combustible','programas','emerg'];
   if(r==='supervisor') return ['tablero','reqs','historial','emerg'];
-  return ['tablero','reqs','planilla','emerg']; }
+  return ['tablero','reqs','planilla','mapa','emerg']; }
 function aplicarRol(){
   const mios=(S.tels||[]).filter(x=>(S.miId && x.uid===S.miId) || (S.miEmail && x.email && String(x.email).toLowerCase()===S.miEmail));
   let roles=[...new Set(mios.map(x=>x.rol||'telefono'))]; if(roles.includes('telefono')) roles=['telefono'];
@@ -2356,7 +2362,7 @@ function delBtn(k, label, disabled){
     ? `<span><button class="btn small danger" data-act="del-yes" data-k="${k}">Sí, quitar</button> <button class="btn small" data-act="del-no">No</button></span>`
     : `<button class="btn small danger" data-act="del" data-k="${k}" ${disabled?'disabled title="Está en la calle"':''}>${label}</button>`;
 }
-function renderAjustes(){ try{ renderCorreo(); }catch(_){}
+function renderAjustes(){ try{ renderCorreo(); }catch(_){} try{ renderPushPanel(); }catch(_){}
   const open=openMap();
   const ms=[...S.moviles].sort(numSort);
   $('#list-moviles').innerHTML = ms.length ? ms.map(m=>`<li><span><b>${esc(lbl(m.numero))}</b>${m.descripcion?` <span class="muted">· ${esc(m.descripcion)}</span>`:''}</span>${delBtn('mov:'+m.id,'Quitar',!!open[m.id])}</li>`).join('') : `<li class="muted">Sin móviles todavía.</li>`;
@@ -3039,19 +3045,19 @@ const mailSimpleHtml = (titulo, lineas) => `<div style="font-family:Arial,sans-s
 function plHojas(rowsPl, calle, mixtas, mes){
   const toSerial = ymd => { const [y,m,d]=ymd.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/86400000); };
   const toFrac = hm => { const mm=/^(\d{1,2}):(\d{2})$/.exec(hm||''); return mm ? (+mm[1]*60 + +mm[2])/1440 : null; };
-  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
+  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO', 'LATITUD', 'LONGITUD', 'ORIGEN UBICACIÓN']];
   [...rowsPl, ...calle].sort((a,b)=>((a.fecha||'')+(a.hora||'')).localeCompare((b.fecha||'')+(b.hora||''))).forEach(r=>rows.push([r.nro||'', ...PL_COLS.flatMap(([k])=>{ if(k==='detalle'){ const d=plDet(r); return [d.central, plDetInsTxt(r)]; } return [(()=>{
     const v=r[k]||'';
     if(k==='fecha' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return {n:toSerial(v), s:2};
     if(['hora','hDespacho','hLlegada','hLlegadaEmerg'].includes(k)){ const f=toFrac(v); return f!=null?{n:f,s:3}:v; }
     if(['uv','cuadrante'].includes(k) && /^\d+$/.test(v)) return +v;
     if(k==='telefono' && /^\d+$/.test(v)) return +v;
-    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'']));
+    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'', r.geo&&r.geo.lat!=null?r.geo.lat:'', r.geo&&r.geo.lng!=null?r.geo.lng:'', r.geo?({gps:'GPS',dir:'Dirección',manual:'Manual'}[r.geo.src]||''):'']));
   const [y,m]=mes.split('-').map(Number), dias=new Date(y,m,0).getDate(), M=mixtas||{};
   const mx=[['DÍAS','1T','2T','3T','MIXTAS DIARIAS']]; let tot=0;
   for(let d=1; d<=dias; d++){ const r=M[d]||{}; const n=['T1','T2','T3'].filter(t=>r[t]==='SI').length; tot+=n; mx.push([d, r.T1||'', r.T2||'', r.T3||'', n]); }
   mx.push(['Total','','','',tot]);
-  return [{name:MESES[m-1].toUpperCase(), rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}];
+  return [{name:MESES[m-1].toUpperCase(), rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16,11,11,12]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}];
 }
 async function enviarPlanillaMes(mes, desde, hasta){
   const [y,m]=mes.split('-').map(Number), sig=mesKey(new Date(y,m,1));
@@ -3723,7 +3729,7 @@ function reqToPl(r){
     hDespacho:'', hLlegada:fmtHora(llega), hLlegadaEmerg:'', tipoReq:r.tipoReq||'', subReq:r.subReq||'', familia:'', grupo:'', subgrupo:'',
     detalle:`${vec?'Requerimiento vecinal':'Requerimiento interno'} registrado por inspector ${r.sinPunto?'en el trayecto, sin punto fijo':'en punto fijo'} (folio ${r.folio}). ${r.det||''}${r.unidad?' · Derivado a '+r.unidad+'.':''}${(r.dirs||[]).map(x=>' Derivado por el departamento a '+x.dir+(x.memo?' ('+x.memo+')':'')+(x.resp?': '+x.resp:'.')).join('')}${r.deptoNota?' Respuesta: '+r.deptoNota:''}`,
     estado:r.estado==='cerrado'?'Concluido':'En proceso', obs:''};
-  return {...base, ...(r.pl||{}), id:'req_'+r.id, _req:r.id, folio:r.folio, nro:r.nro||'', nroN:r.nroN};
+  return {...base, ...(r.pl||{}), id:'req_'+r.id, _req:r.id, folio:r.folio, nro:r.nro||'', nroN:r.nroN, geo:r.geo||null};
 }
 function plCalle(){
   const [y,m]=S.pl.mes.split('-').map(Number), a=mesIni(y,m-1), b=mesIni(y,m), q=normMot(S.pl.q);
@@ -3910,8 +3916,10 @@ document.addEventListener('click', async e=>{
       if(S.pl.form.reqId){ const r=(S.reqs||[]).find(x=>x.id===S.pl.form.reqId), now=Date.now(), cerrar=clean.estado==='Concluido' && r && r.estado!=='cerrado';
         await S.db.doc('reqs/'+S.pl.form.reqId).update({pl:clean, plEditadoMs:now, ...(clean.ruco?{ruco:clean.ruco}:{}), ...(cerrar?{estado:'cerrado', cierreMs:now, cierrePor:clean.operador||centralActual()}:{})});
         toast('Requerimiento de la calle actualizado.'); S.pl.form=null; renderPlForm(); renderPlanilla(); return; }
-      if(S.pl.form.id) await S.db.doc('planilla/'+S.pl.form.id).update({...clean, editadoMs:Date.now()});
+      const fId=S.pl.form.id, prev=fId?(S.pl.rows||[]).find(x=>x.id===fId):null;
+      if(fId) await S.db.doc('planilla/'+fId).update({...clean, editadoMs:Date.now()});
       else { const ref=await S.db.collection('planilla').add({...clean, creadoMs:Date.now()}); S.pl.nuevoId=ref&&ref.id; setTimeout(()=>nroAsignar(), 300); }
+      { const gid=fId||S.pl.nuevoId, g0=prev&&prev.geo; if(gid && clean.direccion && (!g0 || (g0.src==='dir' && prev.direccion!==clean.direccion))) plGeoDir(gid, clean.direccion); }
       toast(S.pl.form.id?'Registro actualizado.':'Requerimiento registrado.'); S.pl.form=null;
       if(clean.fecha.slice(0,7)!==S.pl.mes){ S.pl.mes=clean.fecha.slice(0,7); const mi=$('#pl-mes'); if(mi) mi.value=S.pl.mes; plSubscribe(); }
     }catch(err){ fail(err); if(S.pl.form) S.pl.form.saving=false; }
@@ -3922,20 +3930,20 @@ async function plExportar(){
   if(!S.downloads) return;
   const toSerial = ymd => { const [y,m,d]=ymd.split('-').map(Number); return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/86400000); };
   const toFrac = hm => { const mm=/^(\d{1,2}):(\d{2})$/.exec(hm||''); return mm ? (+mm[1]*60 + +mm[2])/1440 : null; };
-  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO']];
+  const rows=[['N° REQUERIMIENTO', ...PL_HDR(), 'MÓVILES DE APOYO', 'HORA LLEGADA APOYO', 'LATITUD', 'LONGITUD', 'ORIGEN UBICACIÓN']];
   [...S.pl.rows, ...plCalle()].sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).forEach(r=>rows.push([r.nro||'', ...PL_COLS.flatMap(([k])=>{ if(k==='detalle'){ const d=plDet(r); return [d.central, plDetInsTxt(r)]; } return [(()=>{
     const v=r[k]||'';
     if(k==='fecha' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return {n:toSerial(v), s:2};
     if(['hora','hDespacho','hLlegada','hLlegadaEmerg'].includes(k)){ const f=toFrac(v); return f!=null?{n:f,s:3}:v; }
     if(['uv','cuadrante'].includes(k) && /^\d+$/.test(v)) return +v;
     if(k==='telefono' && /^\d+$/.test(v)) return +v;
-    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'']));
+    return v; })()]; }), r.apoyo||'', r.hLlegadaApoyo||'', r.geo&&r.geo.lat!=null?r.geo.lat:'', r.geo&&r.geo.lng!=null?r.geo.lng:'', r.geo?({gps:'GPS',dir:'Dirección',manual:'Manual'}[r.geo.src]||''):'']));
   const [y,m]=S.pl.mes.split('-').map(Number), dias=new Date(y,m,0).getDate(), M=S.pl.mixtas||{};
   const mx=[['DÍAS','1T','2T','3T','MIXTAS DIARIAS']]; let tot=0;
   for(let d=1; d<=dias; d++){ const r=M[d]||{}; const n=['T1','T2','T3'].filter(t=>r[t]==='SI').length; tot+=n; mx.push([d, r.T1||'', r.T2||'', r.T3||'', n]); }
   mx.push(['Total','','','',tot]);
   const nombre=MESES[m-1].toUpperCase();
-  const bytes=xlsxBytes([{name:nombre, rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}]);
+  const bytes=xlsxBytes([{name:nombre, rows, widths:[16,18,12,9,26,14,30,9,10,16,10,18,10,20,20,10,10,12,24,30,30,30,30,60,50,14,16,11,11,12]},{name:'Mixtas '+MESES[m-1], rows:mx, widths:[8,6,6,6,16]}]);
   try{ await S.downloads.save({filename:`Planilla_RSV_${nombre}_${y}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); }
   catch(err){ if(!(err && (err.code==='cancelled'||err.code==='declined'))) toast('No se pudo descargar el Excel.', true); }
 }
@@ -5475,6 +5483,7 @@ async function dpEnviarApoyo(d, movilId){
   const {a, s}=inspShiftInfo(m.id), now=Date.now(), por=dpCentral(), id='a_'+d.plId+'_'+m.id, mot=d.apoyoPed?d.apoyoPed.motivo:'';
   await S.db.doc('despachos/'+id).set({plId:d.plId, apoyoDe:d.id, apoyoDeMovil:d.movil, apoyoMot:mot, nro:d.nro||'', tipo:d.tipo||'', tipoReq:d.tipoReq||'', dir:d.dir||'', cuad:d.cuad||'', uv:d.uv||'', det:d.det||'', nom:d.nom||'', tel:d.tel||'',
     movilId:m.id, movil:String(m.numero), inspector:a?a.conductor:'', copiloto:a?a.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', prio:'rojo', nota:`Apoyo a ${lbl(d.movil)}${mot?' · '+mot:''}`, estado:'enviado', enviadoMs:now, enviadoPor:por, hist:[{ev:'apoyo enviado a '+lbl(m.numero), ms:now, por}]});
+  pushDespacho({id, movilId:m.id, movil:String(m.numero), prio:'rojo', tipo:d.tipo||'', dir:d.dir||'', nota:`Apoyo a ${lbl(d.movil)}${mot?' · '+mot:''}`}, true);
   if(d.apoyoPed){ await S.db.doc('despachos/'+d.id).update({apoyoPed:{...d.apoyoPed, derivMs:d.apoyoPed.derivMs||now}, hist:[...(d.hist||[]),{ev:'apoyo derivado: '+lbl(m.numero), ms:now, por}]}); }
   try{ const g=await S.db.doc('planilla/'+d.plId).get(), pl=g.exists?g.data():{}; const L=[...new Set([...String(pl.apoyo||'').split(', ').filter(Boolean), plNorm(m.numero)])]; await S.db.doc('planilla/'+d.plId).update({apoyo:L.join(', ')}); }catch(_){}
   delete S.apSel[d.id]; toast(`🤝 Apoyo enviado a ${lbl(m.numero)}. Avísale por radio.`);
@@ -5503,9 +5512,67 @@ function dpFracTurno(movilId, s){
   return Math.min(.9, ms/dur);
 }
 function dpBeep(n){ try{ const C=S.dpCtx||(S.dpCtx=new (window.AudioContext||window.webkitAudioContext)()); for(let i=0;i<(n||2);i++){ const o=C.createOscillator(), g=C.createGain(); o.frequency.value=i%2?660:880; o.connect(g); g.connect(C.destination); const t=C.currentTime+i*.35; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.4,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.28); o.start(t); o.stop(t+.3); } }catch(_){} try{ navigator.vibrate && navigator.vibrate([300,150,300]); }catch(_){} }
+/* ---------- Alarma de despachos en el teléfono del móvil + notificaciones push (pantalla apagada) ---------- */
+S.push={cfg:null, cargado:false, estado:'', movil:'', msg:'', gen:null};
+const pushPuede = () => !!(window.RSV_APP && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64uDec = s => { s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return Uint8Array.from(atob(s), c=>c.charCodeAt(0)); };
+async function pushCfg(){ if(S.push.cargado || !S.db) return S.push.cfg; try{ const d=await S.db.doc('accesos/push').get(); S.push.cfg=d.exists?d.data():null; }catch(_){ S.push.cfg=null; } S.push.cargado=true; return S.push.cfg; }
+async function pushSubId(sub){ const h=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sub.endpoint)); return 'p'+b64u(h).slice(0,24); }
+// inscribe (o reinscribe) este teléfono para recibir los despachos de su móvil
+async function pushActivar(pedir){ if(!pushPuede() || !S.inspMovil) return; const c=await pushCfg(); if(!c || !c.vapidPublic){ S.push.estado='sin-config'; return; }
+  try{ if(Notification.permission==='denied'){ S.push.estado='denegado'; return; }
+    if(Notification.permission!=='granted'){ if(!pedir){ S.push.estado='pendiente'; return; } const p=await Notification.requestPermission(); if(p!=='granted'){ S.push.estado=p==='denied'?'denegado':'pendiente'; return; } }
+    const reg=await navigator.serviceWorker.ready; let sub=await reg.pushManager.getSubscription();
+    if(sub && c.vapidPublic!==localStorage.getItem('cm-push-key')){ try{ await sub.unsubscribe(); }catch(_){} sub=null; }
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64uDec(c.vapidPublic)});
+    try{ localStorage.setItem('cm-push-key', c.vapidPublic); }catch(_){}
+    const j=sub.toJSON(), m=S.moviles.find(x=>x.id===S.inspMovil);
+    await S.db.doc('pushSubs/'+await pushSubId(sub)).set({movilId:S.inspMovil, movil:m?String(m.numero):'', endpoint:j.endpoint, keys:j.keys, ms:Date.now(), email:S.miEmail||''});
+    S.push.estado='ok'; S.push.movil=S.inspMovil; }catch(err){ S.push.estado='error'; S.push.msg=(err&&err.message)||''; } }
+// la central avisa al teléfono del móvil (función "push-despacho" en Supabase)
+async function pushEnviar(movilId, msg){ if(!window.RSV_APP || !window.RSV_SB) return null; try{ const {data,error}=await window.RSV_SB.functions.invoke('push-despacho',{body:{movilId, ...msg}}); return error?{error:error.message}:data; }catch(err){ return {error:(err&&err.message)||'error'}; } }
+function pushDespacho(d, apoyo){ const P=DP_PRIO[d.prio]||DP_PRIO.verde; return pushEnviar(d.movilId, {title:`${P.e} ${apoyo?'Apoyo solicitado':'Nuevo requerimiento'} · ${lbl(d.movil)}`, body:`${d.tipo||'Requerimiento'} · ${d.dir||''}${d.nota?' · '+d.nota:''}`, tag:'desp-'+d.id, urgente:d.prio==='rojo'}); }
+// sonido: se desbloquea con el primer toque en la pantalla (el teléfono no deja sonar sin un toque previo)
+function sndCtx(){ try{ S.dpCtx=S.dpCtx||new (window.AudioContext||window.webkitAudioContext)(); if(S.dpCtx.state==='suspended') S.dpCtx.resume(); }catch(_){} return S.dpCtx; }
+document.addEventListener('pointerdown', ()=>{ const was=S.dpCtx&&S.dpCtx.state; sndCtx(); if(was!=='running' && S.modoInsp) setTimeout(()=>{ try{ renderInsp(); }catch(_){} }, 300); }, {passive:true});
+const sndListo = () => !!(S.dpCtx && S.dpCtx.state==='running');
+function sirena(veces){ const C=sndCtx(); if(C){ try{ for(let i=0;i<(veces||3);i++){ const t=C.currentTime+i*.75, o=C.createOscillator(), g=C.createGain(); o.type='sawtooth'; o.frequency.setValueAtTime(650,t); o.frequency.linearRampToValueAtTime(1350,t+.32); o.frequency.linearRampToValueAtTime(650,t+.64);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.5,t+.03); g.gain.setValueAtTime(.5,t+.58); g.gain.exponentialRampToValueAtTime(.0001,t+.68); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t+.7); } }catch(_){} }
+  try{ navigator.vibrate && navigator.vibrate([500,150,500,150,900]); }catch(_){} }
+function pushBarra(){ if(!S.modoInsp || !S.inspMovil) return '';
+  const snd = sndListo() ? '' : `<button class="btn small primary" data-act="snd-on">🔊 Activar sonido de avisos</button>`;
+  let nt='';
+  if(pushPuede()){ const e=S.push.estado;
+    if(e==='ok' && S.push.movil===S.inspMovil) nt='<span class="muted">🔔 Notificaciones activas en este teléfono</span>';
+    else if(e==='denegado') nt='<span class="col-over">🔕 Notificaciones bloqueadas: actívalas en Ajustes del teléfono → Apps → Chrome → Notificaciones.</span>';
+    else if(e==='sin-config') nt='';
+    else nt=`<button class="btn small primary" data-act="push-on">🔔 Activar notificaciones (aunque la pantalla esté apagada)</button>`; }
+  return snd||nt ? `<div class="insp-card push-bar">${snd}${nt}</div>` : ''; }
+// panel en Ajustes (coordinador): claves y prueba
+async function renderPushPanel(){ const box=$('#push-panel'); if(!box) return; box.hidden=!S.isOwner; if(!S.isOwner || $('#view-ajustes').hidden) return;
+  const ae=document.activeElement; if(ae && box.contains(ae) && /INPUT|SELECT/.test(ae.tagName)) return;
+  await pushCfg(); const c=S.push.cfg||{}, g=S.push.gen;
+  box.innerHTML=`<h2>Notificaciones de despachos</h2><p class="note">Avisan al teléfono del móvil cuando la central le envía un requerimiento, aunque tenga la pantalla apagada (Android, app instalada). Requiere la función <b>push-despacho</b> en Supabase (ver LEEME).</p>
+    <p>${c.vapidPublic?'✓ Claves configuradas'+(c.ms?' el '+fFH(c.ms):''):'<b>Aún no hay claves.</b>'}</p>
+    ${g?`<div class="ins-card" style="background:#fff8e1"><p style="margin:0 0 6px"><b>Copia estas dos claves en Supabase</b> (Edge Functions → Secrets). La clave privada <b>no se guarda en la app</b>: si cierras esto sin copiarla, tendrás que generar otras.</p>
+      <label class="ins-l">VAPID_PUBLIC<input type="text" readonly value="${esc(g.pub)}" onclick="this.select()"></label><label class="ins-l">VAPID_PRIVATE<input type="text" readonly value="${esc(g.priv)}" onclick="this.select()"></label>
+      <div class="req-acts"><button class="btn small primary" data-push="listo">Ya las copié</button></div></div>`
+      :`<div class="req-acts"><button class="btn small" data-push="generar">${c.vapidPublic?'Generar claves nuevas':'Generar claves'}</button></div>${c.vapidPublic?'<p class="note">Si generas claves nuevas, hay que actualizar los secretos en Supabase y cada teléfono se vuelve a inscribir solo al abrir la app.</p>':''}`}
+    ${c.vapidPublic?`<div class="req-acts"><select id="push-movil">${[...S.moviles].sort(numSort).map(m=>`<option value="${m.id}">${esc(lbl(m.numero))}</option>`).join('')}</select><button class="btn small" data-push="probar" ${window.RSV_APP?'':'disabled'}>Enviar notificación de prueba</button></div>`:''}
+    ${S.push.msg?`<p class="note" style="color:var(--accent)">${esc(S.push.msg)}</p>`:''}`; }
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#push-panel [data-push]'); if(!b || !S.isOwner) return; const a=b.dataset.push; S.push.msg='';
+  try{
+    if(a==='generar'){ const k=await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, true, ['sign','verify']); const pub=b64u(await crypto.subtle.exportKey('raw', k.publicKey)), jwk=await crypto.subtle.exportKey('jwk', k.privateKey);
+      await S.db.doc('accesos/push').set({vapidPublic:pub, ms:Date.now()}); S.push.cfg={vapidPublic:pub, ms:Date.now()}; S.push.gen={pub, priv:jwk.d}; }
+    if(a==='listo') S.push.gen=null;
+    if(a==='probar'){ b.disabled=true; const mid=$('#push-movil').value, m=S.moviles.find(x=>x.id===mid); const r=await pushEnviar(mid, {title:'🔔 Prueba · App RSV', body:`Notificación de prueba para ${lbl(m?m.numero:'')}. Si la ves con la pantalla apagada, está funcionando.`, tag:'prueba', urgente:true});
+      S.push.msg = !r ? 'Solo funciona en la app instalada.' : r.error ? '✗ '+r.error+' (¿está instalada la función push-despacho y sus secretos?)' : `✓ Enviada a ${r.enviados} de ${r.total} teléfono(s) inscritos de ${lbl(m?m.numero:'')}.${r.total?'':' Ese móvil aún no activa las notificaciones.'}`; }
+  }catch(err){ S.push.msg='✗ '+(err.message||'Error'); }
+  renderPushPanel(); });
 function dpSubscribe(){ if(S.dpSub || !S.db) return; S.dpSub=true;
   S.db.collection('despachos').where('enviadoMs','>=',Date.now()-2*86400000).onSnapshot(sn=>{ S.desp=sn.docs.map(d=>({id:d.id,...d.data()}));
-    if(S.modoInsp && S.inspMovil){ dpActivos(S.inspMovil).forEach(d=>{ const k=d.id+'|'+d.enviadoMs; if(d.estado==='enviado' && !S.dpSeen.has(k)){ S.dpSeen.add(k); dpBeep(d.prio==='rojo'?4:2); toast(`${DP_PRIO[d.prio].e} Nuevo requerimiento de la central`); } }); }
+    if(S.modoInsp && S.inspMovil){ dpActivos(S.inspMovil).forEach(d=>{ const k=d.id+'|'+d.enviadoMs; if(d.estado==='enviado' && !S.dpSeen.has(k)){ S.dpSeen.add(k); sirena(d.prio==='rojo'?4:3); toast(`${DP_PRIO[d.prio].e} Nuevo requerimiento de la central`); } }); }
     if(!S.modoInsp && S.canWrite){ dpApoyosPend().forEach(d=>{ const k=d.id+'|'+d.apoyoPed.ms; if(!S.apSeen.has(k)){ S.apSeen.add(k); if(S.dpInit) { dpBeep(4); toast(`🆘 ${lbl(d.movil)} pide apoyo en ${d.dir||''}`); } } }); }
     S.dpInit=true;
     try{ renderInsp(); }catch(_){} try{ renderTablero(); }catch(_){} try{ renderPlanilla(); }catch(_){} dpAlertas(); }, ()=>{}); }
@@ -5517,7 +5584,7 @@ function dpAlertas(){
     box.hidden=(!L.length && !AP.length) || S.modoInsp; box.innerHTML=AP.map(d=>`<div class="dp-al ap-al">🆘 <b>${esc(lbl(d.movil))} pide apoyo</b> en ${esc(d.dir||'')}${d.apoyoPed.motivo?' · <b>'+esc(d.apoyoPed.motivo)+'</b>':''}${(+d.apoyoPed.n||1)>1?' · necesita '+d.apoyoPed.n+' móviles':''} · hace ${Math.max(0,Math.round((Date.now()-d.apoyoPed.ms)/60000))} min${dpApoyos(d).length?' · ya enviados: '+dpApoyos(d).map(x=>esc(lbl(x.movil))).join(', '):''}<div class="ap-acts">${S.canWrite?dpApoyoSel(d):''}</div></div>`).join('')+L.map(d=>`<div class="dp-al" style="border-left-color:${DP_PRIO[d.prio].c}">${DP_PRIO[d.prio].e} <b>${esc(lbl(d.movil))}</b> no ha marcado "Recibido" el requerimiento ${d.nro?esc(d.nro)+' ':''}(${esc(d.tipo||'')}, ${esc(d.dir||'')}) · enviado hace ${Math.round((Date.now()-d.enviadoMs)/60000)} min. Llámalo por radio.</div>`).join(''); });
 }
 setInterval(()=>{ try{ if(!S.modoInsp && S.canWrite && dpApoyosPend().some(d=>Date.now()-d.apoyoPed.ms>2*60000)) dpBeep(3); }catch(_){}
-  try{ dpAlertas(); }catch(_){} try{ if(S.modoInsp && S.inspMovil && dpActivos(S.inspMovil).some(d=>d.prio==='rojo' && d.estado==='enviado')) dpBeep(3); }catch(_){} }, 15000);
+  try{ dpAlertas(); }catch(_){} try{ if(S.modoInsp && S.inspMovil && dpActivos(S.inspMovil).some(d=>d.estado==='enviado')) sirena(dpActivos(S.inspMovil).some(d=>d.prio==='rojo' && d.estado==='enviado')?3:2); }catch(_){} }, 15000);
 // línea en la tarjeta del tablero
 function dpLinea(m){ const L=dpActivos(m.id); return L.map(d=>`<div class="dp-s" style="border-left-color:${DP_PRIO[d.prio].c}">${d.apoyoDe?'🤝 Apoyo a '+esc(lbl(d.apoyoDeMovil))+' · ':''}${dpEstTxt(d)}${d.apoyoPed&&dpApoyoPend(d)?' · <b class="col-over">🆘 pide apoyo</b>':''}<div class="muted">${d.nro?esc(d.nro)+' · ':''}${esc(d.tipo||'')} · ${esc(d.dir||'')}</div></div>`).join(''); }
 // ---- central: celda y fila en la planilla
@@ -5566,6 +5633,7 @@ async function dpEnviar(r, sel){
   await S.db.doc('despachos/'+id).set({plId:r.id, nro:r.nro||'', tipo:r.subReq||r.tipoReq||'Requerimiento', tipoReq:r.tipoReq||'', dir:r.direccion||'', cuad:r.cuadrante||'', uv:r.uv||'', det:r.detalle||'', nom:r.nombre||'', tel:r.telefono||'',
     movilId:m.id, movil:String(m.numero), inspector:a?a.conductor:'', copiloto:a?a.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', prio:sel.prio, nota:(sel.nota||'').trim(), estado:'enviado', enviadoMs:now, enviadoPor:por,
     hist:[...((d&&d.hist)||[]), {ev:d&&DP_ACT.includes(d.estado)?'reasignado a '+lbl(m.numero):'enviado a '+lbl(m.numero), ms:now, por, prio:sel.prio}], ...(d&&d.movilId!==m.id?{previo:d.movil}:{})});
+  pushDespacho({id, movilId:m.id, movil:String(m.numero), prio:sel.prio, tipo:r.subReq||r.tipoReq||'Requerimiento', dir:r.direccion||'', nota:(sel.nota||'').trim()});
   try{ await S.db.doc('planilla/'+r.id).update({despacho:plNorm(m.numero), inspector:a?a.conductor:'', ayudante:a?a.copiloto||'':'', hDespacho:hhmm(now), ...(r.estado?{}:{estado:'En proceso'})}); }catch(_){}
   toast(`${DP_PRIO[sel.prio].e} Enviado a ${lbl(m.numero)}. Avísale por radio.`);
 }
@@ -5586,7 +5654,7 @@ function dpInspHtml(d, full){
       ${fotosHtml(d.fotos)}${S.assets?(foto?`<span class="foto-ok">✓ Foto registrada</span>`:`<label class="foto-btn${fotoObl?' foto-obl':''}" aria-disabled="${!!up}"><input type="file" accept="image/*" data-dp-foto="${d.id}">${up?'Subiendo foto…':fotoObl?'Subir foto (obligatoria)':'Subir foto (opcional)'}</label>`):''}
       <button class="btn primary insp-big" data-act="dp-fin" data-id="${d.id}" ${fotoObl&&!foto&&S.assets?'disabled':''}>Finalizar requerimiento</button>`;
   const no = S.canWrite && S.dpNo!==d.id && d.estado!=='lugar' ? `<button class="link anular-link" data-act="dp-no" data-id="${d.id}">No puedo atenderlo</button>` : '';
-  return `<div class="insp-card dp-card dp-${d.prio}${full?' full':''}${d.estado==='enviado'&&d.prio==='rojo'?' blink':''}" style="--c:${P.c}">
+  return `<div class="insp-card dp-card dp-${d.prio}${full?' full':''}${d.estado==='enviado'?' blink':''}" style="--c:${P.c}">
     ${d.apoyoDe?`<div class="ap-badge">🤝 APOYO a ${esc(lbl(d.apoyoDeMovil))}${d.apoyoMot?' · '+esc(d.apoyoMot):''}</div>`:''}
     <div class="dp-head"><span class="dp-badge">${P.e} ${P.t.toUpperCase()}</span><span class="muted">Central · ${hhmm(d.enviadoMs)}${d.enviadoPor?' · '+esc(d.enviadoPor):''}</span></div>
     <h2>${d.nro?`<span class="nro">${esc(d.nro)}</span>`:''}${esc(d.tipo||'Requerimiento')}</h2>
@@ -5631,7 +5699,7 @@ async function dpAccion(a, id, b){
   b.disabled=true;
   try{
     if(a==='dp-rec'){ await S.db.doc('despachos/'+id).update({estado:'recibido', recibidoMs:now, hist:H('recibido')}); Object.assign(d,{estado:'recibido', recibidoMs:now}); }
-    if(a==='dp-lugar'){ await S.db.doc('despachos/'+id).update({estado:'lugar', lugarMs:now, hist:H('en el lugar')}); Object.assign(d,{estado:'lugar', lugarMs:now}); try{ if(d.apoyoDe){ const g=await S.db.doc('planilla/'+d.plId).get(); if(g.exists && !g.data().hLlegadaApoyo) await S.db.doc('planilla/'+d.plId).update({hLlegadaApoyo:hhmm(now)}); } else await S.db.doc('planilla/'+d.plId).update({hLlegada:hhmm(now)}); }catch(_){} }
+    if(a==='dp-lugar'){ await S.db.doc('despachos/'+id).update({estado:'lugar', lugarMs:now, hist:H('en el lugar')}); Object.assign(d,{estado:'lugar', lugarMs:now}); geoLuego('despachos/'+id,'geoLugar'); if(d.plId && !d.apoyoDe) geoLuego('planilla/'+d.plId,'geo'); try{ if(d.apoyoDe){ const g=await S.db.doc('planilla/'+d.plId).get(); if(g.exists && !g.data().hLlegadaApoyo) await S.db.doc('planilla/'+d.plId).update({hLlegadaApoyo:hhmm(now)}); } else await S.db.doc('planilla/'+d.plId).update({hLlegada:hhmm(now)}); }catch(_){} }
     if(a==='dp-fin'){ const res=(S.dpTxt[id]||'').trim(); if(res.length<4){ b.disabled=false; return toast('Escribe qué se hizo.', true); }
       if(d.prio!=='verde' && !esMovPrueba(d) && S.assets && !(d.fotos||[]).length){ b.disabled=false; return toast('Sube la foto para finalizar.', true); }
       await S.db.doc('despachos/'+id).update({estado:'finalizado', finMs:now, resultado:res, hist:H('finalizado')}); Object.assign(d,{estado:'finalizado', finMs:now, resultado:res});
@@ -5678,7 +5746,7 @@ async function pxAccion(a, b){
   b.disabled=true;
   try{ const r=await escribir('set','pfReg/'+id,{gpsIni:null, puntoId:'x_'+id, punto:dir, extra:true, tipoExtra:S.px.tipo, cuadrante:funCuad(fun)||fun||'', movilId:m.id, movil:String(m.numero),
       inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:'', inicioMs:Date.now(), finMs:Date.now(), obs:(S.px.obs||'').trim(), ...(S.px.foto?{fotos:[S.px.foto], fotoMs:S.px.fotoMs||Date.now()}:{})});
-    S.px=null; toast(r==='cola'?'Sin señal: el operativo quedó guardado y se enviará solo.':`Operativo / punto extra registrado: ${dir}.`); }catch(err){ fail(err); b.disabled=false; }
+    S.px=null; toast(r==='cola'?'Sin señal: el operativo quedó guardado y se enviará solo.':`Operativo / punto extra registrado: ${dir}.`); if(r!=='cola') geoLuego('pfReg/'+id,'gpsIni'); }catch(err){ fail(err); b.disabled=false; }
   renderInsp();
 }
 /* ---------- Mis marcaciones (inspector con cuenta personal): sus inicios y cierres de turno del mes ---------- */
@@ -5720,6 +5788,79 @@ async function misAccion(a, b){
     try{ await S.db.doc('inspCuentas/'+(S.miId||'yo')).set({nombre:n, email:S.miEmail||'', ms:Date.now()}); }catch(_){}
     S.mis.nombre=n; S.mis.L=null; try{ localStorage.setItem('cm-mis-nombre',n); }catch(_){} }
   renderInsp(); }
+/* ---------- Georreferenciación: GPS en la calle, ubicación por dirección y mapa de procedimientos ---------- */
+// guarda la ubicación del teléfono en un registro ya creado, sin hacer esperar al inspector
+function geoLuego(path, campo, extra){ getPos().then(g=>{ if(!g || !S.db) return; S.db.doc(path).update({[campo]:{...g, src:'gps'}, ...(extra||{})}).catch(()=>{}); }).catch(()=>{}); }
+// ubica una dirección de San Ramón (OpenStreetMap); devuelve null si no hay red o no la encuentra
+const GEO_BOX='-70.685,-33.505,-70.605,-33.585';
+async function geocodificar(dir){ const d=String(dir||'').trim(); if(d.length<4) return null;
+  try{ const u=`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=cl&viewbox=${GEO_BOX}&bounded=1&q=${encodeURIComponent(d+', San Ramón, Región Metropolitana, Chile')}`;
+    const r=await fetch(u,{headers:{'Accept-Language':'es'}}); if(!r.ok) return null; const j=await r.json(); if(!j.length) return null;
+    return {lat:+(+j[0].lat).toFixed(6), lng:+(+j[0].lon).toFixed(6), src:'dir', ms:Date.now()}; }catch(_){ return null; } }
+async function plGeoDir(id, dir){ const g=await geocodificar(dir); if(g && S.db) try{ await S.db.doc('planilla/'+id).update({geo:g}); }catch(_){} return g; }
+// ---- mapa ----
+S.map={mes:mesKey(new Date()), src:{pl:true, rq:true, px:true}, f:{tipo:'', fam:'', turno:'', cuad:'', est:''}, vista:'pts', data:null, cargando:false, mover:null, lf:null, capa:null, libs:null, err:''};
+const verMapa = () => S.isOwner || tieneRol('directora') || tieneRol('analista') || tieneRol('jefatura') || (!S.modoInsp && !S.rolInsp && tieneRol('central'));
+const MAP_COL={pl:'#2f6fb5', rq:'#1f8a52', px:'#6b4078'}, MAP_SRC={pl:'Central (planilla)', rq:'Inspector en la calle', px:'Operativo / punto extra'};
+const mapTurno = h => { const m=/^(\d{1,2}):/.exec(h||''); if(!m) return ''; const x=+m[1]; return x>=7&&x<15?'T1':x>=15&&x<22?'T2':'T3'; };
+async function mapCargar(){ if(!S.db) return; S.map.cargando=true; S.map.data=null; renderMapa();
+  const [y,m]=S.map.mes.split('-').map(Number), a=mesIni(y,m-1), b=mesIni(y,m), sig=`${m===12?y+1:y}-${p2(m===12?1:m+1)}`;
+  try{ const [pl,px]=await Promise.all([S.db.collection('planilla').where('fecha','>=',S.map.mes+'-01').where('fecha','<',sig+'-01').get(), S.db.collection('pfReg').where('inicioMs','>=',a).where('inicioMs','<',b).get()]);
+    const P=pl.docs.map(d=>({id:d.id,...d.data()})).map(r=>({k:'pl', id:r.id, geo:r.geo||null, fecha:r.fecha, hora:r.hora, nro:r.nro||'', tipo:r.tipoReq||'', sub:r.subReq||'', fam:r.familia&&r.familia!==PL_NODEL?r.familia:'', dir:r.direccion||'', cuad:String(r.cuadrante||''), est:r.estado||'', det:plDet(r).central, insp:duo(r.inspector||'',r.ayudante||''), movil:r.despacho||''}));
+    const R=(S.reqs||[]).filter(r=>r.ms>=a && r.ms<b && r.origen!=='central' && r.origen!=='oirs').map(r=>{ const q=/(\d+)\s*$/.exec(r.cuadrante||''); return {k:'rq', id:r.id, geo:r.geo||null, fecha:toDateInput(r.ms), hora:fmtHora(r.ms), nro:r.nro||r.folio||'', tipo:r.tipoReq||'', sub:r.subReq||'', fam:'', dir:r.dir||'', cuad:q?q[1]:'', est:r.estado==='cerrado'?'Concluido':'En proceso', det:r.det||'', insp:duo(r.insp||'',r.cop||''), movil:r.movil||''}; });
+    const X=px.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.extra).map(r=>({k:'px', id:r.id, geo:r.gpsIni||null, fecha:r.turnoFecha||toDateInput(r.inicioMs), hora:fmtHora(r.inicioMs), nro:'', tipo:r.tipoExtra||'Operativo', sub:'', fam:'', dir:r.punto||'', cuad:'', est:'', det:r.obs||'', insp:duo(r.inspector||'',r.copiloto||''), movil:r.movil||''}));
+    S.map.data=[...P,...R,...X]; }catch(err){ S.map.data=[]; toast('No se pudieron cargar los procedimientos.', true); }
+  S.map.cargando=false; renderMapa(); }
+function mapFiltrados(){ const f=S.map.f; return (S.map.data||[]).filter(x=>S.map.src[x.k] && (!f.tipo||x.tipo===f.tipo) && (!f.fam||x.fam===f.fam) && (!f.turno||mapTurno(x.hora)===f.turno) && (!f.cuad||x.cuad===f.cuad) && (!f.est||x.est===f.est)); }
+async function mapLibs(){ if(S.map.libs) return S.map.libs; S.map.libs=(async()=>{
+    if(!document.querySelector('link[data-leaflet]')){ const l=document.createElement('link'); l.rel='stylesheet'; l.dataset.leaflet='1'; l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l); }
+    if(!window.L) await cargarJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
+    if(!(window.L && L.heatLayer)) { try{ await cargarJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js'); }catch(_){} }
+    return true; })().catch(e=>{ S.map.libs=null; throw e; }); return S.map.libs; }
+function mapPopup(x){ return `<div style="font-size:12.5px;max-width:240px"><b style="color:${MAP_COL[x.k]}">${esc(MAP_SRC[x.k])}</b><br>${x.nro?'<b>N° '+esc(x.nro)+'</b> · ':''}${x.fecha?dmy(fromDate(x.fecha)):''} ${esc(x.hora||'')}<br><b>${esc(x.sub||x.tipo||x.fam||'')}</b>${x.fam&&x.sub?'<br>'+esc(x.fam):''}<br>📍 ${esc(x.dir||'—')}${x.cuad?' · C'+esc(x.cuad):''}${x.det?'<br><span style="color:#555">'+esc(String(x.det).slice(0,160))+'</span>':''}${x.insp?'<br>🚓 '+esc(x.insp)+(x.movil?' · '+esc(x.movil):''):''}${x.est?'<br>Estado: '+esc(x.est):''}<br><span style="color:#888">Ubicación: ${x.geo.src==='gps'?'GPS del teléfono'+(x.geo.acc?' ±'+x.geo.acc+' m':''):x.geo.src==='manual'?'marcada a mano':'por dirección (aprox.)'}</span>${x.k==='pl'&&S.canWrite?`<br><button class="btn small" data-map="mover" data-id="${x.id}" style="margin-top:4px">📍 Corregir ubicación</button>`:''}</div>`; }
+function mapDibujar(){ const L0=window.L, mp=S.map.lf; if(!L0 || !mp) return; if(S.map.capa){ mp.removeLayer(S.map.capa); S.map.capa=null; }
+  const F=mapFiltrados().filter(x=>x.geo && x.geo.lat!=null);
+  if(S.map.vista==='calor' && L0.heatLayer){ S.map.capa=L0.heatLayer(F.map(x=>[x.geo.lat,x.geo.lng,1]),{radius:24, blur:18, maxZoom:13, minOpacity:.35, max:3, gradient:{.2:'#2c7bb6',.45:'#abd9e9',.6:'#ffffbf',.8:'#fdae61',1:'#d7191c'}}).addTo(mp); }
+  else { const g=L0.layerGroup(); F.forEach(x=>L0.circleMarker([x.geo.lat,x.geo.lng],{radius:7, color:'#fff', weight:1.5, fillColor:MAP_COL[x.k], fillOpacity:.9}).bindPopup(mapPopup(x)).addTo(g)); S.map.capa=g.addTo(mp); }
+  if(F.length && !S.map.ajustado){ try{ mp.fitBounds(L0.latLngBounds(F.map(x=>[x.geo.lat,x.geo.lng])).pad(0.15), {maxZoom:16}); S.map.ajustado=true; }catch(_){} } }
+async function mapIniciar(){ const cv=$('#mapa-canvas'); if(!cv) return;
+  if(S.map.lf && S.map.lf.getContainer()===cv){ setTimeout(()=>{ try{ S.map.lf.invalidateSize(); }catch(_){} mapDibujar(); }, 50); return; }
+  if(S.map.iniciando) return; S.map.iniciando=true;
+  try{ await mapLibs(); }catch(_){ S.map.iniciando=false; S.map.err='No se pudo cargar el mapa (OpenStreetMap). En la versión de prueba de claude.ai el mapa no carga; funciona en la app instalada.'; const e=$('#mapa-err'); if(e){ e.hidden=false; e.textContent=S.map.err; } return; }
+  S.map.iniciando=false; const cv2=$('#mapa-canvas'); if(!cv2) return; if(S.map.lf && S.map.lf.getContainer()===cv2) return mapDibujar(); S.map.err=''; S.map.ajustado=false;
+  const mp=window.L.map(cv2,{zoomControl:true}).setView([-33.541,-70.643],14);
+  window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mp);
+  mp.on('click', async ev=>{ const id=S.map.mover; if(!id) return; S.map.mover=null; const g={lat:+ev.latlng.lat.toFixed(6), lng:+ev.latlng.lng.toFixed(6), src:'manual', ms:Date.now()};
+    try{ await S.db.doc('planilla/'+id).update({geo:g}); const x=(S.map.data||[]).find(z=>z.k==='pl'&&z.id===id); if(x) x.geo=g; toast('Ubicación guardada.'); }catch(err){ fail(err); } renderMapa(); });
+  S.map.lf=mp; mapDibujar(); }
+function renderMapa(){ const tab=$('#tab-mapa'); if(tab) tab.hidden=!verMapa(); const root=$('#mapa-root'); if(!root || !verMapa() || $('#view-mapa').hidden) return;
+  if(S.map.data==null && !S.map.cargando) return mapCargar();
+  const D=S.map.data||[], F=mapFiltrados(), con=F.filter(x=>x.geo&&x.geo.lat!=null), sin=F.filter(x=>!(x.geo&&x.geo.lat!=null)), f=S.map.f;
+  const opts=(k,lab,vals)=>`<select data-mapf="${k}"><option value="">${lab}</option>${vals.map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='turno'?{T1:'Turno 1 (07–15 h)',T2:'Turno 2 (15–22 h)',T3:'Turno 3 (22–07 h)'}[v]:k==='cuad'?'Cuadrante '+v:v)}</option>`).join('')}</select>`;
+  const U=k=>[...new Set(D.map(x=>x[k]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'es',{numeric:true}));
+  let ctrl=$('#mapa-ctrl'); if(!ctrl){ root.innerHTML=`<div id="mapa-ctrl"></div><div id="mapa-err" class="note col-over" hidden></div><div id="mapa-wrap"><div id="mapa-canvas"></div></div><div id="mapa-sin"></div>`; ctrl=$('#mapa-ctrl'); }
+  ctrl.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">🗺 Mapa de procedimientos</h2><span class="spacer"></span><input type="month" id="mapa-mes" value="${esc(S.map.mes)}" style="width:auto"><div class="seg"><button data-map="vista" data-v="pts" aria-pressed="${S.map.vista!=='calor'}">Puntos</button><button data-map="vista" data-v="calor" aria-pressed="${S.map.vista==='calor'}">Mapa de calor</button></div></div>
+    <div class="oi-fbar" style="margin:6px 0">${Object.keys(MAP_SRC).map(k=>`<label class="radio"><input type="checkbox" data-maps="${k}" ${S.map.src[k]?'checked':''}> <span class="map-dot" style="background:${MAP_COL[k]}"></span>${MAP_SRC[k]} (${D.filter(x=>x.k===k).length})</label>`).join('')}</div>
+    <div class="oi-fbar" style="margin:0 0 6px">${opts('tipo','Todos los tipos',U('tipo'))}${opts('fam','Todas las familias de delito',U('fam'))}${opts('turno','Todos los turnos',['T1','T2','T3'])}${opts('cuad','Todos los cuadrantes',U('cuad'))}${opts('est','Todos los estados',U('est'))}</div>
+    <p class="note" style="margin:0 0 6px">${S.map.cargando?'Cargando…':`<b>${con.length}</b> procedimientos en el mapa · <b class="${sin.length?'col-over':''}">${sin.length}</b> sin ubicación`}${S.map.mover?' · <b>Pincha en el mapa el lugar correcto</b> <button class="link" data-map="mover-x">cancelar</button>':''}</p>`;
+  const sinPl=sin.filter(x=>x.k==='pl');
+  $('#mapa-sin').innerHTML = sin.length ? `<details class="req-det" ${S.map.sinOpen?'open':''} id="mapa-sin-d"><summary>Sin ubicación (${sin.length})</summary>${sinPl.length&&S.canWrite?`<div class="req-acts" style="margin:6px 0"><button class="btn small" data-map="ubicar-todos">Ubicar por dirección los de la central (${sinPl.length})</button></div>`:''}
+    <div class="tablewrap"><table class="cum-t"><thead><tr><th>Fuente</th><th>N°</th><th>Fecha</th><th>Tipo</th><th>Dirección</th><th></th></tr></thead><tbody>${sin.slice(0,200).map(x=>`<tr><td><span class="map-dot" style="background:${MAP_COL[x.k]}"></span>${esc(MAP_SRC[x.k])}</td><td>${esc(x.nro||'')}</td><td>${x.fecha?dmy(fromDate(x.fecha)):''} ${esc(x.hora||'')}</td><td>${esc(x.sub||x.tipo||'')}</td><td>${esc(x.dir||'')}</td><td>${x.k==='pl'&&S.canWrite?`<button class="btn small" data-map="ubicar" data-id="${x.id}">Ubicar</button> <button class="btn small" data-map="mover" data-id="${x.id}">Marcar en el mapa</button>`:''}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+  if(S.map.err){ const e=$('#mapa-err'); e.hidden=false; e.textContent=S.map.err; }
+  mapIniciar(); }
+document.addEventListener('change', e=>{ const t=e.target; if(!t.closest || !t.closest('#mapa-root')) return;
+  if(t.id==='mapa-mes' && t.value){ S.map.mes=t.value; S.map.data=null; S.map.ajustado=false; return renderMapa(); }
+  if(t.dataset.maps){ S.map.src[t.dataset.maps]=t.checked; renderMapa(); }
+  if(t.dataset.mapf){ S.map.f[t.dataset.mapf]=t.value; S.map.ajustado=false; renderMapa(); } });
+document.addEventListener('toggle', e=>{ if(e.target.id==='mapa-sin-d') S.map.sinOpen=e.target.open; }, true);
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('[data-map]'); if(!b || !b.closest('#mapa-root')) return; const a=b.dataset.map;
+  if(a==='vista'){ S.map.vista=b.dataset.v; return renderMapa(); }
+  if(a==='mover'){ S.map.mover=b.dataset.id; try{ S.map.lf && S.map.lf.closePopup(); }catch(_){} toast('Pincha en el mapa el lugar correcto.'); $('#mapa-canvas')?.scrollIntoView({block:'center'}); return renderMapa(); }
+  if(a==='mover-x'){ S.map.mover=null; return renderMapa(); }
+  if(a==='ubicar'){ const x=(S.map.data||[]).find(z=>z.k==='pl'&&z.id===b.dataset.id); if(!x) return; b.disabled=true; const g=await plGeoDir(x.id, x.dir); if(g){ x.geo=g; toast('Ubicado por dirección.'); } else { b.disabled=false; toast('No se encontró la dirección. Márcala en el mapa.', true); } return renderMapa(); }
+  if(a==='ubicar-todos'){ const L=mapFiltrados().filter(x=>x.k==='pl' && !(x.geo&&x.geo.lat!=null)); b.disabled=true; let n=0;
+    for(const x of L){ const g=await plGeoDir(x.id, x.dir); if(g){ x.geo=g; n++; } await new Promise(r=>setTimeout(r,1100)); }
+    toast(`${n} de ${L.length} ubicados por dirección.`); S.map.ajustado=false; return renderMapa(); } });
 /* ---------- modo inspector (#inspector) ---------- */
 function inspShiftInfo(movilId){
   // el formulario de puntos fijos se mantiene en el turno del inspector hasta que él haga el cierre,
@@ -5754,6 +5895,7 @@ function renderInsp(){
       ${asg.length && asg.length<ms.length?`<details style="margin-top:10px"><summary class="note">Ver todos los móviles</summary><div class="insp-mov" style="margin-top:8px">${ms.filter(m=>!asg.includes(m)).map(m=>`<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b><span class="muted">Sin asignación</span></button>`).join('')}</div></details>`:''}</div>`;
     return;
   }
+  if(pushPuede() && !S.push.chk){ S.push.chk=true; pushActivar(false).then(()=>{ try{ renderInsp(); }catch(_){} }); }
   const m=S.moviles.find(x=>x.id===S.inspMovil), {a, s}=inspShiftInfo(m.id);
   const fun=a&&a.funcion||'';
   // cada móvil ve solo el sector de su función; Mixta comparte los puntos Comunales.
@@ -5792,7 +5934,7 @@ function renderInsp(){
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
       <div>${a?esc(duo(a.conductor,a.copiloto)):'<span class="muted">Sin inspector asignado en este turno</span>'}</div></div>
       ${S.inspFijo?'':`<button class="btn small" data-act="i-change">Cambiar móvil</button>`}</div>
-      ${dpV}${vifInspHtml(a)}${cambioBanner}${itRec}${cbInspHtml(m,a,s)}
+      ${pushBarra()}${dpV}${vifInspHtml(a)}${cambioBanner}${itRec}${cbInspHtml(m,a,s)}
       <div class="insp-card"><h2>Sin sector asignado</h2><p class="note">${a?'Este móvil no tiene función asignada en este turno.':'Este móvil no tiene asignación en este turno.'} La central debe asignar la función (Cuadrante, Zona Norte, Zona Sur, Comunal o Mixta) en el tablero para que aparezcan los puntos fijos.</p></div>`;
     return;
   }
@@ -5808,7 +5950,7 @@ function renderInsp(){
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
       <div>${a?esc(duo(a.conductor,a.copiloto)):'<span class="muted">Sin inspector asignado en este turno</span>'}${fun?` · <b>${esc(fun)}</b>`:''}</div></div>
       ${S.inspFijo?'':`<button class="btn small" data-act="i-change">Cambiar móvil</button>`}</div>
-    ${dpV}${vifInspHtml(a)}${cambioBanner}${itRec}${cbInspHtml(m,a,s)}
+    ${pushBarra()}${dpV}${vifInspHtml(a)}${cambioBanner}${itRec}${cbInspHtml(m,a,s)}
     <div class="insp-card"><div class="pf-h"><h2 style="color:${PF_COL[cuad]}">${cuad}${fun==='Mixta'?' <span class="muted" style="font-size:13px;font-weight:500">(función Mixta)</span>':''}</h2><span class="tt-n">${hechos.size} de ${pts.length} realizados</span></div>
       <div class="bar" style="margin:6px 0 10px"><span style="width:${pts.length?hechos.size/pts.length*100:0}%;background:${PF_COL[cuad]}"></span></div>
       ${s && S.canWrite && !cerrado ? pxHtml(abierto) : ''}
@@ -5919,14 +6061,17 @@ $('#insp-root').addEventListener('click', async e=>{
     const reg=S.pfReg.find(r=>r.id===f.regId), m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id);
     const folio=nuevoFolio(m.numero), vec=f.origen==='vecinal';
     b.disabled=true;
-    try{ const res=await escribir('set', 'reqs/'+nuevoId(), {folio, ms:Date.now(), origen:f.origen, tipo:f.subReq||f.tipoReq, tipoReq:f.tipoReq, subReq:f.subReq||'', llegadaMs:reg?reg.inicioMs:null, det:f.det.trim(), nom:vec?(f.nom||'').trim():'', tel:vec?(f.tel||'').trim():'',
+    const rqId=nuevoId();
+    try{ const res=await escribir('set', 'reqs/'+rqId, {folio, ms:Date.now(), origen:f.origen, tipo:f.subReq||f.tipoReq, tipoReq:f.tipoReq, subReq:f.subReq||'', llegadaMs:reg?reg.inicioMs:null, det:f.det.trim(), nom:vec?(f.nom||'').trim():'', tel:vec?(f.tel||'').trim():'',
         dir:sinPF?(f.dirLibre||'').trim():(reg?reg.punto:''), puntoId:reg?reg.puntoId:'', regId:f.regId, cuadrante:reg?reg.cuadrante:(f.cuad||''), ...(sinPF?{sinPunto:true}:{}), ...(f.fotos&&f.fotos.length?{fotos:f.fotos}:{}), movilId:m.id, movil:String(m.numero),
         insp:as?as.conductor:'', cop:as?as.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', estado:'nuevo', prueba:(reg?reg.cuadrante:f.cuad)===PF_PRUEBA, ...(f.subReq===RUCO?{ruco:rucoVal(f.ruco)}:{})});
-      S.reqForm=null; document.activeElement?.blur?.(); toast(res==='cola'?`Sin señal: el requerimiento ${folio} quedó guardado y se enviará solo.`:`Enviado a la central · folio ${folio}`); renderInsp(); }
+      S.reqForm=null; document.activeElement?.blur?.(); toast(res==='cola'?`Sin señal: el requerimiento ${folio} quedó guardado y se enviará solo.`:`Enviado a la central · folio ${folio}`); if(res!=='cola') geoLuego('reqs/'+rqId,'geo'); renderInsp(); }
     catch(err){ fail(err); b.disabled=false; }
     return; }
   if(a.startsWith('mis-')) return misAccion(a, b);
-  if(a==='i-mov'){ S.mis.open=false; S.inspMovil=b.dataset.id; try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
+  if(a==='snd-on'){ sndCtx(); sirena(1); setTimeout(()=>renderInsp(),400); return; }
+  if(a==='push-on'){ b.disabled=true; await pushActivar(true); if(S.push.estado==='ok') toast('Notificaciones activadas para '+lbl((S.moviles.find(x=>x.id===S.inspMovil)||{}).numero||'')+'.'); else if(S.push.estado==='error') toast('No se pudieron activar: '+S.push.msg, true); return renderInsp(); }
+  if(a==='i-mov'){ S.mis.open=false; S.inspMovil=b.dataset.id; if(pushPuede()) setTimeout(()=>pushActivar(false).then(()=>renderInsp()),200); try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
   if(a==='i-gps'){ pedirGps(); }
   if(a==='i-change' && S.inspFijo) return;
   if(a==='i-change'){ S.inspMovil=''; try{ localStorage.removeItem('cm-insp-movil'); }catch(_){} renderInsp(); }
@@ -5934,10 +6079,10 @@ $('#insp-root').addEventListener('click', async e=>{
   if(a==='i-ini'){
     const m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id), p=S.puntos.find(x=>x.id===b.dataset.id);
     b.disabled=true;
-    const ini=Date.now(), gps=null;
-    try{ const r=await escribir('set', 'pfReg/'+nuevoId(), {gpsIni:gps, puntoId:p.id, punto:pfTit(p), cuadrante:p.cuadrante, movilId:m.id, movil:String(m.numero),
+    const ini=Date.now(), gps=null, regId=nuevoId();
+    try{ const r=await escribir('set', 'pfReg/'+regId, {gpsIni:gps, puntoId:p.id, punto:pfTit(p), cuadrante:p.cuadrante, movilId:m.id, movil:String(m.numero),
       inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:'', inicioMs:ini, finMs:null, obs:''});
-      toast(r==='cola'?`Sin señal: la llegada a ${pfTit(p)} quedó guardada y se enviará sola.`:`Llegada registrada: ${pfTit(p)}. Toma la foto del punto.`); }catch(err){ fail(err); b.disabled=false; }
+      toast(r==='cola'?`Sin señal: la llegada a ${pfTit(p)} quedó guardada y se enviará sola.`:`Llegada registrada: ${pfTit(p)}. Toma la foto del punto.`); if(r!=='cola') geoLuego('pfReg/'+regId,'gpsIni'); }catch(err){ fail(err); b.disabled=false; }
   }
   if(a==='i-cerrar'){
     const m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id), tot=+b.dataset.tot, hec=+b.dataset.hec, pct=b.dataset.pct!=null?+b.dataset.pct:(tot?Math.round(hec/tot*100):0), C=pfCalc(m.id, as, s, S.pfReg);
@@ -7708,7 +7853,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest && e.target.clo
   if(a==='next' && addDays(S.sem.ws,7)<=Date.now()){ S.sem.ws=addDays(S.sem.ws,7); semCargar(); }
   if(a==='recargar'){ delete S.sem.cache[S.sem.ws]; semCargar(true); }
   if(a==='pdf'){ document.body.classList.add('print-sem'); setTimeout(()=>{ try{ window.print(); }catch(_){ toast('Usa Ctrl+P para imprimir o guardar en PDF.'); } setTimeout(()=>document.body.classList.remove('print-sem'),500); },100); } });
-function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tan=$('#tab-analisis'); if(tan) tan.hidden=!verAn(); const tem=$('#tab-emerg'); if(tem) tem.hidden=!verEm(); if(verInv()) invSubscribe(); invBadges(); pjSubscribe(); pjBadge(); encSubscribe(); encBadges(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
+function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSemana(); const ti=$('#tab-inspdep'); if(ti) ti.hidden=!verIns(); const to=$('#tab-oirs'); if(to) to.hidden=!verOirs(); const tb=$('#tab-bitacoras'); if(tb) tb.hidden=!verBit(); const tan=$('#tab-analisis'); if(tan) tan.hidden=!verAn(); const tem=$('#tab-emerg'); if(tem) tem.hidden=!verEm(); if(verInv()) invSubscribe(); invBadges(); pjSubscribe(); pjBadge(); encSubscribe(); encBadges(); const tm=$('#tab-mapa'); if(tm) tm.hidden=!verMapa(); const tc=$('#tab-combustible'); if(tc) tc.hidden=!verComb(); const tr=$('#tab-oirsrsv'); if(tr) tr.hidden=!S.isOwner; }catch(_){} try{ const tv=$('#tab-vif'); if(tv) tv.hidden=!verVif(); if(S.isOwner) vifSubscribe(); renderVif(); }catch(_){} try{ renderTurnos(); }catch(_){} try{ renderAsigDia(); }catch(_){} renderTablero(); renderEvents(); renderAjustes(); renderCentral(); renderGuardias(); renderMant(); renderPuntos(); renderEspacio(); try{ renderTels(); }catch(_){} renderInsp(); if(S.loaded.hist) renderHist(); if(S.pl) renderPlanilla(); }
 
 /* ---------- arranque ---------- */
 (async ()=>{
