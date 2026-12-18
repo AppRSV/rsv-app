@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.8"></script>
+<script src="rsv.js?v=3.9"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -628,6 +628,7 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .insp-pt.sinpf{border:2px dashed #0f8b8d;background:#f2fafa}.sinpf-n{background:#0f8b8d!important}
 .arch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fdf0dc;color:#7a4300;border:1px solid #f3d3a3;font-size:14px}.arch-bar span{flex:1 1 300px}.arch-bar.info{background:#f3edf6;color:#3b2448;border-color:#e7e1ed}
 #mapa-wrap{position:relative}#mapa-canvas{height:68vh;min-height:380px;border-radius:12px;border:1px solid var(--line,#ddd);background:#eef0f2;z-index:0}.map-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:middle}
+.cp-card h2{font-size:17px}.cp-btn{border-color:#e0a800;background:#fffaf0}.cp-btn.cp-ocup{border-color:#c62828;background:#fdecea}.cp-banner{background:#fff8e1;border:1.5px solid #e0a800;font-size:14px}.cp-banner.cp-ocup{background:#fdecea;border-color:#c62828}.cp-banner .btn{margin-left:6px}
 .push-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
 .pl-dins{margin-top:4px;padding:3px 6px;border-left:3px solid #1f7a4d;background:#eef8f1;border-radius:4px;max-width:320px}.pl-dins b{font-size:11px;color:#1f7a4d;display:block}.pl-ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#eef8f1;border-radius:4px;padding:1px 5px;margin-bottom:2px}
 .pl-deriv-btn{margin-top:4px;white-space:nowrap}
@@ -1079,7 +1080,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.8'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.9'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -6002,7 +6003,18 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     for(const x of L){ const g=await plGeoDir(x.id, x.dir); if(g){ x.geo=g; n++; } await new Promise(r=>setTimeout(r,1100)); }
     toast(`${n} de ${L.length} ubicados por dirección.`); S.map.ajustado=false; return renderMapa(); } });
 /* ---------- modo inspector (#inspector) ---------- */
+// turnos que ya terminaron y el inspector aún no cierra (se cierran solos recién después de un turno completo más)
+const CIERRE_AUTO_MS = 9*3600000;
+function cierresPend(movilId){ const now=Date.now(), out=[];
+  Object.values(S.asig||{}).forEach(a=>{ if(!a || !a.conductor || !a.fecha || !a.turno || (movilId && a.movilId!==movilId)) return; const t=TURNOS.find(x=>x.id===a.turno); if(!t) return;
+    const sh=shiftInst(t, fromDate(a.fecha)); if(sh.fin>now || now-sh.fin>CIERRE_AUTO_MS+3*3600000 || cierreInsp(a.movilId, sh)) return;
+    const k=`${a.movilId}_${a.fecha}_${a.turno}`, ini=(S.it.list||[]).some(x=>x.id===k && x.listoMs) || (S.pfReg||[]).some(r=>r.movilId===a.movilId && r.turnoFecha===a.fecha && r.turno===a.turno); if(!ini) return;
+    const m=S.moviles.find(x=>x.id===a.movilId); if(!m || m.fueraServicio) return;
+    const otro=activeShifts().filter(x=>x.ini>sh.ini).map(x=>asigFor(a.movilId,x)).find(z=>z && z.conductor);
+    out.push({a, s:sh, m, k, ocupado:!!otro, otro}); });
+  return out.sort((x,y)=>x.s.fin-y.s.fin); }
 function inspShiftInfo(movilId){
+  if(S.cierrePend && S.cierrePend.movilId===movilId){ const c=cierresPend(movilId).find(x=>x.k===S.cierrePend.k); if(c) return {a:c.a, s:c.s}; }
   // el formulario de puntos fijos se mantiene en el turno del inspector hasta que él haga el cierre,
   // aunque ya haya empezado el turno siguiente (o el suyo haya terminado, hasta 8 h después)
   const now=Date.now(), today=startOfDay(now), H=3600000, cands=[];
@@ -6029,10 +6041,13 @@ function renderInsp(){
   const ms=[...S.moviles].filter(m=>!m.fueraServicio).sort(numSort);
   if(!S.inspMovil || !ms.some(m=>m.id===S.inspMovil)){
     if(S.mis.open){ root.innerHTML=misHtml(); return; }
-    const asg=ms.filter(m=>inspShiftInfo(m.id).a);
+    const asg=ms.filter(m=>{ const r=inspShiftInfo(m.id); return r.a && r.s && r.s.fin>Date.now(); });
+    const CP=cierresPend();
+    const cpHtml = CP.length ? `<div class="insp-card cp-card"><h2 style="margin:0 0 4px">Terminaron turno y falta cerrar</h2><p class="note" style="margin:0 0 8px">Elige el móvil para hacer el cierre de ese turno (km, combustible y foto del panel). Si no se cierra, se cierra solo después de un turno completo.</p>
+      <div class="insp-mov">${CP.map(c=>`<button class="insp-mbtn cp-btn${c.ocupado?' cp-ocup':''}" data-act="i-cpend" data-id="${c.m.id}" data-k="${c.k}"><b>${esc(lbl(c.m.numero))}</b><span>${esc(c.s.nombre)} · ${esc(duo(c.a.conductor,c.a.copiloto))}</span><span class="muted" style="font-size:12px">terminó ${fmtHora(c.s.fin)} · hace ${fmtDur(Date.now()-c.s.fin)}</span>${c.ocupado?`<span class="col-over" style="font-size:12px">⚠ el móvil ya lo tomó ${esc(c.otro.conductor)}</span>`:''}</button>`).join('')}</div></div>` : '';
     root.innerHTML=`<button class="insp-mbtn mis-btn" data-act="mis-abrir"><b>📋 Mis marcaciones</b><span>Tus inicios y cierres de turno del mes: km, combustible y foto del panel</span></button><div class="insp-card"><h2>¿En qué móvil estás?</h2><p class="note">Elige tu móvil para ver los puntos fijos de tu turno.</p>
       <div class="insp-mov">${(asg.length?asg:ms).map(m=>{ const {a}=inspShiftInfo(m.id); return `<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b>${a?`<span>${esc(duo(a.conductor,a.copiloto))}</span>`:'<span class="muted">Sin asignación</span>'}</button>`; }).join('')}</div>
-      ${asg.length && asg.length<ms.length?`<details style="margin-top:10px"><summary class="note">Ver todos los móviles</summary><div class="insp-mov" style="margin-top:8px">${ms.filter(m=>!asg.includes(m)).map(m=>`<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b><span class="muted">Sin asignación</span></button>`).join('')}</div></details>`:''}</div>`;
+      ${asg.length && asg.length<ms.length?`<details style="margin-top:10px"><summary class="note">Ver todos los móviles</summary><div class="insp-mov" style="margin-top:8px">${ms.filter(m=>!asg.includes(m)).map(m=>`<button class="insp-mbtn" data-act="i-mov" data-id="${m.id}"><b>${esc(lbl(m.numero))}</b><span class="muted">Sin asignación</span></button>`).join('')}</div></details>`:''}</div>${cpHtml}`;
     return;
   }
   if(pushPuede() && !S.push.chk){ S.push.chk=true; pushActivar(false).then(()=>{ try{ renderInsp(); }catch(_){} }); }
@@ -6049,7 +6064,11 @@ function renderInsp(){
   const itYaInicio = itPend && S.pfReg.some(r=>r.movilId===m.id && r.turnoFecha===s.fecha && r.turno===s.turno);
   const itRec = itPend && itYaInicio ? (S.it.abrir ? itInspHtml(m,a,s) : `<div class="insp-card it-rec">⚠ Falta el <b>inicio de turno</b> (fotos del móvil, documentos y botiquín). <button class="btn small primary" data-act="it-abrir">Completar ahora</button></div>`) : '';
   const cambioBanner = ultCambio ? `<div class="insp-card fn-aviso">🔄 La central cambió tu función a <b>${esc(ultCambio.a)}</b> a las ${fmtHora(ultCambio.ms)}${ultCambio.motivo?' · '+esc(ultCambio.motivo):''}.${cuad!==cuadFun?` Termina el punto en curso de <b>${esc(cuad)}</b>; después verás los puntos de ${esc(cuadFun||ultCambio.a)}.`:''}</div>` : '';
-  const topCard=`<div class="insp-card insp-top">
+  if(S.cierrePend && (S.cierrePend.movilId!==m.id || cierreInsp(m.id, s) || !cierresPend(m.id).some(x=>x.k===S.cierrePend.k))){ const listo=S.cierrePend.movilId===m.id && cierreInsp(m.id, s); S.cierrePend=null; if(listo){ toast('Turno anterior cerrado.'); setTimeout(()=>renderInsp(),50); } }
+  const cpOtros=S.cierrePend?[]:cierresPend(m.id).filter(x=>!s || x.k!==`${m.id}_${s.fecha}_${s.turno}`);
+  const cpBanner = S.cierrePend ? `<div class="insp-card cp-banner">🔒 Estás cerrando el <b>${esc(s?s.nombre:'')}</b> del ${s?dmy(fromDate(s.fecha)):''} de <b>${esc(a?a.conductor:'')}</b>. <button class="btn small" data-act="i-cpend-x">Volver al turno actual</button></div>`
+    : cpOtros.map(c=>`<div class="insp-card cp-banner cp-ocup">⚠ <b>${esc(c.s.nombre)}</b> del ${dmy(fromDate(c.s.fecha))} de <b>${esc(c.a.conductor)}</b> terminó a las ${fmtHora(c.s.fin)} y <b>no se ha cerrado</b>. <button class="btn small primary" data-act="i-cpend" data-id="${m.id}" data-k="${c.k}">Cerrar ese turno</button></div>`).join('');
+  const topCard=cpBanner+`<div class="insp-card insp-top">
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
       <div>${a?esc(duo(a.conductor,a.copiloto)):'<span class="muted">Sin inspector asignado en este turno</span>'}${fun?` · <b>${esc(fun)}</b>`:''}</div></div>
       ${S.inspFijo?'':`<button class="btn small" data-act="i-change">Cambiar móvil</button>`}</div>`;
@@ -6070,7 +6089,7 @@ function renderInsp(){
   }
   if(S.fin && S.fin.movilId===m.id){ root.innerHTML=colaBanner()+topCard+finInspHtml(); return; }
   if(!cuad){
-    root.innerHTML=`<div class="insp-card insp-top">
+    root.innerHTML=cpBanner+`<div class="insp-card insp-top">
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
       <div>${a?esc(duo(a.conductor,a.copiloto)):'<span class="muted">Sin inspector asignado en este turno</span>'}</div></div>
       ${S.inspFijo?'':`<button class="btn small" data-act="i-change">Cambiar móvil</button>`}</div>
@@ -6086,7 +6105,7 @@ function renderInsp(){
   const ptIds=new Set(ptsAll.map(p=>p.id)), abierto=mine.find(r=>!r.finMs && ptIds.has(r.puntoId));
   const hechosAll=new Set(mine.filter(r=>r.finMs).map(r=>r.puntoId)), hechos=new Set(pts.filter(p=>hechosAll.has(p.id)).map(p=>p.id));
   const cKey = s ? `${m.id}_${s.fecha}_${s.turno}` : '', cerrado = S.pfCierre.find(x=>x.id===cKey);
-  root.innerHTML=colaBanner()+`<div class="insp-card insp-top">
+  root.innerHTML=colaBanner()+cpBanner+`<div class="insp-card insp-top">
       <div><div class="tn">${s?esc(s.nombre)+' · '+s.horas:''}</div><div class="insp-mv">${esc(lbl(m.numero))}</div>
       <div>${a?esc(duo(a.conductor,a.copiloto)):'<span class="muted">Sin inspector asignado en este turno</span>'}${fun?` · <b>${esc(fun)}</b>`:''}</div></div>
       ${S.inspFijo?'':`<button class="btn small" data-act="i-change">Cambiar móvil</button>`}</div>
@@ -6211,7 +6230,9 @@ $('#insp-root').addEventListener('click', async e=>{
   if(a.startsWith('mis-')) return misAccion(a, b);
   if(a==='snd-on'){ sndCtx(); sirena(1); setTimeout(()=>renderInsp(),400); return; }
   if(a==='push-on'){ b.disabled=true; await pushActivar(true); if(S.push.estado==='ok') toast('Notificaciones activadas para '+lbl((S.moviles.find(x=>x.id===S.inspMovil)||{}).numero||'')+'.'); else if(S.push.estado==='error') toast('No se pudieron activar: '+S.push.msg, true); return renderInsp(); }
-  if(a==='i-mov'){ S.mis.open=false; S.inspMovil=b.dataset.id; if(pushPuede()) setTimeout(()=>pushActivar(false).then(()=>renderInsp()),200); try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
+  if(a==='i-cpend'){ S.mis.open=false; S.inspMovil=b.dataset.id; S.cierrePend={movilId:b.dataset.id, k:b.dataset.k}; renderInsp(); window.scrollTo(0,0); return; }
+  if(a==='i-cpend-x'){ S.cierrePend=null; renderInsp(); return; }
+  if(a==='i-mov'){ S.mis.open=false; S.cierrePend=null; S.inspMovil=b.dataset.id; if(pushPuede()) setTimeout(()=>pushActivar(false).then(()=>renderInsp()),200); try{ localStorage.setItem('cm-insp-movil',S.inspMovil); }catch(_){} renderInsp(); }
   if(a==='i-gps'){ pedirGps(); }
   if(a==='i-change' && S.inspFijo) return;
   if(a==='i-change'){ S.inspMovil=''; try{ localStorage.removeItem('cm-insp-movil'); }catch(_){} renderInsp(); }
@@ -6902,14 +6923,14 @@ async function autoCierre(){
     const cerr=new Set(ci.docs.map(d=>d.id)), regs=rg.docs.map(d=>({id:d.id,...d.data()}));
     for(const a of as.docs.map(d=>({id:d.id,...d.data()}))){
       if(!a.conductor || a.inicioMs>now) continue; const k=`${a.movilId}_${a.fecha}_${a.turno}`; if(cerr.has(k)) continue;
-      const sh={fecha:a.fecha, turno:a.turno, ini:a.inicioMs, fin:a.finMs}, {due, R}=cierreDue(a, regs); if(now<due) continue;
+      const sh={fecha:a.fecha, turno:a.turno, ini:a.inicioMs, fin:a.finMs}, {due:due0, R}=cierreDue(a, regs), due=Math.max(due0, (a.finMs||0)+CIERRE_AUTO_MS); if(now<due) continue; // espera un turno completo más
       if(!pfCalc(a.movilId, a, sh, R).tot) continue;
       try{ const ya=await S.db.doc('pfCierre/'+k).get(); if(ya.exists) continue; }catch(_){ continue; }
       const fin=r=>Math.max((r.inicioMs||0)+60000, Math.min(due, (r.inicioMs||0)+30*60000));
       for(const r of R.filter(r=>!r.finMs)) await S.db.doc('pfReg/'+r.id).update({finMs:fin(r), obs:((r.obs||'')+(r.obs?' · ':'')+'terminado automáticamente').trim(), finAuto:true});
       const C=pfCalc(a.movilId, a, sh, R.map(r=>r.finMs?r:{...r, finMs:fin(r)}));
       await S.db.doc('pfCierre/'+k).set({movilId:a.movilId, movil:String(a.movil||''), inspector:a.conductor||'', copiloto:a.copiloto||'', turno:a.turno, turnoNombre:a.turnoNombre||'', turnoFecha:a.fecha,
-        cuadrante:(C.det.slice(-1)[0]||{}).q||funCuad(a.funcion)||'', programados:C.tot, realizados:C.hec, pct:C.pct, obs:'Cierre automático: el inspector no cerró el formulario.', ms:due, cerradoMs:now, auto:true, ...(C.cambios?{tramos:C.det}:{})});
+        cuadrante:(C.det.slice(-1)[0]||{}).q||funCuad(a.funcion)||'', programados:C.tot, realizados:C.hec, pct:C.pct, obs:'Cierre automático: el inspector no cerró el turno dentro del turno siguiente.', ms:due, cerradoMs:now, auto:true, ...(C.cambios?{tramos:C.det}:{})});
       n++;
     }
   }catch(_){ }
