@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.7"></script>
+<script src="rsv.js?v=3.8"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -158,6 +158,8 @@ table.pl-t tbody tr.pl-sin td:last-child{background:#fff8ec}table.pl-t tbody tr.
 table.pl-t thead th:last-child{z-index:3}
 .pl-deriv-row td>div{position:sticky;left:12px;max-width:calc(100vw - 90px)}
 table.pl-t td{vertical-align:top}
+.pl-wrap{max-height:calc(100vh - 150px);overflow:auto}.pl-wrap table.pl-t thead th{position:sticky;top:0;z-index:4;background:#f1eaf6;box-shadow:0 2px 0 #cbb8d8}.pl-wrap table.pl-t thead th:last-child{z-index:5}
+table.pl-t tbody tr:not(.pl-wk) td{border-bottom:1px solid #d6cbe0}table.pl-t tbody td+td,table.pl-t thead th+th{border-left:1px solid #eee7f3}
 .pl-det{min-width:220px;max-width:320px;display:-webkit-box;font-size:12px;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 tr.pl-wk td{background:var(--base-bg);border-top:2px solid var(--line);padding:7px 10px}
 tr.pl-wk td>*{margin-right:10px;vertical-align:middle}
@@ -1077,7 +1079,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.7'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.8'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1430,6 +1432,8 @@ function cardShift0(m, shifts){
   const withA=shifts.filter(s=>asigFor(m.id,s));
   return withA.length ? withA[withA.length-1] : shifts[shifts.length-1];
 }
+function trLinea(m){ const t=(S.pfReg||[]).filter(r=>r.movilId===m.id && r.extra && r.tipoExtra===TRAS_TIPO && !r.finMs).sort((a,b)=>b.inicioMs-a.inicioMs)[0]; if(!t) return '';
+  return `<div class="it-s" style="color:#5b2c83">🚐 En traslado de personal · <b>${esc((t.traslado||{}).unidad||'')}</b> → ${esc(t.punto||'')}${(t.traslado||{}).mantiene?' · se mantiene en el lugar':''} · desde ${fmtHora(t.inicioMs)}</div>`; }
 function shiftBlock(m, shifts){
   return `<div class="shift">${[cardShift(m,shifts)].map(s=>{
     const a=asigFor(m.id,s), editing=S.assign && S.assign.movilId===m.id && S.assign.key===s.key;
@@ -1451,7 +1455,7 @@ function shiftBlock(m, shifts){
     const funLine = a && !pend ? `<div class="fun-s">Función: <b>${esc(a.funcion||'—')}</b>${ultF?` <span class="muted">· antes ${esc(ultF.de||'—')} hasta ${fmtHora(ultF.ms)}</span>`:''}${S.canWrite && !S.form && !fnOpen && s.fin>Date.now()?` <button class="xbtn fn-btn" data-act="fn-open" data-id="${m.id}" data-key="${s.key}">cambiar</button>`:''}</div>
       ${fnOpen?`<div class="fn-box"><select id="fn-fun">${funOptions(S.fn.fun)}</select><select id="fn-mot"><option value="">Motivo…</option>${FN_MOT.map(x=>`<option ${S.fn.mot===x?'selected':''}>${x}</option>`).join('')}</select>
         <button class="btn small primary" data-act="fn-save" data-id="${m.id}" data-key="${s.key}">Guardar</button><button class="btn small" data-act="fn-cancel" data-id="${m.id}">Cancelar</button></div>`:''}` : '';
-    return `<div class="shift-row t-${s.turno}">${head}${btn}</div>${funLine}${pend?'':itLinea(m,s,a)}${dpLinea(m)}${sigTxt}${pend?`<div class="plan-s">Asignación planificada${a.funcion?' · '+esc(a.funcion):''}. Falta registrar la entrega del cargo.</div>`:''}`;
+    return `<div class="shift-row t-${s.turno}">${head}${btn}</div>${funLine}${pend?'':itLinea(m,s,a)}${trLinea(m)}${dpLinea(m)}${sigTxt}${pend?`<div class="plan-s">Asignación planificada${a.funcion?' · '+esc(a.funcion):''}. Falta registrar la entrega del cargo.</div>`:''}`;
   }).join('')}</div>`;
 }
 
@@ -3476,6 +3480,7 @@ function plSubscribe(){
 }
 const plSel = (id, opts, val, ph) => { if(val && !opts.map(String).includes(String(val))){ const m=opts.find(o=>nomKey(o)===nomKey(val)); if(m!=null) val=m; } // mismo nombre escrito distinto: usa la opción de la lista
   return `<select id="${id}"><option value="">${ph||'—'}</option>${opts.map(o=>`<option${String(o)===String(val||'')?' selected':''}>${esc(o)}</option>`).join('')}${val && !opts.map(String).includes(String(val))?`<option selected>${esc(val)}</option>`:''}</select>`; };
+const PL_TELNO='No quiere entregar la información';
 const plInp = (id, val, type, ph) => `<input type="${type||'text'}" id="${id}" value="${esc(val||'')}"${ph?` placeholder="${esc(ph)}"`:''}>`;
 const plAhora = id => `<button type="button" class="xbtn" data-pl-ahora="${id}" title="Poner la hora actual">ahora</button>`;
 function plNuevo(){
@@ -3496,7 +3501,7 @@ function renderPlForm(){
     <label>Hora llamada<span class="pl-time">${plInp('pl-hora',d.hora,'time')}${plAhora('pl-hora')}</span></label>
     <label>Vía de ingreso${plSel('pl-via',PL_L.via,d.via)}</label>
     <label>Nombre y apellido del usuario/a${plInp('pl-nombre',d.nombre,'text','ANONIMO')}</label>
-    <label>Número telefónico${plInp('pl-telefono',d.telefono,'tel')}</label>
+    <label>Número telefónico${plEsDelito(d)?' <b class="col-over" title="Obligatorio en delitos">*</b>':''}<input type="tel" id="pl-telefono" value="${esc(d.telefono===PL_TELNO?'':(d.telefono||''))}" ${d.telefono===PL_TELNO?'disabled placeholder="No entregó número"':''}>${plEsDelito(d)||d.telefono===PL_TELNO?`<span class="radio" style="font-weight:400;font-size:12.5px;margin-top:3px"><input type="checkbox" id="pl-telno" ${d.telefono===PL_TELNO?'checked':''}> No quiere entregar la información</span>`:''}</label>
     <label class="pl-w2">Dirección${plInp('pl-direccion',d.direccion,'text','Calle y número o intersección')}</label>
     <label>Unidad vecinal${plSel('pl-uv',PL_L.uv,d.uv)}</label>
     <label>Cuadrante${plSel('pl-cuadrante',PL_L.cuad,d.cuadrante)}</label>
@@ -3645,6 +3650,7 @@ function plFaltantes(d){
   req('familia');
   if(d.familia && d.familia!==PL_NODEL){ const G=PL_CEAD[d.familia]||{}; if(Object.keys(G).length) req('grupo'); if(d.grupo && (G[d.grupo]||[]).length) req('subgrupo'); }
   ['detalle','estado','obs'].forEach(req);
+  if(plEsDelito(d) && !String(d.telefono||'').trim() && !f.includes('telefono')) f.push('telefono'); // en delitos el contacto es obligatorio (o "No quiere entregar la información")
   const conMovil=d.despacho && d.despacho!=='No', conEmerg=d.vehiculo && d.vehiculo!=='No se requiere';
   if(conMovil){ ['patrulla','inspector','ayudante','hDespacho'].forEach(req); }
   if(d.estado==='Concluido'){ if(conMovil) req('hLlegada'); if(conEmerg) req('hLlegadaEmerg'); }
@@ -3656,10 +3662,12 @@ function plMarcarFaltantes(f){
   const first=f.map(k=>document.getElementById('pl-'+k)).find(Boolean); if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>first.focus(),300); }
 }
 document.addEventListener('input', e=>{ const lb=e.target.closest && e.target.closest('#pl-form label.pl-falta'); if(lb && e.target.value) lb.classList.remove('pl-falta'); });
+document.addEventListener('change', e=>{ if(e.target.id!=='pl-telno' || !S.pl.form) return; const d=plLeerForm(); if(!e.target.checked) d.telefono=''; S.pl.form.data=d; renderPlForm(); });
 document.addEventListener('change', e=>{ const lb=e.target.closest && e.target.closest('#pl-form label.pl-falta'); if(lb && e.target.value) lb.classList.remove('pl-falta'); });
 function plLeerForm(){
   const d={...S.pl.form.data};
   PL_COLS.forEach(([k])=>{ const el=document.getElementById('pl-'+k); if(el) d[k]=el.value.trim(); });
+  const tn=document.getElementById('pl-telno'); if(tn && tn.checked) d.telefono=PL_TELNO; else if(d.telefono===PL_TELNO) d.telefono='';
   return d;
 }
 function renderMixtas(){
@@ -3794,7 +3802,7 @@ function renderPlanilla(){
       <div id="pl-nro-aviso"></div>
       <div id="pl-form" hidden></div>
       <div id="pl-kpis" class="cum-kpis" style="margin:12px 0"></div>
-      <div class="tablewrap"><table class="pl-t"><thead><tr><th>N°</th><th>Fecha</th><th>Hora</th><th>Operador</th><th>Usuario/a</th><th>Dirección</th><th>UV</th><th>Cuad.</th><th>Vía</th><th>Móvil</th><th>Inspector</th><th>Emergencia</th><th>Requerimiento / delito</th><th>Detalle</th><th>Estado</th><th class="pl-acc-h">Acciones</th></tr></thead><tbody id="pl-body"></tbody></table></div>
+      <div class="tablewrap pl-wrap"><table class="pl-t"><thead><tr><th>N°</th><th>Fecha</th><th>Hora</th><th>Operador</th><th>Usuario/a</th><th>Dirección</th><th>UV</th><th>Cuad.</th><th>Vía</th><th>Móvil</th><th>Inspector</th><th>Emergencia</th><th>Requerimiento / delito</th><th>Detalle</th><th>Estado</th><th class="pl-acc-h">Acciones</th></tr></thead><tbody id="pl-body"></tbody></table></div>
       <div id="pl-mixtas" style="margin-top:16px"></div>`;
   }
   $('#pl-xls').hidden = !S.downloads;
@@ -4553,7 +4561,7 @@ function anFiltradas(){
 function anOpts(k, L){ const v=[...new Set(L.flatMap(r=>k==='der'?String(r.der||'').split(', '):[r[k]]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'es')); return v; }
 /* ---------- Descargas completas desde el Mesón de análisis ---------- */
 async function anBajarExtras(b){ b.disabled=true; toast('Preparando operativos / puntos extra…');
-  try{ const sn=await S.db.collection('pfReg').where('extra','==',true).get(); const L=sn.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.inicioMs||0)-(y.inicioMs||0));
+  try{ const sn=await S.db.collection('pfReg').where('extra','==',true).get(); const L=sn.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.tipoExtra!==TRAS_TIPO).sort((x,y)=>(x.inicioMs||0)-(y.inicioMs||0));
     const rows=[['Fecha','Turno','Móvil','Inspector','Copiloto','Tipo','Lugar / dirección','Función / sector','Hora llegada','Hora término','Duración (min)','Observación','Foto','Latitud','Longitud']]
       .concat(L.map(r=>[r.turnoFecha?dmy(fromDate(r.turnoFecha)):dmy(r.inicioMs), r.turnoNombre||r.turno||'', lbl(r.movil||''), r.inspector||'', r.copiloto||'', r.tipoExtra||'Operativo', r.punto||'', r.cuadrante||'', r.inicioMs?fmtHora(r.inicioMs):'', r.finMs?fmtHora(r.finMs):'', r.finMs&&r.inicioMs&&r.finMs>r.inicioMs?Math.round((r.finMs-r.inicioMs)/60000):'', r.obs||'', (r.fotos||[]).length?blobUrl(r.fotos[0]):'', r.gpsIni&&r.gpsIni.lat!=null?r.gpsIni.lat:'', r.gpsIni&&r.gpsIni.lng!=null?r.gpsIni.lng:'']));
     await S.downloads.save({filename:`Operativos_puntos_extra_${toDateInput(Date.now())}.xlsx`, data:new Blob([xlsxBytes([{name:'Operativos', rows, widths:[11,10,8,22,20,16,32,18,9,9,9,40,30,11,11]}])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
@@ -4572,6 +4580,14 @@ async function anBajarPlanilla(b){ b.disabled=true; const tx=b.textContent;
   catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
   b.textContent=tx; b.disabled=false; }
 S.anPfMes=mesKey(new Date());
+async function anBajarTras(b){ b.disabled=true; toast('Preparando traslados…');
+  try{ const sn=await S.db.collection('pfReg').where('tipoExtra','==',TRAS_TIPO).get(); const L=sn.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.inicioMs||0)-(y.inicioMs||0));
+    const rows=[['Fecha','Turno','Móvil','Inspector','Copiloto','Unidad del personal','Lugar de destino','Se mantiene en el lugar','Hora llegada','Hora término','Duración (min)','Observación','Foto','Latitud','Longitud']]
+      .concat(L.map(r=>{ const t=r.traslado||{}; return [r.turnoFecha?dmy(fromDate(r.turnoFecha)):dmy(r.inicioMs), r.turnoNombre||r.turno||'', lbl(r.movil||''), r.inspector||'', r.copiloto||'', t.unidad||'', r.punto||'', t.mantiene?'Sí':'No', r.inicioMs?fmtHora(r.inicioMs):'', r.finMs?fmtHora(r.finMs):'', r.finMs&&r.inicioMs&&r.finMs>r.inicioMs?Math.round((r.finMs-r.inicioMs)/60000):'', r.obs||'', (r.fotos||[]).length?blobUrl(r.fotos[0]):'', r.gpsIni&&r.gpsIni.lat!=null?r.gpsIni.lat:'', r.gpsIni&&r.gpsIni.lng!=null?r.gpsIni.lng:'']; }));
+    await S.downloads.save({filename:`Traslados_personal_${toDateInput(Date.now())}.xlsx`, data:new Blob([xlsxBytes([{name:'Traslados', rows, widths:[11,10,8,22,20,28,32,12,9,9,9,40,30,11,11]}])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+    toast(`Excel descargado: ${L.length} traslados.`); }
+  catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
+  b.disabled=false; }
 async function anBajarPf(b){ b.disabled=true; const tx=b.textContent, mes=S.anPfMes||mesKey(new Date()); b.textContent='Preparando…';
   try{ const [y,m]=mes.split('-').map(Number), desde=mesIni(y,m-1), hasta=Math.min(mesIni(y,m), Date.now()+3600000);
     const visAll=await leerVisitas(desde, hasta), cieAll=await leerCierres(desde, hasta);
@@ -4585,7 +4601,7 @@ async function anBajarPf(b){ b.disabled=true; const tx=b.textContent, mes=S.anPf
   catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
   b.textContent=tx; b.disabled=false; }
 document.addEventListener('change', e=>{ if(e.target.id==='an-pfmes' && e.target.value) S.anPfMes=e.target.value; });
-document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; const k=b.dataset.anbajar; if(k==='extras') anBajarExtras(b); else if(k==='pf') anBajarPf(b); else anBajarPlanilla(b); });
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; const k=b.dataset.anbajar; if(k==='tras') anBajarTras(b); else if(k==='extras') anBajarExtras(b); else if(k==='pf') anBajarPf(b); else anBajarPlanilla(b); });
 function renderAn(){
   const tab=$('#tab-analisis'); if(tab) tab.hidden=!verAn();
   const root=$('#an-root'); if(!root || !verAn() || $('#view-analisis').hidden) return;
@@ -4594,7 +4610,7 @@ function renderAn(){
   const base=anBase(), L=anFiltradas(), F=S.an.f, sel=S.an.sel, tags=[...new Set(Object.values(S.an.notas).flatMap(n=>n.tags||[]))].sort();
   const selOpt=(k,t)=>{ const o=anOpts(k,base); return `<select data-anf="${k}"><option value="">${t}: todos</option>${o.map(v=>`<option ${F[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`; };
   const nSel=sel.size, todosSel=L.length&&L.every(r=>sel.has(r.k));
-  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button><span style="display:inline-flex;gap:4px;align-items:center"><input type="month" id="an-pfmes" value="${esc(S.anPfMes||mesKey(new Date()))}" style="width:auto"><button class="btn" data-anbajar="pf" title="Visitas, cierres de turno, por inspector, por cuadrante y por punto del mes elegido">⬇ Puntos fijos del mes</button></span></div>
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button><button class="btn" data-anbajar="tras" title="Todos los traslados de personal interno">⬇ Traslados</button><span style="display:inline-flex;gap:4px;align-items:center"><input type="month" id="an-pfmes" value="${esc(S.anPfMes||mesKey(new Date()))}" style="width:auto"><button class="btn" data-anbajar="pf" title="Visitas, cierres de turno, por inspector, por cuadrante y por punto del mes elegido">⬇ Puntos fijos del mes</button></span></div>
     <div class="an-carps"><button class="anc-ch ${!C?'on':''}" data-an="carp" data-id="">📥 Bandeja del período</button>${S.an.carpetas.map(c=>`<button class="anc-ch ${C&&C.id===c.id?'on':''}" data-an="carp" data-id="${c.id}">📁 ${esc(c.nombre)} <b>${(c.items||[]).length}</b></button>`).join('')}
       <span class="an-nueva"><input type="text" id="an-nueva" placeholder="Nueva carpeta" value="${esc(S.an.nueva)}"><button class="btn small" data-an="crear">Crear${nSel?` con ${nSel} seleccionado${nSel>1?'s':''}`:''}</button></span></div>
     ${C?`<div class="insp-card an-cbox"><div class="it-dh"><b>📁 ${esc(C.nombre)}</b><span class="muted" style="font-size:12px">${(C.items||[]).length} requerimientos · creada ${dmy(C.creadoMs)}${C.por?' · '+esc(C.por):''}</span></div>
@@ -5825,30 +5841,36 @@ function semDesp(ws){
     <table class="cum-t" style="min-width:0"><thead><tr><th>Prioridad</th><th>Enviados</th><th>Finalizados</th><th>Devueltos</th><th>Llegada promedio</th><th>Resolución promedio</th></tr></thead><tbody>${fil}</tbody></table></div>`;
 }
 /* ---------- punto extra / operativo (fuera de los puntos fijos predefinidos) ---------- */
+const TRAS_TIPO='Traslado de personal';
+const trasUnidades = () => ['Dirección de Seguridad Pública', ...DIR_UNI.map(u=>u.k), ...DIRS_MUNI.map(d=>'Dirección '+d), 'Alcaldía', 'Otra'];
 const PX_TIPOS=['Operativo','Fiscalización','Feria libre','Retiro de rucos','Control con Carabineros','Apoyo a otro departamento','Actividad municipal','Otro'];
 S.px=null;
 function pxHtml(abierto){
   if(!S.px) return `<div class="insp-pt px"><div class="insp-ph"><span class="pf-num" style="background:#5b4b8a">★</span><div class="pf-body"><b>Operativo / punto extra</b><span class="note">Un lugar fuera de tu lista de puntos fijos. Queda en tu ruta y bitácora; no cuenta para el cumplimiento.</span></div></div>
-    ${abierto?'<span class="note">Termina primero el punto en curso.</span>':`<button class="btn insp-big px-btn" data-act="px-abrir">🚓 Operativo / punto extra</button>`}</div>`;
-  return `<div class="insp-pt px open"><div class="pf-body"><b>Operativo / punto extra</b></div>
-    <label class="px-l">Tipo<select id="px-tipo">${PX_TIPOS.map(t=>`<option ${S.px.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label>
-    <label class="px-l">Lugar o dirección<input type="text" id="px-dir" value="${esc(S.px.dir||'')}" placeholder="Ej.: Feria Bolivia, Santa Rosa con Ossa"></label>
+    ${abierto?'<span class="note">Termina primero el punto en curso.</span>':`<button class="btn insp-big px-btn" data-act="px-abrir">🚓 Operativo / punto extra</button><button class="btn insp-big px-btn" data-act="px-abrir" data-modo="tras" style="margin-top:6px">🚐 Traslado de personal</button>`}</div>`;
+  const tr=S.px.modo==='tras';
+  return `<div class="insp-pt px open"><div class="pf-body"><b>${tr?'🚐 Traslado de personal':'Operativo / punto extra'}</b></div>
+    ${tr?`<label class="px-l">Unidad del personal que se traslada<select id="px-uni"><option value="">Elige…</option>${trasUnidades().map(u=>`<option ${S.px.uni===u?'selected':''}>${esc(u)}</option>`).join('')}</select></label>${S.px.uni==='Otra'?`<label class="px-l">¿Cuál unidad?<input type="text" id="px-unio" value="${esc(S.px.unio||'')}"></label>`:''}`
+      :`<label class="px-l">Tipo<select id="px-tipo">${PX_TIPOS.map(t=>`<option ${S.px.tipo===t?'selected':''}>${t}</option>`).join('')}</select></label>`}
+    <label class="px-l">${tr?'Lugar de destino':'Lugar o dirección'}<input type="text" id="px-dir" value="${esc(S.px.dir||'')}" placeholder="${tr?'Ej.: Edificio consistorial, CESFAM, terreno en Pasaje…':'Ej.: Feria Bolivia, Santa Rosa con Ossa'}"></label>
+    ${tr?`<div class="px-l">¿Se mantiene en el lugar?<div style="display:flex;gap:14px;margin-top:4px"><label class="radio"><input type="radio" name="px-mant" value="si" ${S.px.mant==='si'?'checked':''}> Sí, queda esperando / apoyando</label><label class="radio"><input type="radio" name="px-mant" value="no" ${S.px.mant==='no'?'checked':''}> No, solo deja al personal</label></div></div>`:''}
     <label class="px-l">Observación (opcional)<textarea id="px-obs" rows="2" placeholder="Ej.: operativo con Carabineros, fiscalización de comercio">${esc(S.px.obs||'')}</textarea></label>
     <p class="note" style="margin:2px 0 6px">Al tocar <b>Llegué</b> empieza a correr el tiempo en el punto; al irte toca <b>Terminé el punto</b>. La observación y la foto se pueden completar mientras estás ahí.</p>
     ${fotosHtml(S.px.foto?[S.px.foto]:[])}
     ${S.assets?`<label class="foto-btn" aria-disabled="${!!S.px.up}"><input type="file" accept="image/*" id="px-foto">${S.px.up?'Subiendo foto…':S.px.foto?'✓ Foto cargada · cambiar':'📷 Foto (opcional)'}</label>`:''}
     <div class="dp-acts"><button class="btn primary insp-big" data-act="px-llegue" ${S.px.up?'disabled':''}>Llegué</button><button class="btn" data-act="px-cancel">Cancelar</button></div></div>`;
 }
-$('#insp-root').addEventListener('input', e=>{ if(!S.px) return; if(e.target.id==='px-dir') S.px.dir=e.target.value; if(e.target.id==='px-obs') S.px.obs=e.target.value; });
-$('#insp-root').addEventListener('change', async e=>{ if(!S.px) return; if(e.target.id==='px-tipo') S.px.tipo=e.target.value;
+$('#insp-root').addEventListener('input', e=>{ if(!S.px) return; if(e.target.id==='px-dir') S.px.dir=e.target.value; if(e.target.id==='px-unio') S.px.unio=e.target.value; if(e.target.id==='px-obs') S.px.obs=e.target.value; });
+$('#insp-root').addEventListener('change', async e=>{ if(!S.px) return; if(e.target.id==='px-tipo') S.px.tipo=e.target.value; if(e.target.id==='px-uni'){ S.px.uni=e.target.value; e.target.blur(); renderInsp(); } if(e.target.name==='px-mant') S.px.mant=e.target.value;
   if(e.target.id==='px-foto' && e.target.files[0] && S.assets){ const px=S.px; px.up=true; renderInsp(); try{ const blob=await comprimirFoto(e.target.files[0]); px.foto=(await S.assets.upload(blob,{type:'image/jpeg'})).id; px.fotoMs=Date.now(); }catch(err){ toast(fotoErrTxt(err), true); } px.up=false; renderInsp(); } });
 async function pxAccion(a, b){
-  if(a==='px-abrir'){ S.px={tipo:PX_TIPOS[0], dir:''}; return renderInsp(); }
+  if(a==='px-abrir'){ S.px={tipo:PX_TIPOS[0], dir:'', modo:b.dataset.modo||''}; return renderInsp(); }
   if(a==='px-cancel'){ S.px=null; return renderInsp(); }
-  const dir=(S.px.dir||'').trim(); if(dir.length<3) return toast('Escribe el lugar o dirección.', true); if(S.px.up) return toast('Espera que termine de subir la foto.', true);
+  const dir=(S.px.dir||'').trim(), tr=S.px.modo==='tras', uni=tr?(S.px.uni==='Otra'?(S.px.unio||'').trim():S.px.uni):'';
+  if(tr && !uni) return toast('Elige la unidad del personal que se traslada.', true); if(dir.length<3) return toast(tr?'Escribe el lugar de destino.':'Escribe el lugar o dirección.', true); if(tr && !S.px.mant) return toast('Indica si se mantiene en el lugar.', true); if(S.px.up) return toast('Espera que termine de subir la foto.', true);
   const m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id), id=nuevoId(), fun=as&&as.funcion||'';
   b.disabled=true;
-  try{ const r=await escribir('set','pfReg/'+id,{gpsIni:null, puntoId:'x_'+id, punto:dir, extra:true, tipoExtra:S.px.tipo, cuadrante:funCuad(fun)||fun||'', movilId:m.id, movil:String(m.numero),
+  try{ const r=await escribir('set','pfReg/'+id,{gpsIni:null, puntoId:'x_'+id, punto:dir, extra:true, tipoExtra:tr?TRAS_TIPO:S.px.tipo, ...(tr?{traslado:{unidad:uni, mantiene:S.px.mant==='si'}}:{}), cuadrante:funCuad(fun)||fun||'', movilId:m.id, movil:String(m.numero),
       inspector:as?as.conductor:'', copiloto:as?as.copiloto||'':'', turno:s?s.turno:'', turnoNombre:s?s.nombre:'', turnoFecha:s?s.fecha:'', inicioMs:Date.now(), finMs:null, obs:(S.px.obs||'').trim(), ...(S.px.foto?{fotos:[S.px.foto], fotoMs:S.px.fotoMs||Date.now()}:{})});
     if((S.px.obs||'').trim()) S.inspObs[id]=S.px.obs.trim(); S.px=null; toast(r==='cola'?'Sin señal: la llegada quedó guardada y se enviará sola.':`Llegada registrada: ${dir}. Al irte, toca "Terminé el punto".`); if(r!=='cola') geoLuego('pfReg/'+id,'gpsIni'); }catch(err){ fail(err); b.disabled=false; }
   renderInsp();
