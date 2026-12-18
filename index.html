@@ -4571,7 +4571,21 @@ async function anBajarPlanilla(b){ b.disabled=true; const tx=b.textContent;
     toast(`Excel descargado: ${P.length} registros de la central y ${C.length} de la calle.`); }
   catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
   b.textContent=tx; b.disabled=false; }
-document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; if(b.dataset.anbajar==='extras') anBajarExtras(b); else anBajarPlanilla(b); });
+S.anPfMes=mesKey(new Date());
+async function anBajarPf(b){ b.disabled=true; const tx=b.textContent, mes=S.anPfMes||mesKey(new Date()); b.textContent='Preparando…';
+  try{ const [y,m]=mes.split('-').map(Number), desde=mesIni(y,m-1), hasta=Math.min(mesIni(y,m), Date.now()+3600000);
+    const visAll=await leerVisitas(desde, hasta), cieAll=await leerCierres(desde, hasta);
+    const pk=r=>(r.turnoFecha||'')+'|'+(r.turno||'')+'|'+(r.movilId||r.movil), pkeys=new Set(visAll.filter(r=>r.cuadrante===PF_PRUEBA).map(pk));
+    const vis=visAll.filter(r=>r.cuadrante!==PF_PRUEBA), cie=cieAll.filter(r=>r.cuadrante!==PF_PRUEBA);
+    const dReg=Math.min(desde, vis.length?vis[0].inicioMs:desde)-12*3600000; let cruce=null, regsMes=[];
+    try{ regsMes=(await leerRegistros(dReg, hasta)).filter(r=>!pkeys.has(pk(r)) && String(r.movil||'').trim().toLowerCase()!=='prueba'); cruce=cruceCalle(vis, regsMes, dReg, hasta); }catch(_){ cruce=null; }
+    const c=consolidado(vis, mes, cie, cruce); try{ c.sheets.push({name:'Tendencias por horario', rows:tendenciasHoja(vis, regsMes.filter(r=>r.salidaMs>=desde)), widths:[60,14,14,16,26,12]}); }catch(_){}
+    await S.downloads.save({filename:`Puntos_fijos_${MESES[m-1]}_${y}.xlsx`, data:new Blob([xlsxBytes(c.sheets)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+    toast(`Excel descargado: ${vis.length} visitas a puntos fijos de ${MESES[m-1]} ${y}.`); }
+  catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
+  b.textContent=tx; b.disabled=false; }
+document.addEventListener('change', e=>{ if(e.target.id==='an-pfmes' && e.target.value) S.anPfMes=e.target.value; });
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; const k=b.dataset.anbajar; if(k==='extras') anBajarExtras(b); else if(k==='pf') anBajarPf(b); else anBajarPlanilla(b); });
 function renderAn(){
   const tab=$('#tab-analisis'); if(tab) tab.hidden=!verAn();
   const root=$('#an-root'); if(!root || !verAn() || $('#view-analisis').hidden) return;
@@ -4580,7 +4594,7 @@ function renderAn(){
   const base=anBase(), L=anFiltradas(), F=S.an.f, sel=S.an.sel, tags=[...new Set(Object.values(S.an.notas).flatMap(n=>n.tags||[]))].sort();
   const selOpt=(k,t)=>{ const o=anOpts(k,base); return `<select data-anf="${k}"><option value="">${t}: todos</option>${o.map(v=>`<option ${F[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`; };
   const nSel=sel.size, todosSel=L.length&&L.every(r=>sel.has(r.k));
-  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button></div>
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button><span style="display:inline-flex;gap:4px;align-items:center"><input type="month" id="an-pfmes" value="${esc(S.anPfMes||mesKey(new Date()))}" style="width:auto"><button class="btn" data-anbajar="pf" title="Visitas, cierres de turno, por inspector, por cuadrante y por punto del mes elegido">⬇ Puntos fijos del mes</button></span></div>
     <div class="an-carps"><button class="anc-ch ${!C?'on':''}" data-an="carp" data-id="">📥 Bandeja del período</button>${S.an.carpetas.map(c=>`<button class="anc-ch ${C&&C.id===c.id?'on':''}" data-an="carp" data-id="${c.id}">📁 ${esc(c.nombre)} <b>${(c.items||[]).length}</b></button>`).join('')}
       <span class="an-nueva"><input type="text" id="an-nueva" placeholder="Nueva carpeta" value="${esc(S.an.nueva)}"><button class="btn small" data-an="crear">Crear${nSel?` con ${nSel} seleccionado${nSel>1?'s':''}`:''}</button></span></div>
     ${C?`<div class="insp-card an-cbox"><div class="it-dh"><b>📁 ${esc(C.nombre)}</b><span class="muted" style="font-size:12px">${(C.items||[]).length} requerimientos · creada ${dmy(C.creadoMs)}${C.por?' · '+esc(C.por):''}</span></div>
