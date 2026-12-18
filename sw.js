@@ -1,11 +1,19 @@
 // Guarda la "cáscara" de la app para que abra rápido y se instale como app.
 // Siempre intenta traer la versión nueva primero; los datos van directo a Supabase.
-const CACHE = 'rsv-v3.6';
-const SHELL = ['./', 'index.html', 'rsv.js?v=3.6', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'rsv-v3.7';
+const SHELL = ['./', 'index.html', 'rsv.js?v=3.7', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
+const FOTOS = 'rsv-fotos';
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FOTOS).map(k => caches.delete(k))))); self.clients.claim(); });
+// Fotos (Supabase Storage): una vez vistas quedan guardadas en el teléfono y no se vuelven a descargar.
+async function fotoCache(req) {
+  const c = await caches.open(FOTOS); const hit = await c.match(req, { ignoreVary: true }); if (hit) return hit;
+  const r = await fetch(req); if (r && (r.ok || r.type === 'opaque')) { c.put(req, r.clone()).then(async () => { const ks = await c.keys(); for (let i = 0; i < ks.length - 400; i++) await c.delete(ks[i]); }).catch(() => {}); }
+  return r;
+}
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
+  if (e.request.method === 'GET' && /\/storage\/v1\/object\/public\//.test(u.pathname)) { e.respondWith(fotoCache(e.request).catch(() => fetch(e.request))); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
 });

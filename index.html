@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.6"></script>
+<script src="rsv.js?v=3.7"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -1077,7 +1077,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.6'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.7'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -4551,6 +4551,27 @@ function anFiltradas(){
     return !q || normMot([r.nro,r.tipo,r.sub,r.fam,r.del,r.dir,r.det,r.uv,r.cuad,r.der,r.insp,r.movil,n.nota,(n.tags||[]).join(' ')].join(' ')).includes(q); });
 }
 function anOpts(k, L){ const v=[...new Set(L.flatMap(r=>k==='der'?String(r.der||'').split(', '):[r[k]]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'es')); return v; }
+/* ---------- Descargas completas desde el Mesón de análisis ---------- */
+async function anBajarExtras(b){ b.disabled=true; toast('Preparando operativos / puntos extra…');
+  try{ const sn=await S.db.collection('pfReg').where('extra','==',true).get(); const L=sn.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.inicioMs||0)-(y.inicioMs||0));
+    const rows=[['Fecha','Turno','Móvil','Inspector','Copiloto','Tipo','Lugar / dirección','Función / sector','Hora llegada','Hora término','Duración (min)','Observación','Foto','Latitud','Longitud']]
+      .concat(L.map(r=>[r.turnoFecha?dmy(fromDate(r.turnoFecha)):dmy(r.inicioMs), r.turnoNombre||r.turno||'', lbl(r.movil||''), r.inspector||'', r.copiloto||'', r.tipoExtra||'Operativo', r.punto||'', r.cuadrante||'', r.inicioMs?fmtHora(r.inicioMs):'', r.finMs?fmtHora(r.finMs):'', r.finMs&&r.inicioMs&&r.finMs>r.inicioMs?Math.round((r.finMs-r.inicioMs)/60000):'', r.obs||'', (r.fotos||[]).length?blobUrl(r.fotos[0]):'', r.gpsIni&&r.gpsIni.lat!=null?r.gpsIni.lat:'', r.gpsIni&&r.gpsIni.lng!=null?r.gpsIni.lng:'']));
+    await S.downloads.save({filename:`Operativos_puntos_extra_${toDateInput(Date.now())}.xlsx`, data:new Blob([xlsxBytes([{name:'Operativos', rows, widths:[11,10,8,22,20,16,32,18,9,9,9,40,30,11,11]}])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+    toast(`Excel descargado: ${L.length} operativos / puntos extra.`); }
+  catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
+  b.disabled=false; }
+async function anBajarPlanilla(b){ b.disabled=true; const tx=b.textContent;
+  try{ const P=[], C=[]; let d=new Date(); d.setDate(1); let vacios=0, n=0;
+    while(vacios<6 && n<48){ const y=d.getFullYear(), m=d.getMonth(), mes=`${y}-${p2(m+1)}`, sig=`${m===11?y+1:y}-${p2(m===11?1:m+2)}`; b.textContent=`Cargando ${MESES[m]} ${y}…`;
+      const [pl,rq]=await Promise.all([S.db.collection('planilla').where('fecha','>=',mes+'-01').where('fecha','<',sig+'-01').get(), S.db.collection('reqs').where('ms','>=',mesIni(y,m)).where('ms','<',mesIni(y,m+1)).get()]);
+      const a=pl.docs.map(x=>({id:x.id,...x.data()})), c=rq.docs.map(x=>({id:x.id,...x.data()})).filter(r=>r.origen!=='central' && r.origen!=='oirs').map(reqToPl);
+      P.push(...a); C.push(...c); vacios = a.length||c.length ? 0 : vacios+1; d.setMonth(d.getMonth()-1); n++; }
+    const hoja=plHojas(P, C, {}, mesKey(new Date()))[0]; hoja.name='Planilla central';
+    await S.downloads.save({filename:`Planilla_central_completa_${toDateInput(Date.now())}.xlsx`, data:new Blob([xlsxBytes([hoja])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+    toast(`Excel descargado: ${P.length} registros de la central y ${C.length} de la calle.`); }
+  catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar: '+((err&&err.message)||'error'), true); }
+  b.textContent=tx; b.disabled=false; }
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; if(b.dataset.anbajar==='extras') anBajarExtras(b); else anBajarPlanilla(b); });
 function renderAn(){
   const tab=$('#tab-analisis'); if(tab) tab.hidden=!verAn();
   const root=$('#an-root'); if(!root || !verAn() || $('#view-analisis').hidden) return;
@@ -4559,7 +4580,7 @@ function renderAn(){
   const base=anBase(), L=anFiltradas(), F=S.an.f, sel=S.an.sel, tags=[...new Set(Object.values(S.an.notas).flatMap(n=>n.tags||[]))].sort();
   const selOpt=(k,t)=>{ const o=anOpts(k,base); return `<select data-anf="${k}"><option value="">${t}: todos</option>${o.map(v=>`<option ${F[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`; };
   const nSel=sel.size, todosSel=L.length&&L.every(r=>sel.has(r.k));
-  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span></div>
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button></div>
     <div class="an-carps"><button class="anc-ch ${!C?'on':''}" data-an="carp" data-id="">📥 Bandeja del período</button>${S.an.carpetas.map(c=>`<button class="anc-ch ${C&&C.id===c.id?'on':''}" data-an="carp" data-id="${c.id}">📁 ${esc(c.nombre)} <b>${(c.items||[]).length}</b></button>`).join('')}
       <span class="an-nueva"><input type="text" id="an-nueva" placeholder="Nueva carpeta" value="${esc(S.an.nueva)}"><button class="btn small" data-an="crear">Crear${nSel?` con ${nSel} seleccionado${nSel>1?'s':''}`:''}</button></span></div>
     ${C?`<div class="insp-card an-cbox"><div class="it-dh"><b>📁 ${esc(C.nombre)}</b><span class="muted" style="font-size:12px">${(C.items||[]).length} requerimientos · creada ${dmy(C.creadoMs)}${C.por?' · '+esc(C.por):''}</span></div>
@@ -6837,9 +6858,10 @@ document.addEventListener('click', e=>{ const b=e.target.closest && e.target.clo
 function cierreDue(a, regs){ const R=regs.filter(r=>r.movilId===a.movilId && r.turnoFecha===a.fecha && r.turno===a.turno);
   if(!R.length) return {due:a.finMs, R}; const last=Math.max(...R.map(r=>r.finMs||r.inicioMs||0)); return {due:Math.max(a.finMs, last+3600000), R}; }
 async function autoCierre(){
-  if(!S.db || !S.canWrite || S.preview || S.acBusy || !(S.puntos||[]).length) return; S.acBusy=true;
+  if(!S.db || !S.canWrite || S.preview || S.acBusy || S.modoInsp || S.rol==='telefono' || !(S.puntos||[]).length) return; S.acBusy=true;
   const now=Date.now(), desde=now-3*86400000; let n=0;
-  try{
+  try{ // un solo equipo hace la revisión cada 15 minutos (ahorra datos)
+    try{ const L=await S.db.doc('locks/autocierre').acquire({holder:(S.nro&&S.nro.holder)||S.miId||'x', ttlMs:14*60000}); if(L && L.acquired===false){ S.acBusy=false; return; } }catch(_){}
     const [as, ci, rg]=await Promise.all([S.db.collection('asignaciones').where('finMs','>=',desde).get(), S.db.collection('pfCierre').where('ms','>=',desde-86400000).get(), S.db.collection('pfReg').where('inicioMs','>=',desde-86400000).get()]);
     const cerr=new Set(ci.docs.map(d=>d.id)), regs=rg.docs.map(d=>({id:d.id,...d.data()}));
     for(const a of as.docs.map(d=>({id:d.id,...d.data()}))){
@@ -7969,9 +7991,9 @@ function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSeman
   S.db.collection('puntos').onSnapshot(s=>{ S.puntos=s.docs.map(d=>({id:d.id,...d.data()})); renderPuntos(); renderInsp(); }, ()=>{});
   S.db.collection('pfCierre').where('ms','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfCierreSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfCierre=aplicarCola('pfCierre',S.pfCierreSrv); renderInsp(); try{ renderTablero(); }catch(_){} }, ()=>{});
   setTimeout(vaciarCola, 3000);
-  S.db.collection('reqs').orderBy('ms','desc').limit(500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} }, ()=>{});
+  S.db.collection('reqs').orderBy('ms','desc').limit(S.rol==='telefono' && !S.isOwner ? 120 : 500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} }, ()=>{});
   rucoSubscribe(); plCfgSubscribe(); itSubscribe(); dpSubscribe(); emSubscribe(); pjSubscribe(); encSubscribe();
-  if(!S.acTimer){ S.acTimer=setInterval(()=>autoCierre(), 3*60000); setTimeout(()=>autoCierre(), 15000); }
+  if(!S.acTimer){ S.acTimer=setInterval(()=>autoCierre(), 15*60000); setTimeout(()=>autoCierre(), 20000); }
   if(!S.nroTimer){ nroSubscribe(); S.nroTimer=setInterval(()=>nroAsignar(), 60000); setTimeout(()=>nroAsignar(), 8000); }
   S.db.collection('pfReg').where('inicioMs','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfRegSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfReg=aplicarCola('pfReg',S.pfRegSrv); renderPuntos(); renderInsp(); }, ()=>{});
   if(!S.inspFijo){ try{ S.inspMovil=localStorage.getItem('cm-insp-movil')||''; }catch(_){} }
