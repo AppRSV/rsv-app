@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.9"></script>
+<script src="rsv.js?v=3.10"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -1080,7 +1080,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.9'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.10'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -5371,7 +5371,8 @@ function encForm(){ const f=S.enc.f;
 function encAdj(id){ return id?`<a class="btn small" href="${blobUrl(id)}" target="_blank" rel="noopener">📎 ${/\.pdf$/i.test(id)?'Ver PDF':'Ver adjunto'}</a>`:''; }
 function encCab(x){ return `<div class="em-sh"><b>📌 ${esc(x.titulo)}</b><span class="tag ${x.tipo==='req'?'t-soft':'t-soft'}">${x.tipo==='req'?'Requerimiento':'Tarea'}</span>${x.prio==='alta'?'<span class="tag t-bad">Prioridad alta</span>':''}</div>
     ${x.det?`<div style="font-size:13.5px;white-space:pre-wrap">${esc(x.det)}</div>`:''}<div class="muted" style="font-size:12.5px">Asignada por ${esc(x.porNom||x.por||'la directora')} · ${fFH(x.ms)}${x.plazo?` · <b>plazo ${dmy(fromDate(x.plazo))}</b>`:''}</div>${x.adj?`<div style="margin-top:4px">${encAdj(x.adj)}</div>`:''}`; }
-function encAvances(x,u){ const e=encE(x,u); return (e.av||[]).map(a=>`<div class="em-paso${a.dev?' col-over':' ok'}" style="font-size:12.5px">${a.dev?'↩ <b>Devuelto:</b> ':a.fin?'✓ <b>Terminado:</b> ':'💬 '}${esc(a.txt||'')} <span class="muted">${esc(a.por||'')} · ${fFH(a.ms)}</span></div>`).join(''); }
+const encVfLinks = ids => (ids||[]).map((id,i)=>`<a class="btn small" href="${blobUrl(id)}" target="_blank" rel="noopener" style="margin:2px 4px 0 0">📎 ${/\.pdf$/i.test(id)?'PDF':'Foto'} ${i+1}</a>`).join('');
+function encAvances(x,u){ const e=encE(x,u); return (e.av||[]).map(a=>`<div class="em-paso${a.dev?' col-over':' ok'}" style="font-size:12.5px;flex-wrap:wrap">${a.dev?'↩ <b>Devuelto:</b> ':a.fin?'✓ <b>Terminado:</b> ':'💬 '}${esc(a.txt||'')} <span class="muted">${esc(a.por||'')} · ${fFH(a.ms)}</span>${(a.adj||[]).length?`<div style="flex-basis:100%">${encVfLinks(a.adj)}</div>`:''}</div>`).join(''); }
 function encFilaDir(x,u){ const e=encE(x,u), [et,ec]=ENC_EST[e.estado]||ENC_EST.pendiente, a=S.enc.act, ab=a&&a.id===x.id&&a.u===u&&a.k==='dev', nom=(DIR_UNI.find(z=>z.k===u)||{}).n||u;
   return `<div class="enc-fu"><div><b>${esc(nom)}</b> <span class="tag ${ec}">${et}</span>${encVenc(x,u)?'<span class="tag t-bad">Vencida</span>':encPorVencer(x,u)?'<span class="tag t-warn">Por vencer</span>':''}${(x.resp||{})[u]?` <span class="muted" style="font-size:12px">${esc(x.resp[u])}</span>`:''}</div>${encAvances(x,u)}
     ${e.estado==='lista'&&verDir()?(ab?`<div class="em-paso"><input type="text" id="en-txt" placeholder="¿Qué falta?" value="${esc(a.txt||'')}" style="flex:1"><button class="btn small primary" data-dir="dev-ok" data-id="${x.id}" data-u="${esc(u)}">Devolver</button><button class="btn small" data-dir="ax">Cancelar</button></div>`:`<div class="em-paso"><button class="btn small primary" data-dir="conforme" data-id="${x.id}" data-u="${esc(u)}">✓ Conforme</button><button class="btn small" data-dir="dev" data-id="${x.id}" data-u="${esc(u)}">Devolver</button></div>`):''}</div>`; }
@@ -5382,7 +5383,10 @@ function encCardDir(x){ const tot=(x.unidades||[]).length, ok=(x.unidades||[]).f
 function encCardUni(x){ const U=encUniDe(x);
   return `<div class="em-caso ${U.every(u=>!encAbierta(x,u))?'cerrado':U.some(u=>encVenc(x,u))?'':'gestion'}"><div class="em-ci">${encCab(x)}</div><div class="em-cacc">${U.map(u=>{ const e=encE(x,u), [et,ec]=ENC_EST[e.estado]||ENC_EST.pendiente, a=S.enc.act, ab=a&&a.id===x.id&&a.u===u&&['av','fin'].includes(a.k), nom=(DIR_UNI.find(z=>z.k===u)||{}).n||u;
     return `<div class="enc-fu"><div><b>${esc(nom)}</b> <span class="tag ${ec}">${et}</span>${encVenc(x,u)?'<span class="tag t-bad">Vencida</span>':encPorVencer(x,u)?'<span class="tag t-warn">Por vencer</span>':''}</div>${encAvances(x,u)}
-      ${e.estado==='ok'||e.estado==='lista'?'':ab?`<div class="em-paso"><input type="text" id="en-txt" placeholder="${a.k==='fin'?'Qué se hizo (resultado)':'Avance'}" value="${esc(a.txt||'')}" style="flex:1"><button class="btn small primary" data-dir="${a.k}-ok" data-id="${x.id}" data-u="${esc(u)}">${a.k==='fin'?'Marcar terminado':'Guardar avance'}</button><button class="btn small" data-dir="ax">Cancelar</button></div>`
+      ${e.estado==='ok'||e.estado==='lista'?'':ab?`<div class="em-paso" style="flex-wrap:wrap"><input type="text" id="en-txt" placeholder="${a.k==='fin'?'Qué se hizo (resultado)':'Avance'}" value="${esc(a.txt||'')}" style="flex:1 1 220px">
+          ${S.assets?`<label class="foto-btn" style="padding:6px 10px;font-size:13px" aria-disabled="${!!S.enc.vup}"><input type="file" accept="image/*,application/pdf" id="en-vf" multiple>${S.enc.vup?'Subiendo…':'📎 Adjuntar verificador (opcional)'}</label>`:''}
+          <button class="btn small primary" data-dir="${a.k}-ok" data-id="${x.id}" data-u="${esc(u)}">${a.k==='fin'?'Marcar terminado':'Guardar avance'}</button><button class="btn small" data-dir="ax">Cancelar</button>
+          ${(a.adj||[]).length?`<div style="flex-basis:100%;font-size:12.5px">Verificadores: ${encVfLinks(a.adj)} <button class="xbtn" data-dir="vf-x">quitar</button></div>`:''}</div>`
         :`<div class="em-paso">${e.estado==='pendiente'?`<button class="btn small primary" data-dir="curso" data-id="${x.id}" data-u="${esc(u)}">Comenzar</button>`:''}<button class="btn small" data-dir="av" data-id="${x.id}" data-u="${esc(u)}">💬 Informar avance</button><button class="btn small primary" data-dir="fin" data-id="${x.id}" data-u="${esc(u)}">✓ Terminado</button></div>`}</div>`; }).join('')}</div></div>`; }
 function encFiltrar(L, uniDe){ const v=S.enc.vista;
   return L.filter(x=>{ const U=uniDe(x); if(S.enc.uni && !U.includes(S.enc.uni)) return false; const UU=S.enc.uni?[S.enc.uni]:U;
@@ -5417,7 +5421,7 @@ function renderDir(){ const tab=$('#tab-dir'); if(tab) tab.hidden=!verDir(); con
     <div class="seg" style="margin:6px 0 10px;flex-wrap:wrap">${[['res','Resumen por unidad'],['enc',`📌 Tareas${nRev?` <span class="tab-badge">${nRev}</span>`:''}`],['cp','🛒 Compras y facturas'],['pj','📁 Proyectos']].map(([k,t])=>`<button data-dir="sec" data-v="${k}" aria-pressed="${sec===k}">${t}</button>`).join('')}</div>${body}`; }
 // ---- pestaña Encargos (unidades) ----
 function renderEnc(){ const tab=$('#tab-enc'); const root=$('#enc-root'); if(!root || !verEnc() || $('#view-enc').hidden) return; encSubscribe();
-  const ae=document.activeElement; if(ae && root.contains(ae) && /INPUT|TEXTAREA/.test(ae.tagName)) return;
+  const ae=document.activeElement; if(ae && root.contains(ae) && /INPUT|TEXTAREA/.test(ae.tagName) && ae.type!=='file') return;
   const M=encMios(), L=encFiltrar(M, encUniDe);
   root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">📌 Tareas de Dirección</h2><span class="muted">Tareas y requerimientos que la directora asignó a tu unidad. Informa el avance y márcalas terminadas; la directora los revisa.</span></div>
     <div class="an-kpis" style="margin:8px 0"><div><b>${M.filter(x=>encUniDe(x).some(u=>encE(x,u).estado==='pendiente')).length}</b><span>sin comenzar</span></div><div><b>${M.filter(x=>encUniDe(x).some(u=>['curso','devuelta'].includes(encE(x,u).estado))).length}</b><span>en curso</span></div><div><b class="${M.some(x=>encUniDe(x).some(u=>encVenc(x,u)))?'col-over':''}">${M.filter(x=>encUniDe(x).some(u=>encVenc(x,u))).length}</b><span>vencidas</span></div><div><b>${M.filter(x=>encUniDe(x).every(u=>encE(x,u).estado==='ok')).length}</b><span>cumplidas</span></div></div>
@@ -5427,6 +5431,9 @@ function renderEnc(){ const tab=$('#tab-enc'); const root=$('#enc-root'); if(!ro
 document.addEventListener('input', e=>{ const t=e.target; if(!t.closest || !t.closest('#dir-root,#enc-root')) return; const f=S.enc.f, a=S.enc.act;
   if(f){ const m={'en-tit':'titulo','en-det':'det'}; if(m[t.id]) f[m[t.id]]=t.value; if(t.dataset.enR) f.resp[t.dataset.enR]=t.value; }
   if(a && t.id==='en-txt') a.txt=t.value; });
+document.addEventListener('change', async e=>{ const t=e.target; if(t.id!=='en-vf' || !t.closest || !t.closest('#enc-root,#dir-root') || !S.enc.act || !S.assets) return; const A=S.enc.act, F=[...t.files]; if(!F.length) return;
+  S.enc.vup=true; try{ document.activeElement && document.activeElement.blur(); }catch(_){} renderEnc(); try{ for(const fl of F){ const pdf=/pdf/i.test(fl.type)||/\.pdf$/i.test(fl.name); if(pdf && fl.size>8e6){ toast(fl.name+' pesa más de 8 MB.', true); continue; } A.adj=[...(A.adj||[]), (await S.assets.upload(pdf?fl:await comprimirFoto(fl),{type:pdf?'application/pdf':'image/jpeg'})).id]; } toast('Verificador adjunto.'); }catch(err){ toast(fotoErrTxt(err), true); }
+  S.enc.vup=false; try{ document.activeElement && document.activeElement.blur(); }catch(_){} renderEnc(); renderDir(); });
 document.addEventListener('change', async e=>{ const t=e.target; if(!t.closest || !t.closest('#dir-root,#enc-root')) return; const f=S.enc.f;
   if(t.id==='en-funi'){ S.enc.uni=t.value; return renderDir(); }
   if(f){ if(t.id==='en-tipo') f.tipo=t.value; if(t.id==='en-plazo') f.plazo=t.value; if(t.id==='en-prio') f.prio=t.value;
@@ -5449,13 +5456,15 @@ document.addEventListener('click', async e=>{ const b=e.target.closest && e.targ
     if(a==='ax') S.enc.act=null;
     if(['av','fin','dev'].includes(a) && x) S.enc.act={id:x.id, u, k:a, txt:''};
     if(a==='curso' && x){ b.disabled=true; await encSetU(x,u,{estado:'curso', inicioMs:now}, {ms:now, por:quien, txt:'Comenzó el trabajo'}); toast('Tarea en curso.'); }
-    if(a==='av-ok' && x){ const s=S.enc.act; if(!(s.txt||'').trim()) return toast('Escribe el avance.', true); b.disabled=true; await encSetU(x,u,{estado:encE(x,u).estado==='pendiente'||encE(x,u).estado==='devuelta'?'curso':encE(x,u).estado}, {ms:now, por:quien, txt:s.txt.trim()}); S.enc.act=null; toast('Avance informado.'); }
-    if(a==='fin-ok' && x){ const s=S.enc.act; if(!(s.txt||'').trim()) return toast('Cuenta brevemente qué se hizo.', true); b.disabled=true; await encSetU(x,u,{estado:'lista', listaMs:now}, {ms:now, por:quien, txt:s.txt.trim(), fin:true}); S.enc.act=null; toast('Marcada como terminada. La directora la revisará.'); }
+    if(a==='vf-x' && S.enc.act){ S.enc.act.adj=[]; }
+    if((a==='av-ok'||a==='fin-ok') && S.enc.vup) return toast('Espera que termine de subir el verificador.', true);
+    if(a==='av-ok' && x){ const s=S.enc.act; if(!(s.txt||'').trim()) return toast('Escribe el avance.', true); b.disabled=true; await encSetU(x,u,{estado:encE(x,u).estado==='pendiente'||encE(x,u).estado==='devuelta'?'curso':encE(x,u).estado}, {ms:now, por:quien, txt:s.txt.trim(), ...((s.adj||[]).length?{adj:s.adj}:{})}); S.enc.act=null; toast('Avance informado.'); }
+    if(a==='fin-ok' && x){ const s=S.enc.act; if(!(s.txt||'').trim()) return toast('Cuenta brevemente qué se hizo.', true); b.disabled=true; await encSetU(x,u,{estado:'lista', listaMs:now}, {ms:now, por:quien, txt:s.txt.trim(), fin:true, ...((s.adj||[]).length?{adj:s.adj}:{})}); S.enc.act=null; toast('Marcada como terminada. La directora la revisará.'); }
     if(a==='conforme' && x && verDir()){ b.disabled=true; await encSetU(x,u,{estado:'ok', okMs:now}, {ms:now, por:quien, txt:'Conforme', fin:true}); toast('Tarea cumplida.'); }
     if(a==='dev-ok' && x && verDir()){ const s=S.enc.act; if(!(s.txt||'').trim()) return toast('Indica qué falta.', true); b.disabled=true; await encSetU(x,u,{estado:'devuelta'}, {ms:now, por:quien, txt:s.txt.trim(), dev:true}); S.enc.act=null; toast('Tarea devuelta a la unidad.'); }
     if(a==='anular' && x && verDir()){ b.disabled=true; await S.db.doc('encargos/'+x.id).update({anulado:true, anulMs:now, anulPor:yo}); toast('Tarea anulada.'); }
     if(a==='xlsx'){ const rows=[['Fecha','Tipo','Título','Detalle','Prioridad','Plazo','Unidad','Responsable','Estado','Vencida','Avances','Terminada','Conforme','Asignó']];
-      S.enc.list.slice().reverse().forEach(x=>(x.unidades||[]).forEach(k=>{ const st=encE(x,k); rows.push([dmy(x.ms), x.tipo==='req'?'Requerimiento':'Tarea', x.titulo, x.det||'', x.prio==='alta'?'Alta':'Normal', x.plazo?dmy(fromDate(x.plazo)):'', (DIR_UNI.find(z=>z.k===k)||{}).n||k, (x.resp||{})[k]||'', x.anulado?'Anulado':ENC_EST[st.estado][0], encVenc(x,k)?'Sí':'', (st.av||[]).map(v=>dmy(v.ms)+': '+v.txt).join(' | '), st.listaMs?dmy(st.listaMs):'', st.okMs?dmy(st.okMs):'', x.porNom||x.por||'']); }));
+      S.enc.list.slice().reverse().forEach(x=>(x.unidades||[]).forEach(k=>{ const st=encE(x,k); rows.push([dmy(x.ms), x.tipo==='req'?'Requerimiento':'Tarea', x.titulo, x.det||'', x.prio==='alta'?'Alta':'Normal', x.plazo?dmy(fromDate(x.plazo)):'', (DIR_UNI.find(z=>z.k===k)||{}).n||k, (x.resp||{})[k]||'', x.anulado?'Anulado':ENC_EST[st.estado][0], encVenc(x,k)?'Sí':'', (st.av||[]).map(v=>dmy(v.ms)+': '+v.txt+((v.adj||[]).length?` [${v.adj.length} verificador(es): ${v.adj.map(blobUrl).join(' ')}]`:'')).join(' | '), st.listaMs?dmy(st.listaMs):'', st.okMs?dmy(st.okMs):'', x.porNom||x.por||'']); }));
       try{ await S.downloads.save({filename:`Tareas_Direccion_${toDateInput(now)}.xlsx`, data:new Blob([xlsxBytes([{name:'Tareas', rows, widths:[11,13,34,40,9,11,22,24,22,8,60,11,11,18]}])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
       return; }
   }catch(err){ fail(err); b.disabled=false; }
