@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.10"></script>
+<script src="rsv.js?v=3.11"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -629,6 +629,7 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .arch-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fdf0dc;color:#7a4300;border:1px solid #f3d3a3;font-size:14px}.arch-bar span{flex:1 1 300px}.arch-bar.info{background:#f3edf6;color:#3b2448;border-color:#e7e1ed}
 #mapa-wrap{position:relative}#mapa-canvas{height:68vh;min-height:380px;border-radius:12px;border:1px solid var(--line,#ddd);background:#eef0f2;z-index:0}.map-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:middle}
 .cp-card h2{font-size:17px}.cp-btn{border-color:#e0a800;background:#fffaf0}.cp-btn.cp-ocup{border-color:#c62828;background:#fdecea}.cp-banner{background:#fff8e1;border:1.5px solid #e0a800;font-size:14px}.cp-banner.cp-ocup{background:#fdecea;border-color:#c62828}.cp-banner .btn{margin-left:6px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gal-it{border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;font-size:11.5px;display:flex;flex-direction:column}.gal-it{position:relative}.gal-it.on{outline:3px solid #5b2c83}.gal-chk{position:absolute;top:6px;left:6px;background:#fff;border-radius:6px;padding:2px 4px;z-index:1;box-shadow:0 1px 3px rgb(0 0 0 / .3)}.gal-chk input{width:18px;height:18px}.gal-img{border:0;padding:0;background:none;cursor:pointer;display:block}.gal-selbar{display:flex;gap:8px;align-items:center;background:#f4eef8;border-radius:8px;padding:6px 10px;margin:0 0 6px}.gal-it img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}.gal-it span{padding:5px 7px;line-height:1.3}.gal-ov{position:fixed;inset:0;background:rgb(0 0 0 / .78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}.gal-dlg{background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:96vh;overflow:auto;padding:10px}.gal-dlg img{width:100%;max-height:70vh;object-fit:contain;background:#111;border-radius:8px}.gal-info{font-size:13.5px;margin:8px 2px}
 .push-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
 .pl-dins{margin-top:4px;padding:3px 6px;border-left:3px solid #1f7a4d;background:#eef8f1;border-radius:4px;max-width:320px}.pl-dins b{font-size:11px;color:#1f7a4d;display:block}.pl-ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#eef8f1;border-radius:4px;padding:1px 5px;margin-bottom:2px}
 .pl-deriv-btn{margin-top:4px;white-space:nowrap}
@@ -939,6 +940,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
     <h2 class="sec-h">Puntos fijos</h2>
     <p class="note" style="margin:-4px 0 12px">Solo tú ves esta pestaña. Arriba, lo que registran los inspectores; abajo, los puntos de cada cuadrante.</p>
     <div id="pf-cumpl" style="margin-bottom:18px"></div>
+    <div id="pf-galeria" style="margin-bottom:18px"></div>
     <div class="pf-vh"><h2 class="sec-h" style="font-size:18px;margin:0">Puntos por cuadrante</h2><div class="seg" id="pf-vista" role="group" aria-label="Qué visitas mostrar"><button data-pfv="turno" aria-pressed="true">Turno actual</button><button data-pfv="dia" aria-pressed="false">Todo el día</button></div></div>
     <div class="pf-grid" id="pf-grid"></div>
     <div id="pf-sincierre" style="margin-top:18px"></div>
@@ -1080,7 +1082,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.10'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.11'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -3160,7 +3162,7 @@ function consolidado(vis, mes, cierres, cruce){
   const fop = r => r.turno==='T3' && r.turnoFecha ? toDateInput(addDays(fromDate(r.turnoFecha),1)) : (r.turnoFecha || toDateInput(r.inicioMs));
   const visitas=[['Fecha','Turno','Móvil','Inspector','Copiloto','Sector','Dirección del punto','Llegada','Salida','Minutos en el punto','Novedad','Foto','Hora de la foto']];
   vis.forEach(r=>{ const g=r.gpsIni||null;
-    visitas.push([fop(r).split('-').reverse().join('-'), r.turnoNombre||r.turno||'', lbl(r.movil||''), r.inspector||'', r.copiloto||'', r.cuadrante||'', r.punto||'', fmtHora(r.inicioMs), r.finMs?fmtHora(r.finMs):'sin cierre', r.finMs?Math.round((r.finMs-r.inicioMs)/60000):'', r.obs||'', (r.fotos&&r.fotos.length)?'Sí':'No', r.fotoMs?fmtHora(r.fotoMs):'']); });
+    visitas.push([fop(r).split('-').reverse().join('-'), r.turnoNombre||r.turno||'', lbl(r.movil||''), r.inspector||'', r.copiloto||'', r.cuadrante||'', r.punto||'', fmtHora(r.inicioMs), r.finMs?fmtHora(r.finMs):'sin cierre', r.finMs?Math.round((r.finMs-r.inicioMs)/60000):'', r.obs||'', (r.fotos&&r.fotos.length)?blobUrl(r.fotos[0]):'No', r.fotoMs?fmtHora(r.fotoMs):'']); });
   const P={};
   vis.forEach(r=>{ const k=r.inspector||'(sin inspector)'; const p=P[k]=P[k]||{n:0,pts:new Set(),min:0,cer:0,nov:0,gps:0,turnos:new Set(),fotos:0};
     p.n++; p.pts.add(r.puntoId); p.turnos.add(fop(r)+r.turno); if(r.finMs){ p.cer++; p.min+=(r.finMs-r.inicioMs)/60000; } if(r.obs) p.nov++; if(r.gpsIni) p.gps++; if(r.fotos&&r.fotos.length) p.fotos++; });
@@ -4603,7 +4605,8 @@ async function anBajarPf(b){ b.disabled=true; const tx=b.textContent, mes=S.anPf
   b.textContent=tx; b.disabled=false; }
 document.addEventListener('change', e=>{ if(e.target.id==='an-pfmes' && e.target.value) S.anPfMes=e.target.value; });
 document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-anbajar]'); if(!b) return; const k=b.dataset.anbajar; if(k==='tras') anBajarTras(b); else if(k==='extras') anBajarExtras(b); else if(k==='pf') anBajarPf(b); else anBajarPlanilla(b); });
-function renderAn(){
+function renderAn(){ renderAn0(); try{ if(S.gal && S.gal.ver==null) galRender(); }catch(_){} }
+function renderAn0(){
   const tab=$('#tab-analisis'); if(tab) tab.hidden=!verAn();
   const root=$('#an-root'); if(!root || !verAn() || $('#view-analisis').hidden) return;
   anSubscribe(); if(!S.an.cargado && !S.an.cargando){ anCargar(); }
@@ -4611,7 +4614,7 @@ function renderAn(){
   const base=anBase(), L=anFiltradas(), F=S.an.f, sel=S.an.sel, tags=[...new Set(Object.values(S.an.notas).flatMap(n=>n.tags||[]))].sort();
   const selOpt=(k,t)=>{ const o=anOpts(k,base); return `<select data-anf="${k}"><option value="">${t}: todos</option>${o.map(v=>`<option ${F[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`; };
   const nSel=sel.size, todosSel=L.length&&L.every(r=>sel.has(r.k));
-  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button><button class="btn" data-anbajar="tras" title="Todos los traslados de personal interno">⬇ Traslados</button><span style="display:inline-flex;gap:4px;align-items:center"><input type="month" id="an-pfmes" value="${esc(S.anPfMes||mesKey(new Date()))}" style="width:auto"><button class="btn" data-anbajar="pf" title="Visitas, cierres de turno, por inspector, por cuadrante y por punto del mes elegido">⬇ Puntos fijos del mes</button></span></div>
+  root.innerHTML=`<div class="ins-head"><h2 class="sec-h" style="margin:0">Mesón de análisis</h2><span class="muted">Bandeja de requerimientos para trabajar: seleccionar, anotar, ordenar en carpetas y exportar. No modifica los requerimientos.</span><span class="spacer"></span><button class="btn" data-anbajar="planilla" title="Todos los registros de la planilla central y de la calle hasta hoy">⬇ Planilla central completa</button><button class="btn" data-anbajar="extras" title="Todos los operativos y puntos extra registrados">⬇ Operativos / puntos extra</button><button class="btn" data-anbajar="tras" title="Todos los traslados de personal interno">⬇ Traslados</button><span style="display:inline-flex;gap:4px;align-items:center"><input type="month" id="an-pfmes" value="${esc(S.anPfMes||mesKey(new Date()))}" style="width:auto"><button class="btn" data-anbajar="pf" title="Visitas, cierres de turno, por inspector, por cuadrante y por punto del mes elegido">⬇ Puntos fijos del mes</button></span></div><div id="an-galeria" style="margin:8px 0"></div>
     <div class="an-carps"><button class="anc-ch ${!C?'on':''}" data-an="carp" data-id="">📥 Bandeja del período</button>${S.an.carpetas.map(c=>`<button class="anc-ch ${C&&C.id===c.id?'on':''}" data-an="carp" data-id="${c.id}">📁 ${esc(c.nombre)} <b>${(c.items||[]).length}</b></button>`).join('')}
       <span class="an-nueva"><input type="text" id="an-nueva" placeholder="Nueva carpeta" value="${esc(S.an.nueva)}"><button class="btn small" data-an="crear">Crear${nSel?` con ${nSel} seleccionado${nSel>1?'s':''}`:''}</button></span></div>
     ${C?`<div class="insp-card an-cbox"><div class="it-dh"><b>📁 ${esc(C.nombre)}</b><span class="muted" style="font-size:12px">${(C.items||[]).length} requerimientos · creada ${dmy(C.creadoMs)}${C.por?' · '+esc(C.por):''}</span></div>
@@ -7145,12 +7148,57 @@ async function borrarPrueba(){
   }catch(err){ fail(err, 'No se pudieron borrar todos los datos de prueba.'); }
   S.reqBorrar=0; renderPuntos();
 }
+/* ---------- Galería de fotos de puntos fijos (Puntos fijos y Mesón de análisis) ---------- */
+S.gal={open:{}, sel:new Set(), mes:mesKey(new Date()), L:null, cargando:false, f:{dia:'', cuad:'', insp:'', movil:'', punto:'', ext:true}, n:60, ver:null, zip:''};
+async function galCargar(){ S.gal.cargando=true; S.gal.L=null; galRender();
+  try{ const [y,m]=S.gal.mes.split('-').map(Number), V=await leerVisitas(mesIni(y,m-1), mesIni(y,m));
+    S.gal.L=V.filter(r=>(r.fotos||[]).length).flatMap(r=>(r.fotos||[]).map((id,i)=>({id, r, i}))).sort((a,b)=>(b.r.fotoMs||b.r.inicioMs)-(a.r.fotoMs||a.r.inicioMs)); }
+  catch(err){ S.gal.L=[]; toast('No se pudieron cargar las fotos.', true); }
+  S.gal.cargando=false; S.gal.n=60; galRender(); }
+function galFiltradas(){ const f=S.gal.f; return (S.gal.L||[]).filter(({r})=>(f.ext||!r.extra) && (!f.dia||(r.turnoFecha||toDateInput(r.inicioMs))===f.dia) && (!f.cuad||r.cuadrante===f.cuad) && (!f.insp||r.inspector===f.insp||r.copiloto===f.insp) && (!f.movil||lbl(r.movil||'')===f.movil) && (!f.punto||r.punto===f.punto)); }
+function galHtml(){ const L=S.gal.L||[], F=galFiltradas(), f=S.gal.f, U=k=>[...new Set(L.map(x=>k(x.r)).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'es',{numeric:true}));
+  const sel=(k,lab,vals,fmt)=>`<select data-galf="${k}"><option value="">${lab}</option>${vals.map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(fmt?fmt(v):v)}</option>`).join('')}</select>`;
+  const v=S.gal.ver!=null?F[S.gal.ver]:null;
+  return `<div class="ins-head"><h2 class="sec-h" style="margin:0">📷 Fotos de puntos fijos</h2><span class="muted">Las fotos se borran al archivar el mes (a comienzos del mes siguiente). Descárgalas antes si las necesitas.</span><span class="spacer"></span><input type="month" data-galmes value="${esc(S.gal.mes)}" style="width:auto"><button class="btn" data-gal="zip" ${F.length?'':'disabled'}>${S.gal.zip||`⬇ Descargar ${F.length} foto${F.length===1?'':'s'} (zip)`}</button></div>
+    ${S.gal.cargando?'<p class="note">Cargando fotos…</p>':`<div class="oi-fbar" style="margin:6px 0">${sel('dia','Todos los días',U(r=>r.turnoFecha||toDateInput(r.inicioMs)),d=>dmy(fromDate(d)))}${sel('cuad','Todos los sectores',U(r=>r.cuadrante))}${sel('insp','Todos los inspectores',U(r=>r.inspector))}${sel('movil','Todos los móviles',U(r=>lbl(r.movil||'')))}${sel('punto','Todos los puntos',U(r=>r.punto))}<label class="radio"><input type="checkbox" data-galext ${f.ext?'checked':''}> Incluir operativos / extra</label></div>
+    <p class="note" style="margin:0 0 6px"><b>${F.length}</b> foto${F.length===1?'':'s'}${F.length!==L.length?` de ${L.length}`:''} en ${MESES[+S.gal.mes.slice(5)-1]} ${S.gal.mes.slice(0,4)}</p>
+    ${S.gal.sel.size?`<div class="gal-selbar">✓ <b>${S.gal.sel.size}</b> seleccionada${S.gal.sel.size>1?'s':''} <button class="btn small primary" data-gal="zipsel">⬇ Descargar seleccionadas</button><button class="btn small" data-gal="selx">Quitar selección</button></div>`:'<p class="note" style="margin:0 0 6px">Marca las casillas de las fotos que necesites para un informe y descárgalas juntas.</p>'}
+    <div class="gal-grid">${F.slice(0,S.gal.n).map((x,i)=>`<div class="gal-it${S.gal.sel.has(x.id)?' on':''}"><label class="gal-chk" title="Seleccionar"><input type="checkbox" data-galsel="${esc(x.id)}" ${S.gal.sel.has(x.id)?'checked':''}></label><button class="gal-img" data-gal="ver" data-i="${i}"><img src="${blobUrl(x.id)}" alt="" loading="lazy"></button><span><b>${esc(x.r.punto||'')}</b><br>${dmy(fromDate(x.r.turnoFecha)||x.r.inicioMs)} ${fmtHora(x.r.fotoMs||x.r.inicioMs)} · ${esc(lbl(x.r.movil||''))}<br>${esc(x.r.inspector||'')}</span></div>`).join('')||'<p class="note">No hay fotos con estos filtros.</p>'}</div>
+    ${F.length>S.gal.n?`<div class="req-acts"><button class="btn" data-gal="mas">Ver más (${F.length-S.gal.n} restantes)</button></div>`:''}`}
+    ${v?`<div class="gal-ov" data-gal="cerrar"><div class="gal-dlg" onclick="event.stopPropagation()"><img src="${blobUrl(v.id)}" alt=""><div class="gal-info"><b>${esc(v.r.punto||'')}</b>${v.r.extra?' <span class="tag t-soft">'+esc(v.r.tipoExtra||'Extra')+'</span>':''}<br>${esc(v.r.cuadrante||'')} · ${dmy(fromDate(v.r.turnoFecha)||v.r.inicioMs)} · ${esc(v.r.turnoNombre||v.r.turno||'')}<br>Llegada ${fmtHora(v.r.inicioMs)}${v.r.finMs?' · salida '+fmtHora(v.r.finMs):''}${v.r.fotoMs?' · foto '+fmtHora(v.r.fotoMs):''}<br>🚓 ${esc(lbl(v.r.movil||''))} · ${esc(duo(v.r.inspector||'',v.r.copiloto||''))}${v.r.obs?'<br>📝 '+esc(v.r.obs):''}</div>
+      <div class="req-acts"><button class="btn" data-gal="prev" ${S.gal.ver>0?'':'disabled'}>◀ Anterior</button><button class="btn" data-gal="una">⬇ Descargar esta foto</button><button class="btn" data-gal="seluna">${S.gal.sel.has(v.id)?'✓ Seleccionada':'＋ Seleccionar'}</button><button class="btn" data-gal="next" ${S.gal.ver<F.length-1?'':'disabled'}>Siguiente ▶</button><button class="btn primary" data-gal="cerrar">Cerrar</button></div></div></div>`:''}`; }
+const galLim = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'_').slice(0,40);
+const galNombre = x => `${x.r.turnoFecha||toDateInput(x.r.inicioMs)}_${fmtHora(x.r.fotoMs||x.r.inicioMs).replace(':','')}_${galLim(lbl(x.r.movil||''))}_${galLim(x.r.punto)}_${x.i+1}.jpg`;
+function galRender(){ ['pf-galeria','an-galeria'].forEach(k=>{ const box=document.getElementById(k); if(!box) return; const ab=S.gal.open[k];
+  box.innerHTML = ab ? `<div class="panel">${galHtml()}<div class="req-acts"><button class="btn small" data-gal="toggle" data-k="${k}">Ocultar galería</button></div></div>` : `<button class="btn" data-gal="toggle" data-k="${k}">📷 Ver fotos de puntos fijos del mes</button>`; }); }
+document.addEventListener('change', e=>{ const t=e.target; if(t.dataset.galsel){ t.checked?S.gal.sel.add(t.dataset.galsel):S.gal.sel.delete(t.dataset.galsel); return galRender(); } if(t.dataset.galmes!=null && t.value){ S.gal.mes=t.value; S.gal.f={...S.gal.f, dia:'', punto:''}; return galCargar(); }
+  if(t.dataset.galf){ S.gal.f[t.dataset.galf]=t.value; S.gal.n=60; galRender(); } if(t.dataset.galext!=null){ S.gal.f.ext=t.checked; galRender(); } });
+document.addEventListener('keydown', e=>{ if(S.gal.ver==null) return; const F=galFiltradas(); if(e.key==='Escape'){ S.gal.ver=null; galRender(); } if(e.key==='ArrowRight' && S.gal.ver<F.length-1){ S.gal.ver++; galRender(); } if(e.key==='ArrowLeft' && S.gal.ver>0){ S.gal.ver--; galRender(); } });
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('[data-gal]'); if(!b) return; const a=b.dataset.gal;
+  if(a==='toggle'){ S.gal.open[b.dataset.k]=!S.gal.open[b.dataset.k]; if(S.gal.open[b.dataset.k] && S.gal.L==null && !S.gal.cargando) return galCargar(); return galRender(); }
+  if(a==='mas'){ S.gal.n+=60; return galRender(); }
+  if(a==='ver'){ S.gal.ver=+b.dataset.i; return galRender(); }
+  if(a==='cerrar'){ if(e.target!==b && b.classList.contains('gal-ov')) return; S.gal.ver=null; return galRender(); }
+  if(a==='prev'){ S.gal.ver--; return galRender(); } if(a==='next'){ S.gal.ver++; return galRender(); }
+  if(a==='selx'){ S.gal.sel.clear(); return galRender(); }
+  if(a==='seluna'){ const v=galFiltradas()[S.gal.ver]; if(v){ S.gal.sel.has(v.id)?S.gal.sel.delete(v.id):S.gal.sel.add(v.id); } return galRender(); }
+  if(a==='una'){ const v=galFiltradas()[S.gal.ver]; if(!v) return; try{ const r=await fetch(blobUrl(v.id)); const bl=await r.blob(); await S.downloads.save({filename:galNombre(v), data:bl}); toast('Foto descargada.'); }catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo descargar la foto.', true); } return; }
+  if(a==='zip'||a==='zipsel'){ const F=a==='zipsel'?(S.gal.L||[]).filter(x=>S.gal.sel.has(x.id)):galFiltradas(); if(!F.length) return; b.disabled=true;
+    try{ if(!window.JSZip) await cargarJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+      const z=new window.JSZip(); let ok=0, fallas=0;
+      for(let i=0;i<F.length;i++){ const x=F[i]; S.gal.zip=`Descargando ${i+1} de ${F.length}…`; galRender();
+        try{ const r=await fetch(blobUrl(x.id)); if(!r.ok) throw 0; const bl=await r.blob(); z.file(galNombre(x), bl); ok++; }catch(_){ fallas++; } }
+      S.gal.zip='Armando el zip…'; galRender();
+      const blob=await z.generateAsync({type:'blob'}); await S.downloads.save({filename:`Fotos_puntos_fijos_${S.gal.mes}${a==='zipsel'?'_seleccion':''}.zip`, data:blob});
+      toast(`Zip descargado: ${ok} fotos${fallas?` (${fallas} no se pudieron bajar)`:''}.`, !!fallas); }
+    catch(err){ if(!(err && (err.code==='cancelled'||err.code==='dismissed'))) toast('No se pudo armar el zip: '+((err&&err.message)||'error'), true); }
+    S.gal.zip=''; galRender(); } });
 function renderPuntos(){
   const verPF = S.isOwner || tieneRol('jefatura');
   $('#tab-puntos').hidden = !verPF;
   if(!verPF){ $('#view-puntos').hidden=true; return; }
   if(S.cum && S.cum.vis) renderCumpl();
-  try{ renderSinCierre(); }catch(_){}
+  try{ renderSinCierre(); }catch(_){} try{ if(S.gal.ver==null) galRender(); }catch(_){}
   if(!S.isOwner){ const g=$('#pf-grid'); if(g) g.innerHTML=''; document.querySelectorAll('#view-puntos .sec-h, #view-puntos > .note').forEach(e=>{ if(/cuadrante|Solo tú/i.test(e.textContent)) e.hidden=true; }); return; }
   const grid=$('#pf-grid'), ae=document.activeElement;
   if(ae && ae.closest && ae.closest('#pf-grid') && ae.tagName!=='BUTTON') return;
