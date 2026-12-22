@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="rsv.js?v=3.12"></script>
+<script src="rsv.js?v=3.13"></script>
 <style>*{box-sizing:border-box}html,body{margin:0}</style>
 </head>
 <body>
@@ -577,7 +577,7 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .cat-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.cat-bar .dep-vis button{padding:6px 12px}
 .cat-f{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}.cat-f.reinstalado{border-left:4px solid var(--danger)}.cat-f.activo{border-left:4px solid var(--warn)}.cat-f.retirado{border-left:4px solid var(--street)}
 .cat-h{width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:none;border:0;padding:9px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}.cat-dir{flex:1;min-width:180px}
-.cat-b{padding:0 12px 10px 36px}.cat-mv{font-size:12.5px;padding:2px 4px;margin-left:6px}
+.cat-b{padding:0 12px 10px 36px}.cat-mv{font-size:12.5px;padding:2px 4px;margin-left:6px;width:auto!important;max-width:240px}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;margin:2px 4px 0 0}.pill.estr{background:#efe9f3;color:#6b4078}.pill.pers{background:var(--warn-bg);color:var(--warn)}.pill.reinc{background:var(--danger-bg);color:var(--danger)}
 .op-chip{font-size:12px;color:#2f7fbf;font-weight:600;margin-top:3px}
 .dep-vis{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}.dep-vis button{border:0;background:#fff;padding:8px 14px;font-weight:700;color:var(--muted);cursor:pointer}.dep-vis button.on{background:#2f7fbf;color:#fff}
@@ -631,6 +631,24 @@ tr.an-det td{background:#faf8fb}.an-ficha{display:grid;grid-template-columns:min
 .cp-card h2{font-size:17px}.cp-btn{border-color:#e0a800;background:#fffaf0}.cp-btn.cp-ocup{border-color:#c62828;background:#fdecea}.cp-banner{background:#fff8e1;border:1.5px solid #e0a800;font-size:14px}.cp-banner.cp-ocup{background:#fdecea;border-color:#c62828}.cp-banner .btn{margin-left:6px}
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gal-it{border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;font-size:11.5px;display:flex;flex-direction:column}.gal-it{position:relative}.gal-it.on{outline:3px solid #5b2c83}.gal-chk{position:absolute;top:6px;left:6px;background:#fff;border-radius:6px;padding:2px 4px;z-index:1;box-shadow:0 1px 3px rgb(0 0 0 / .3)}.gal-chk input{width:18px;height:18px}.gal-img{border:0;padding:0;background:none;cursor:pointer;display:block}.gal-selbar{display:flex;gap:8px;align-items:center;background:#f4eef8;border-radius:8px;padding:6px 10px;margin:0 0 6px}.gal-it img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}.gal-it span{padding:5px 7px;line-height:1.3}.gal-ov{position:fixed;inset:0;background:rgb(0 0 0 / .78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}.gal-dlg{background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:96vh;overflow:auto;padding:10px}.gal-dlg img{width:100%;max-height:70vh;object-fit:contain;background:#111;border-radius:8px}.gal-info{font-size:13.5px;margin:8px 2px}
 .dm-tipos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dm-tipos button{border:1px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.dm-tipos button.on{background:#2e7d32;color:#fff;border-color:#2e7d32}.dm-tipos b{margin-left:4px}
+.ruco-box label.radio,.rf label.radio,#ep-map-ctrl label.radio{display:flex;flex-direction:row;align-items:center;gap:6px}
+.ep-vis{display:flex;flex-wrap:wrap}.ep-asig{font-size:12px;color:#1d4ed8;margin-top:3px}.ep-asig.ok{color:#1f7a3f;font-weight:600}.ep-asig-sel{font-size:12.5px;padding:2px 4px;margin-top:3px;max-width:170px}
+.rc-nuevo{background:#fff8e6;border:1px solid #f0d58a;border-radius:8px;padding:8px 10px;margin:6px 0}.rc-ci{margin:4px 0 6px}.rc-ch{font-size:13px;font-weight:600;color:#444}.ep-vis button{white-space:nowrap}
+.ct-f .ct-h{display:flex;align-items:center;gap:4px;padding-left:8px}.ct-f .ct-h .cat-h{flex:1}.ct-chk{width:18px;height:18px;flex:none}
+.ct-th{width:42px;height:42px;border-radius:7px;object-fit:cover;flex:none;background:#f1f1f1}.ct-ico{display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.cat-dir small{display:block;color:var(--muted);font-size:12.5px}
+.sem-dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.ct-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef4fd;border:1px solid #c6d8f3;border-radius:10px;padding:8px 10px;margin:6px 0 8px;position:sticky;top:0;z-index:5}.ct-selbar input[type=text]{width:200px}
+.ct-acts{align-items:center}.ct-up{position:relative;overflow:hidden}.ct-up input{position:absolute;width:1px;height:1px;opacity:0}
+.rf .rf-sec{border-top:1px solid var(--line);padding:8px 0}.rf h4{margin:0 0 6px;font-size:14.5px}.rf-per{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
+.sem-sel{display:flex;gap:8px;flex-wrap:wrap}.sem-sel button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;min-width:150px}.sem-sel button b{display:flex;gap:6px;align-items:center}.sem-sel button small{color:var(--muted)}.sem-sel button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.tar-c{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}.tar-c.hecha{opacity:.85}.tar-r{margin-top:4px}.tar-rev{border-color:#f0b4b4;background:#fff7f7}.tar-c.mis{display:flex;flex-direction:column;gap:8px}.tar-c.mis label{display:flex;flex-direction:column;gap:3px}
+.rt-l{counter-reset:rt}.rt-f{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:5px 0;background:#fff}.rt-n{font-family:var(--f-display);font-size:20px;min-width:26px;text-align:center;color:#1d4ed8}.rt-d{flex:1;min-width:0}.rt-d small{display:block;color:var(--muted)}.rt-b{display:flex;gap:2px}
+.ep-map-wrap{height:520px;border:1px solid var(--line);border-radius:10px;overflow:hidden}#ep-map-canvas{height:100%;width:100%}
+.ep-ico{font-size:20px;line-height:26px;text-align:center;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)}.ep-ico.sel{outline:3px solid #1d4ed8}
+.ep-rn{background:#1d4ed8;color:#fff;border-radius:50%;font-size:11px;font-weight:700;line-height:20px;text-align:center}
+.ep-ley{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}.ep-ley span{display:inline-flex;align-items:center;gap:4px}
+.rt-pdf .rt-res{font-size:12px;margin:0 0 8px}.rt-t{table-layout:fixed}.rt-t td{vertical-align:top}.rt-t .rt-nn{font-size:18px;font-weight:bold;text-align:center}.rt-t .rt-ft img{width:120px;height:90px;object-fit:cover}.rt-pie{font-size:10px;text-align:right;margin-top:8px}
 .push-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
 .pl-dins{margin-top:4px;padding:3px 6px;border-left:3px solid #1f7a4d;background:#eef8f1;border-radius:4px;max-width:320px}.pl-dins b{font-size:11px;color:#1f7a4d;display:block}.pl-ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#1f7a4d;background:#eef8f1;border-radius:4px;padding:1px 5px;margin-bottom:2px}
 .pl-deriv-btn{margin-top:4px;white-space:nowrap}
@@ -1085,7 +1103,7 @@ tfoot td.tu-c{cursor:default}tfoot td.tu-c:hover{box-shadow:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
-try{ if(window.RSV_APP) window.RSV_APP.version='3.12'; }catch(_){}
+try{ if(window.RSV_APP) window.RSV_APP.version='3.13'; }catch(_){}
 const $ = s => document.querySelector(s);
 const S = {
   db:null, downloads:null, canWrite:true, isOwner:false, centralistas:[], central:null, guardAsis:{}, guardias:[], equipos:[], roster:{movil:'',insp:'',turno:''}, modoInsp:(location.hash==='#inspector' || (()=>{ try{ return localStorage.getItem('cm-modo')==='insp'; }catch(_){ return false; } })()), pfReg:[], pfCierre:[], inspCierreObs:{}, assets:null, inspUp:{}, inspMovil:'', inspCuad:'', inspObs:{}, puntos:[], pfEdit:null, pfConfirm:null, pfDraft:{}, kmMap:{}, mant:[], fallas:[], docs:{}, plan:{}, flotaEdit:null, confirmM:null,
@@ -1367,9 +1385,10 @@ function rucoHtml(v, ctx){ v=rucoVal(v); ctx=ctx||{};
     ${elegido&&elegido.estado==='retirado'?`<span class="note ruco-warn">${esc(elegido.codigo)} figura retirado desde el ${fFH(elegido.retiroMs)}: quedará como <b>reinstalado</b>.</span>`:''}
     <label>¿Cuántas estructuras?<div class="ruco-num"><button type="button" data-ruco-k="estr" data-ruco-v="-1">−</button><b>${v.estr}</b><button type="button" data-ruco-k="estr" data-ruco-v="1">＋</button></div></label>
     ${seg('pers','¿Hay personas presentes?')}</div>`; }
-const RUCO_EST={activo:'Activo', retirado:'Retirado', reinstalado:'Reinstalado', unido:'Unido a otro'};
+const RUCO_EST={nuevo:'Por catastrar', activo:'Activo', retirado:'Retirado', reinstalado:'Reinstalado', unido:'Asociado a otro'};
 S.rucos=[]; S.rucosOk=false;
-const rucosVivos = () => S.rucos.filter(r=>r.estado!=='unido').sort((a,b)=>a.num-b.num);
+const rucosVivos = () => S.rucos.filter(r=>r.estado!=='unido').sort((a,b)=>(a.estado==='nuevo')-(b.estado==='nuevo') || (a.num||a.nnum||0)-(b.num||b.nnum||0));
+const rucoRetiroUpd = (x, ms, extra) => ({estado:'retirado', retiroMs:ms, retiros:(x.retiros||0)+1, retirosLog:[...(x.retirosLog||(x.retiroMs?[x.retiroMs]:[])), ms], ...(extra||{})});
 const rucoFaltaElegir = v => rucosVivos().length && !(v&&(v.rucoId||v.nuevo));
 const rucoIdDe = r => r && r.ruco ? (r.ruco.rucoId || ((S.rucos.find(x=>x.id==='r_'+r.id)||{}).id) || '') : '';
 const rucoDe = r => { let id=rucoIdDe(r), x=S.rucos.find(y=>y.id===id), g=0; while(x && x.estado==='unido' && x.unidoA && g++<5) x=S.rucos.find(y=>y.id===x.unidoA); return x||null; };
@@ -1381,7 +1400,7 @@ async function rucoSync(){
   if(!S.rucosOk || !S.db || !S.canWrite || !(S.isOwner || (S.miDepto && S.miDepto.id==='esp')) || S.preview) return;
   const R=(S.reqs||[]).filter(r=>r.ruco && (r.subReq||r.tipo)===RUCO && r.unidad===DEPTOS[0].nombre && !r._pend);
   for(const r of R.sort((a,b)=>a.ms-b.ms)){ if(r.ruco.rucoId || S.rucos.some(x=>x.id==='r_'+r.id) || S.rucoBusy.has(r.id)) continue; S.rucoBusy.add(r.id);
-    const num=Math.max(0,...S.rucos.map(x=>x.num||0))+1, x={num, codigo:'R-'+p2(num), dir:r.dir||'', cuadrante:r.cuadrante||'', estr:r.ruco.estr||1, pers:r.ruco.pers||'', estado:'activo', creadoMs:Date.now(), primerReqMs:r.ms, origenReq:r.id};
+    const nnum=Math.max(0,...S.rucos.map(x=>x.nnum||0))+1, x={nnum, codigo:'N-'+p2(nnum), dir:r.dir||'', cuadrante:r.cuadrante||'', estr:r.ruco.estr||1, pers:r.ruco.pers||'', estado:'nuevo', creadoMs:Date.now(), primerReqMs:r.ms, origenReq:r.id, ...(r.fotos&&r.fotos.length?{foto:r.fotos[0]}:{}), ...(r.geo&&r.geo.lat!=null?{geo:r.geo}:{})};
     try{ await S.db.doc('rucos/r_'+r.id).set(x); S.rucos.push({id:'r_'+r.id, ...x}); await S.db.doc('reqs/'+r.id).update({ruco:{...r.ruco, rucoId:'r_'+r.id, nuevo:true}}); }catch(_){ } }
   for(const x of S.rucos.filter(y=>y.estado==='retirado' && y.retiroMs)){ const nuevo=R.find(r=>rucoDe(r)===x && r.ms>x.retiroMs);
     if(nuevo && !S.rucoBusy.has('ri'+x.id)){ S.rucoBusy.add('ri'+x.id); try{ await S.db.doc('rucos/'+x.id).update({estado:'reinstalado', reinstMs:nuevo.ms, reinstReq:nuevo.id}); }catch(_){ } S.rucoBusy.delete('ri'+x.id); } }
@@ -6185,8 +6204,10 @@ $('#insp-root').addEventListener('change', async e=>{
   }
   delete S.inspUp[id]; renderInsp();
 });
-$('#insp-root').addEventListener('input', e=>{ const f=S.reqForm, id=e.target.id; if(!f) return; if(id==='r-det') f.det=e.target.value; if(id==='r-dirl') f.dirLibre=e.target.value; if(id==='r-nom') f.nom=e.target.value; if(id==='r-tel') f.tel=e.target.value; });
-$('#insp-root').addEventListener('change', e=>{ const f=S.reqForm; if(!f) return; if(e.target.id==='r-tipo'){ f.tipoReq=e.target.value; f.subReq=''; document.activeElement?.blur?.(); renderInsp(); } if(e.target.id==='r-sub'){ f.subReq=e.target.value; document.activeElement?.blur?.(); renderInsp(); } });
+$('#insp-root').addEventListener('input', e=>{ const f=S.reqForm, id=e.target.id; if(!f) return; if(id==='r-pat') (f.cat=f.cat||{}).patente=e.target.value; if(id==='r-det') f.det=e.target.value; if(id==='r-dirl') f.dirLibre=e.target.value; if(id==='r-nom') f.nom=e.target.value; if(id==='r-tel') f.tel=e.target.value; });
+$('#insp-root').addEventListener('change', e=>{ const f=S.reqForm; if(!f) return; if(e.target.id==='r-tipo'){ f.tipoReq=e.target.value; f.subReq=''; document.activeElement?.blur?.(); renderInsp(); } if(e.target.id==='r-sub'){ f.subReq=e.target.value; document.activeElement?.blur?.(); renderInsp(); }
+  if(e.target.id==='r-ctipo' || e.target.id==='r-cest'){ (f.cat=f.cat||{})[e.target.id==='r-ctipo'?'tipo':'est']=e.target.value; document.activeElement?.blur?.(); renderInsp(); }
+  if(e.target.id==='r-sinpat'){ (f.cat=f.cat||{}).sinPatente=e.target.checked; document.activeElement?.blur?.(); renderInsp(); } });
 $('#insp-root').addEventListener('click', e=>{ const b=e.target.closest('[data-act="vif-toggle"]'); if(!b) return; S.vifInspAb=!S.vifInspAb; renderInsp(); });
 $('#insp-root').addEventListener('input', e=>{ if(e.target.id==='i-cierre-obs') S.inspCierreObs[e.target.dataset.k]=e.target.value; });
 $('#insp-root').addEventListener('input', e=>{ if(e.target.id && e.target.id.startsWith('i-obs-')) S.inspObs[e.target.id.slice(6)]=e.target.value; });
@@ -6228,19 +6249,25 @@ $('#insp-root').addEventListener('click', async e=>{
   if(a==='r-enviar'){ const f=S.reqForm; if(!f) return;
     if(!f.tipoReq) return toast('Elige el tipo de requerimiento.', true);
     if((PL_REQ[f.tipoReq]||[]).length && !f.subReq) return toast('Elige la sub-categoría.', true);
+    const cl=CT_REQ[f.subReq], c=f.cat||{};
+    if(cl){ if(cl==='veh' && !c.sinPatente && String(c.patente||'').replace(/[^a-z0-9]/gi,'').length<4) return toast('Escribe la patente o marca "No tiene patente".', true);
+      if(cl==='estr' && !c.tipo) return toast('Elige el tipo de estructura.', true);
+      if(!c.est) return toast('Elige el estado.', true);
+      if(!(f.fotos&&f.fotos.length)) return toast('Saca una foto '+(cl==='veh'?'del vehículo.':'de la estructura.'), true);
+      f.det=cl==='veh' ? `Patente ${c.sinPatente?'no visible':String(c.patente).trim().toUpperCase()} · ${c.est}` : `${c.tipo} · ${c.est}`; }
     if((f.det||'').trim().length<3) return toast('Escribe el detalle del requerimiento.', true);
     if(f.subReq===RUCO && rucoFaltaElegir(f.ruco)) return toast('Indica si es un ruco ya conocido o uno nuevo.', true);
     if(f.subReq===RUCO && !rucosVivos().length) f.ruco={...rucoVal(f.ruco), nuevo:true};
     const sinPF=String(f.regId).startsWith('sinpf_');
-    if(sinPF && (f.dirLibre||'').trim().length<4) return toast('Escribe la dirección o una referencia de dónde está.', true);
+    if((sinPF || (cl && !(S.pfReg.find(r=>r.id===f.regId)||{}).punto)) && (f.dirLibre||'').trim().length<4) return toast('Escribe la dirección o una referencia de dónde está.', true);
     if(f.subiendo) return toast('Espera que termine de subir la foto.', true);
     const reg=S.pfReg.find(r=>r.id===f.regId), m=S.moviles.find(x=>x.id===S.inspMovil), {a:as, s}=inspShiftInfo(m.id);
     const folio=nuevoFolio(m.numero), vec=f.origen==='vecinal';
     b.disabled=true;
     const rqId=nuevoId();
     try{ const res=await escribir('set', 'reqs/'+rqId, {folio, ms:Date.now(), origen:f.origen, tipo:f.subReq||f.tipoReq, tipoReq:f.tipoReq, subReq:f.subReq||'', llegadaMs:reg?reg.inicioMs:null, det:f.det.trim(), nom:vec?(f.nom||'').trim():'', tel:vec?(f.tel||'').trim():'',
-        dir:sinPF?(f.dirLibre||'').trim():(reg?reg.punto:''), puntoId:reg?reg.puntoId:'', regId:f.regId, cuadrante:reg?reg.cuadrante:(f.cuad||''), ...(sinPF?{sinPunto:true}:{}), ...(f.fotos&&f.fotos.length?{fotos:f.fotos}:{}), movilId:m.id, movil:String(m.numero),
-        insp:as?as.conductor:'', cop:as?as.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', estado:'nuevo', prueba:(reg?reg.cuadrante:f.cuad)===PF_PRUEBA, ...(f.subReq===RUCO?{ruco:rucoVal(f.ruco)}:{})});
+        dir:sinPF||(cl&&(f.dirLibre||'').trim())?(f.dirLibre||'').trim():(reg?reg.punto:''), puntoId:reg?reg.puntoId:'', regId:f.regId, cuadrante:reg?reg.cuadrante:(f.cuad||''), ...(sinPF?{sinPunto:true}:{}), ...(f.fotos&&f.fotos.length?{fotos:f.fotos}:{}), movilId:m.id, movil:String(m.numero),
+        insp:as?as.conductor:'', cop:as?as.copiloto||'':'', turno:s?s.turno:'', turnoFecha:s?s.fecha:'', estado:'nuevo', prueba:(reg?reg.cuadrante:f.cuad)===PF_PRUEBA, ...(f.subReq===RUCO?{ruco:rucoVal(f.ruco)}:{}), ...(cl?{cat:{clase:cl, patente:c.sinPatente?'':String(c.patente||'').trim().toUpperCase(), sinPatente:!!c.sinPatente, tipo:c.tipo||'', est:c.est}}:{})});
       S.reqForm=null; document.activeElement?.blur?.(); toast(res==='cola'?`Sin señal: el requerimiento ${folio} quedó guardado y se enviará solo.`:`Enviado a la central · folio ${folio}`); if(res!=='cola') geoLuego('reqs/'+rqId,'geo'); renderInsp(); }
     catch(err){ fail(err); b.disabled=false; }
     return; }
@@ -6381,23 +6408,30 @@ const origenTxt = r => r.origen==='oirs' ? `OIRS · folio ${r.folioOirs||''}${r.
 const origenCls = r => r.origen==='oirs' ? 't-violet' : r.origen==='central' ? 't-soft' : r.origen==='vecinal' ? 't-bad' : 't-blue';
 /* ---------- requerimientos de la calle (prueba) ---------- */
 const reqEst = r => r.estado==='cerrado' ? '<span class="tag t-ok">Cerrado</span>' : r.estado==='derivado' ? '<span class="tag t-warn">Derivado</span>' : r.devolMs ? '<span class="tag t-bad">Devuelto a la central</span>' : '<span class="tag t-bad">Sin derivar</span>';
+function ctInspHtml(f, cl, punto){ const c=f.cat||{}, op=(L,v)=>L.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('');
+  return `<div class="ruco-box"><b class="ruco-tit">${cl==='veh'?'🚗 Datos del vehículo':'🏚️ Datos de la estructura'} <small class="muted">(van directo al catastro de Espacios Públicos)</small></b>
+    ${cl==='veh'?`<label>Patente<input type="text" id="r-pat" value="${esc(c.patente||'')}" placeholder="Ej.: ABCD12" autocomplete="off" style="text-transform:uppercase" ${c.sinPatente?'disabled':''}></label><label class="radio"><input type="checkbox" id="r-sinpat" ${c.sinPatente?'checked':''}> No tiene patente / no se ve</label>`
+      :`<label>Tipo de estructura<select id="r-ctipo"><option value="">Elige…</option>${op(ESTR_TIPO,c.tipo)}</select></label>`}
+    <label>Estado ${cl==='veh'?'del vehículo':'de la estructura'}<select id="r-cest"><option value="">Elige…</option>${op(cl==='veh'?VEH_EST:ESTR_EST,c.est)}</select></label>
+    <label>Dirección donde está<input type="text" id="r-dirl" placeholder="${esc(punto?'Ej.: '+punto:'Ej.: Pasaje 3 frente al N° 1234')}" value="${esc(f.dirLibre||'')}"></label>${punto?`<span class="note">Si lo dejas en blanco queda la dirección del punto: ${esc(punto)}.</span>`:''}</div>`; }
 function reqInspHtml(reg){
   const env=S.reqs.filter(r=>r.regId===reg.id).sort((a,b)=>a.ms-b.ms);
   const lst=env.map(r=>`<span class="req-sent">${r.nro?`N° <b>${esc(r.nro)}</b>`:`Folio <b>${r.folio}</b>`} · ${esc(r.tipo)} · ${r._pend?'<span class="tag t-warn">Pendiente de envío</span>':reqEst(r)}${r.unidad?' · '+esc(r.unidad):''}</span>`).join('');
   const f=S.reqForm && S.reqForm.regId===reg.id ? S.reqForm : null;
   if(!f) return lst+(S.canWrite?`<button class="btn req-add" data-act="r-nuevo" data-id="${reg.id}" data-q="${esc(reg.cuad||reg.cuadrante||'')}">＋ ${reg.sinPunto?'Nuevo requerimiento sin punto fijo':'Requerimiento vecinal o interno'}</button>`:'');
-  const vec=f.origen==='vecinal';
+  const vec=f.origen==='vecinal', cl=CT_REQ[f.subReq], sinPF=String(f.regId).startsWith('sinpf_'), punto=(S.pfReg.find(r=>r.id===f.regId)||{}).punto||'';
   return lst+`<div class="req-form"><b>Nuevo requerimiento</b>
     <div class="req-seg"><button data-act="r-orig" data-o="vecinal" class="${vec?'on':''}">Vecinal</button><button data-act="r-orig" data-o="interna" class="${vec?'':'on'}">Interno</button></div>
     <label>Tipo de requerimiento<select id="r-tipo"><option value="">Elige…</option>${Object.keys(PL_REQ).map(t=>`<option ${t===f.tipoReq?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
     ${(PL_REQ[f.tipoReq]||[]).length?`<label>Sub-categoría<select id="r-sub"><option value="">Elige…</option>${PL_REQ[f.tipoReq].map(t=>`<option ${t===f.subReq?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:''}
     ${f.subReq===RUCO?rucoHtml(f.ruco,{cuad:f.cuad, dir:f.dirLibre||((S.pfReg.find(r=>r.id===f.regId)||{}).punto)||''}):''}
-    ${String(f.regId).startsWith('sinpf_')?`<label>Dirección o referencia<input type="text" id="r-dirl" placeholder="Ej.: Av. Ossa con Linares, frente al almacén" value="${esc(f.dirLibre||'')}"></label>`:''}
-    <label>Detalle<textarea id="r-det" rows="3" placeholder="Qué pasa y dónde exactamente">${esc(f.det||'')}</textarea></label>
-    ${vec?`<label>Nombre del vecino (opcional)<input type="text" id="r-nom" value="${esc(f.nom||'')}"></label>
+    ${cl?ctInspHtml(f,cl,punto):''}
+    ${sinPF&&!cl?`<label>Dirección o referencia<input type="text" id="r-dirl" placeholder="Ej.: Av. Ossa con Linares, frente al almacén" value="${esc(f.dirLibre||'')}"></label>`:''}
+    ${cl?'':`<label>Detalle<textarea id="r-det" rows="3" placeholder="Qué pasa y dónde exactamente">${esc(f.det||'')}</textarea></label>`}
+    ${vec&&!cl?`<label>Nombre del vecino (opcional)<input type="text" id="r-nom" value="${esc(f.nom||'')}"></label>
     <label>Teléfono del vecino (opcional)<input type="tel" id="r-tel" inputmode="tel" value="${esc(f.tel||'')}"></label>
     <span class="note">Los datos del vecino son solo para que la central o la unidad lo contacten.</span>`:''}
-    ${String(f.regId).startsWith('sinpf_')&&S.assets?`${fotosHtml(f.fotos)}<label class="foto-btn" aria-disabled="${!!f.subiendo}"><input type="file" accept="image/*" id="r-foto">${f.subiendo?'Subiendo foto…':f.fotos&&f.fotos.length?'✓ Foto agregada · cambiar':'📷 Subir foto (opcional)'}</label>`:''}
+    ${(sinPF||cl)&&S.assets?`${fotosHtml(f.fotos)}<label class="foto-btn${cl&&!(f.fotos&&f.fotos.length)?' foto-obl':''}" aria-disabled="${!!f.subiendo}"><input type="file" accept="image/*" id="r-foto">${f.subiendo?'Subiendo foto…':f.fotos&&f.fotos.length?'✓ Foto agregada · cambiar':cl?'📷 Foto del '+(cl==='veh'?'vehículo':'lugar')+' (obligatoria)':'📷 Subir foto (opcional)'}</label>`:''}
     <button class="btn primary" data-act="r-enviar">Enviar a la central</button>
     <button class="btn" data-act="r-cancelar">Cancelar</button></div>`;
 }
@@ -6446,7 +6480,7 @@ function renderReqs(){
     <div>${esc(r.det)}</div>${fotosHtml(r.fotos)}
     ${sugReq(r)&&S.reqSel[r.id]==null?`<div class="req-sug">Sugerido: <b>${esc(sugReq(r))}</b> (${devuelto(r)&&ultDevol(r).sug?'lo sugirió '+esc(ultDevol(r).unidad):'por la categoría '+esc(r.tipoReq)})</div>`:''}
     ${r.origen==='depto'&&r.dirSug?`<div class="req-sug">Dirección municipal que indicó el departamento: <b>${esc(r.dirSug)}</b></div>`:''}<div class="req-meta">📍 ${esc(r.dir||'—')}${r.sinPunto?' <span class="tag t-soft">sin punto fijo</span>':''} · ${quien(r)}${r.nom||r.tel?` · Vecino: ${esc(r.nom||'—')} ${esc(r.tel||'')}`:''}</div>
-    ${act?`<div class="req-acts"><select data-req="${r.id}">${(()=>{ const v=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); return `<option value="">Derivar a…</option><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}`; })()}</select>
+    ${act?`<div class="req-acts"><select data-req="${r.id}">${(()=>{ const v=S.reqSel[r.id]!=null?S.reqSel[r.id]:sugReq(r); return `<option value="">Derivar a…</option><optgroup label="RSV"><option value="${RSV_U}" ${v===RSV_U?'selected':''}>${RSV_U}</option></optgroup><optgroup label="Departamentos DSP">${DEPTOS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup><optgroup label="Programas DSP">${PROGRAMAS.map(d=>`<option value="${d.nombre}" ${v===d.nombre?'selected':''}>${d.nombre}</option>`).join('')}</optgroup>${SOLO_DSP?'':`<optgroup label="Otras unidades">${REQ_UNID.map(u=>`<option ${v===u?'selected':''}>${u}</option>`).join('')}</optgroup>`}`; })()}</select>
       ${r.origen==='depto'&&r.dirSug?`<button class="btn small primary" data-act="rq-dirsug" data-id="${r.id}">Derivar a ${esc(r.dirSug)}</button>`:''}<button class="btn small primary" data-act="rq-derivar" data-id="${r.id}">Derivar</button><button class="btn small" data-act="rq-rsv" data-id="${r.id}">Resuelto por RSV</button>${S.isOwner?`<button class="btn small" data-act="rq-pl" data-id="${r.id}">Abrir en planilla</button>`:''}</div>`:''}</div>`;
   box.innerHTML=`<div class="req-panel"><div class="pf-h"><h2>Requerimientos de la calle</h2>
  <span class="tt-n"><b>${nuevos.length}</b> sin derivar${nuevos.filter(devuelto).length?` (<b class="col-over">${nuevos.filter(devuelto).length}</b> devueltos)`:''} · <b>${der.length}</b> derivados · <b>${cer.length}</b> cerrados${cer.length?` · promedio ${fmtDur(prom)}`:''}</span></div>
@@ -6589,52 +6623,13 @@ function depGestHtml(r){
       ${pend.length?`<div class="dep-sub">Respuesta de la dirección</div>${(r.dirs||[]).map((x,i)=>x.respMs?'':`<div class="dep-row"><span class="tag t-violet">${esc(x.dir)}</span><span class="muted">hace ${dias(x.ms)}${x.dir===DM?(x.dimProcMs?' · en proceso en DIMAO':' · esperando a DIMAO (responde en su pestaña)'):''}</span>
         <input type="text" id="dr-${r.id}-${i}" placeholder="Qué respondió ${esc(x.dir)}" value="${esc(S.depResp[r.id+'-'+i]||'')}"><button class="btn small" data-act="dp-dresp" data-id="${r.id}" data-i="${i}">Registrar</button></div>`).join('')}`:''}
       <div class="dep-sub">Respuesta del departamento</div>
-      <textarea id="dn-${r.id}" rows="2" placeholder="Qué se hizo o qué se hará">${esc(S.depNota[r.id]||'')}</textarea>
+      ${r.epResp?`<div class="note">👤 Respuesta de ${esc(r.epResp.nom||'')} (${fFH(r.epResp.ms)}): ${esc(r.epResp.txt||'')}${r.epResp.foto?` · <a href="${blobUrl(r.epResp.foto)}" target="_blank" rel="noopener">foto</a>`:''}</div>`:''}<textarea id="dn-${r.id}" rows="2" placeholder="Qué se hizo o qué se hará">${esc(S.depNota[r.id]??(r.epResp?r.epResp.txt||'':''))}</textarea>
       <div class="req-acts">${r.deptoEstado!=='proceso'&&!pend.length?`<button class="btn small" data-act="dp-proc" data-id="${r.id}">En proceso</button>`:''}<button class="btn small primary" data-act="dp-res" data-id="${r.id}">Marcar resuelto</button></div>`
       : `<div class="dep-sub">Respuesta</div><p style="margin:0">${esc(r.deptoNota||'—')}</p>`}
       ${devolHtml(r)}
     </div></div>`;
 }
 S.catOpen=null; S.catEdit=null; S.catF={}; S.catQ='';
-function catHtml(){
-  const puede=opPuede(), C=rucosVivos(), now=Date.now(), d0=new Date(), mes0=new Date(d0.getFullYear(), d0.getMonth(), 1).getTime();
-  const RQ=(S.reqs||[]).filter(r=>(r.subReq||r.tipo)===RUCO && r.ruco);
-  const reqsDe=x=>RQ.filter(r=>rucoDe(r)===x).sort((a,b)=>a.ms-b.ms);
-  const mes=RQ.filter(r=>r.ms>=mes0), nuevos=mes.filter(r=>r.ruco.nuevo || (rucoDe(r)&&rucoDe(r).origenReq===r.id)).length, exist=mes.filter(r=>rucoDe(r) && !(r.ruco.nuevo || rucoDe(r).origenReq===r.id)).length;
-  const sinFicha=RQ.filter(r=>!rucoDe(r) && r.unidad===DEPTOS[0].nombre).length;
-  const n=k=>C.filter(x=>x.estado===k).length, G={};
-  C.filter(x=>!S.catQ || x.estado===S.catQ).forEach(x=>{ const q=x.cuadrante||'Sin cuadrante'; (G[q]=G[q]||[]).push(x); });
-  const otros=x=>C.filter(y=>y.id!==x.id);
-  const ficha=x=>{ const L=reqsDe(x), ab=S.catOpen===x.id, ed=S.catEdit===x.id, ult=L.slice(-1)[0], F=S.catF;
-    const tl=[...L.map(r=>[r.ms, `<b>${esc(String(r.folio||''))}</b> · ${esc(origenTxt(r))}${r.ruco.nuevo||x.origenReq===r.id?' · <span class="pill rcod">primer reporte</span>':''}${r.ruco.estr?` · ${r.ruco.estr} estr.`:''}${r.ruco.pers==='si'?' · personas presentes':''} · ${depEst(r)}
-        ${puede&&L.length>1||puede&&otros(x).length?`<select class="cat-mv" data-cat-mv="${r.id}"><option value="">Mover a otro ruco…</option>${otros(x).map(y=>`<option value="${y.id}">${esc(y.codigo)} · ${esc(y.dir||'')}</option>`).join('')}</select>`:''}`]),
-      ...(x.retiroMs?[[x.retiroMs, `<b>Retirado</b> en operativo${x.retiros>1?' (retiro n° '+x.retiros+')':''}`]]:[]), ...(x.reinstMs?[[x.reinstMs, '<b class="col-over">Reinstalado</b>']]:[])].sort((a,b)=>a[0]-b[0]);
-    return `<div class="cat-f ${x.estado}"><button class="cat-h" data-cat="open" data-id="${x.id}"><span class="dep-caret">${ab?'▾':'▸'}</span><b>${esc(x.codigo)}</b><span class="cat-dir">${esc(x.dir||'—')}</span><span class="tag ${x.estado==='activo'?'t-warn':x.estado==='retirado'?'t-ok':'t-bad'}">${RUCO_EST[x.estado]||x.estado}</span>
-        <span class="muted">${x.estr||1} estr. · ${L.length} req. · último ${ult?fFH(ult.ms):'—'}${x.retiroMs?' · retiro '+ddmm(toDateInput(x.retiroMs)):''}</span></button>
-      ${ab?`<div class="cat-b">
-        ${ed?`<div class="op-fl"><label style="flex:1;min-width:200px">Dirección<input type="text" id="cat-dir" value="${esc(F.dir??x.dir??'')}"></label><label>Cuadrante<input type="text" id="cat-q" value="${esc(F.q??x.cuadrante??'')}" style="width:130px"></label><label>Estructuras<input type="number" id="cat-e" min="1" value="${esc(F.e??x.estr??1)}" style="width:80px"></label>
-          <label>Estado<select id="cat-st">${['activo','retirado','reinstalado'].map(k=>`<option value="${k}" ${(F.st??x.estado)===k?'selected':''}>${RUCO_EST[k]}</option>`).join('')}</select></label>
-          <button class="btn small primary" data-cat="save" data-id="${x.id}">Guardar</button><button class="btn small" data-cat="edit-no">Cancelar</button></div>
-          ${otros(x).length?`<div class="op-fl"><label>Unir esta ficha con (si es el mismo ruco)<select id="cat-un"><option value="">Elegir…</option>${otros(x).map(y=>`<option value="${y.id}">${esc(y.codigo)} · ${esc(y.dir||'')}</option>`).join('')}</select></label><button class="btn small danger-out" data-cat="unir" data-id="${x.id}">Unir</button></div>`:''}`
-          : puede?`<button class="btn small" data-cat="edit" data-id="${x.id}">Editar ficha</button>`:''}
-        <ol class="dep-hist">${tl.map(([ms,t])=>`<li><span class="mono">${fFH(ms)}</span><span>${t}</span></li>`).join('')}</ol></div>`:''}</div>`; };
-  const qs=Object.keys(G).sort((a,b)=>(a==='Sin cuadrante')-(b==='Sin cuadrante')||a.localeCompare(b,'es'));
-  return `<div class="an-kpis op-k"><div><b>${n('activo')}</b><span>rucos activos</span></div><div><b>${n('retirado')}</b><span>retirados</span></div><div><b class="${n('reinstalado')?'col-over':''}">${n('reinstalado')}</b><span>reinstalados</span></div><div><b>${exist}</b><span>req. por rucos existentes (mes)</span></div><div><b>${nuevos}</b><span>rucos nuevos (mes)</span></div></div>
-    <div class="cat-bar"><div class="dep-vis" style="margin:0">${[['','Todos'],['activo','Activos'],['reinstalado','Reinstalados'],['retirado','Retirados']].map(([k,t])=>`<button data-cat="q" data-q="${k}" class="${S.catQ===k?'on':''}">${t}</button>`).join('')}</div><span class="spacer"></span><button class="btn small" data-cat="xlsx">Descargar Excel</button></div>
-    ${sinFicha?`<p class="note">${sinFicha} requerimiento${sinFicha===1?'':'s'} de ruco nuevo esperando su ficha (se crea sola en unos segundos).</p>`:''}
-    ${qs.length?qs.map(q=>`<div class="op-q">${esc(q)} · ${G[q].length}</div>${G[q].map(ficha).join('')}`).join(''):'<p class="note">No hay rucos en el catastro todavía. Se agregan solos cuando se deriva a Espacios Públicos un "Retiro de rucos" marcado como nuevo.</p>'}`;
-}
-async function catExcel(){
-  const C=rucosVivos(), RQ=(S.reqs||[]).filter(r=>(r.subReq||r.tipo)===RUCO && r.ruco);
-  const h1=[['Código','Dirección','Cuadrante','Estado','Estructuras','Personas (último reporte)','Requerimientos','Primer reporte','Último reporte','Retiros','Último retiro','Reinstalado']];
-  const r1=C.map(x=>{ const L=RQ.filter(r=>rucoDe(r)===x).sort((a,b)=>a.ms-b.ms), u=L.slice(-1)[0]; return [x.codigo, x.dir||'', x.cuadrante||'', RUCO_EST[x.estado]||x.estado, x.estr||1, u?(u.ruco.pers==='si'?'Sí':u.ruco.pers==='no'?'No':'No se sabe'):'', L.length, L[0]?dmy(L[0].ms):'', u?dmy(u.ms):'', x.retiros||0, x.retiroMs?dmy(x.retiroMs):'', x.reinstMs?dmy(x.reinstMs):'']; });
-  const h2=[['Código ruco','Folio','Fecha','Hora','Origen','Dirección del reporte','Cuadrante','Estructuras','Personas','Tipo de reporte','Estado','Respuesta']];
-  const r2=RQ.slice().sort((a,b)=>a.ms-b.ms).map(r=>{ const x=rucoDe(r); return [x?x.codigo:'(sin ficha)', String(r.folio||''), dmy(r.ms), fmtHora(r.ms), origenTxt(r), r.dir||'', r.cuadrante||'', r.ruco.estr||'', r.ruco.pers==='si'?'Sí':r.ruco.pers==='no'?'No':'No se sabe', x&&(r.ruco.nuevo||x.origenReq===r.id)?'Ruco nuevo':'Ruco existente', depResuelto(r)?'Resuelto':r.deptoEstado==='proceso'?'En proceso':'Pendiente', r.deptoNota||'']; });
-  const bytes=xlsxBytes([{name:'Catastro', rows:h1.concat(r1), widths:[9,38,14,13,11,14,14,13,13,9,13,13]},{name:'Requerimientos', rows:h2.concat(r2), widths:[11,16,11,7,20,38,14,11,10,15,12,40]}]);
-  const d=new Date();
-  try{ await S.downloads.save({filename:`Catastro_rucos_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }
-  catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
-}
 document.addEventListener('input', e=>{ const id=e.target.id; if(id==='cat-dir') S.catF.dir=e.target.value; if(id==='cat-q') S.catF.q=e.target.value; if(id==='cat-e') S.catF.e=e.target.value; });
 document.addEventListener('change', async e=>{ const t=e.target; if(t.id==='cat-st'){ S.catF.st=t.value; return; }
   if(!t.dataset || t.dataset.catMv==null || !t.value) return; if(!opPuede()) return; const r=(S.reqs||[]).find(x=>x.id===t.dataset.catMv), y=S.rucos.find(x=>x.id===t.value); t.blur();
@@ -6650,9 +6645,423 @@ document.addEventListener('click', async e=>{
     if(a==='save'){ const F=S.catF, st=F.st??x.estado; await S.db.doc('rucos/'+x.id).update({dir:(F.dir??x.dir??'').trim(), cuadrante:(F.q??x.cuadrante??'').trim(), estr:Math.max(1,+(F.e??x.estr)||1), estado:st, ...(st==='retirado'&&!x.retiroMs?{retiroMs:Date.now()}:{}), editadoMs:Date.now()}); S.catEdit=null; toast(`${x.codigo} actualizado.`); }
     if(a==='unir'){ const to=($('#cat-un')||{}).value, y=S.rucos.find(z=>z.id===to); if(!y){ b.disabled=false; return toast('Elige con qué ruco unir.', true); }
       for(const r of (S.reqs||[]).filter(r=>rucoDe(r)===x)) await S.db.doc('reqs/'+r.id).update({ruco:{...rucoVal(r.ruco), rucoId:y.id, nuevo:false}});
-      await S.db.doc('rucos/'+x.id).update({estado:'unido', unidoA:y.id, unidoMs:Date.now()}); S.catEdit=null; S.catOpen=y.id; toast(`${x.codigo} quedó unido a ${y.codigo}.`); }
+      await S.db.doc('rucos/'+x.id).update({estado:'unido', unidoA:y.id, unidoMs:Date.now()}); S.catEdit=null; S.catOpen=y.id; toast(`${x.codigo} quedó asociado a ${y.codigo}: sus reportes ahora cuentan en esa ficha.`); }
   }catch(err){ fail(err); b.disabled=false; }
 });
+/* ---------- Catastros de Espacios Públicos: fichas de rucos, vehículos y estructuras, tareas internas, ruta de retiro y mapa ---------- */
+const VEH_REQ='Retiro de vehículos en estado de abandono larga data', ESTR_REQ='Retiro de estructura abandonada';
+const CT_REQ={[VEH_REQ]:'veh', [ESTR_REQ]:'estr'};
+const CT_CL={ruco:{nom:'Rucos', uno:'ruco', ico:'⛺'}, veh:{nom:'Vehículos abandonados', uno:'vehículo', ico:'🚗', pre:'V', req:VEH_REQ}, estr:{nom:'Estructuras abandonadas', uno:'estructura', ico:'🏚️', pre:'E', req:ESTR_REQ}};
+const CT_LISTAS={veh:[['aband','Abandonados','abandMs','Detectado'],['retirado','Retirados al aparcadero','retiroMs','Retirado al aparcadero'],['vecino','Retirados por el propio vecino','vecinoMs','Retirado por el vecino'],['aparc','Retirados del aparcadero','aparcMs','Salió del aparcadero']],
+  estr:[['aband','Abandonadas','abandMs','Detectada'],['retirado','Retiradas al aparcadero','retiroMs','Retirada al aparcadero'],['vecino','Retiradas por el propio vecino','vecinoMs','Retirada por el vecino'],['aparc','Retiradas del aparcadero','aparcMs','Salió del aparcadero']]};
+const VEH_EST=['Completo, con signos de abandono','Deteriorado u oxidado','Desarmado o sin piezas','Chocado','Quemado','Otro'];
+const ESTR_TIPO=['Kiosko','Carro','Toldo','Caseta','Contenedor','Otro'];
+const ESTR_EST=['En buen estado aparente','Deteriorada','En ruinas o desarmada','Quemada','Otro'];
+const RUCO_TIPO=[['fragil','Estructura frágil (cartón, telas, etc.)'],['carpa','Carpa'],['pesado','Materiales más pesados (planchas o madera)']];
+const RUCO_USO=[['pernoctar','Para pernoctar'],['venta','Con venta de sustancias'],['consumo','De consumo']];
+const SEM=[['rojo','Rojo','Solo con Carabineros','#d32f2f'],['naranjo','Naranjo','Con patrulla mixta','#ef8a17'],['verde','Verde','Sin Carabineros','#2e9d4f']];
+const semDe = k => SEM.find(s=>s[0]===k);
+const semDot = k => { const s=semDe(k); return `<span class="sem-dot" style="background:${s?s[3]:'#b9b9b9'}" title="${s?esc(s[1]+' · '+s[2]):'Sin semáforo'}"></span>`; };
+S.ct={list:[], ok:false, sub:false, busy:new Set(), open:null, f:{}, sel:new Set(), lista:{veh:'aband', estr:'aband'}, rq:'vig', tareas:[], cfg:{}, ruta:null, tf:{}, resp:{}, up:{}, nuevo:null, nf:{}, nt:{}, fn:{}};
+const epEdita = () => S.canWrite && (S.isOwner || (S.miDepto && S.miDepto.id==='esp') || tieneRol('esp_func'));
+const epFunc = () => !opPuede() && tieneRol('esp_func');
+function epSubscribe(){ if(S.ct.sub || !S.db) return; S.ct.sub=true;
+  S.db.collection('catastro').onSnapshot(s=>{ S.ct.list=s.docs.map(d=>({id:d.id,...d.data()})); S.ct.ok=true; renderDeptos(); ctSync(); }, ()=>{});
+  S.db.collection('tareasEP').where('creadoMs','>=',Date.now()-150*86400000).onSnapshot(s=>{ S.ct.tareas=s.docs.map(d=>({id:d.id,...d.data()})); renderDeptos(); }, ()=>{});
+  S.db.doc('epCfg/cfg').onSnapshot(d=>{ S.ct.cfg=d.exists?d.data():{}; renderDeptos(); }, ()=>{});
+  S.db.doc('epCfg/ruta').onSnapshot(d=>{ S.ct.ruta=d.exists?d.data():null; renderDeptos(); }, ()=>{});
+  if(!(S.oi&&S.oi.sub)) S.db.doc('oirsCfg/main').onSnapshot(d=>{ S.oi.cfg=d.exists?d.data():null; renderDeptos(); }, ()=>{}); }
+// los requerimientos de vehículos y estructuras abandonadas entran solos al catastro apenas llegan (sin esperar la derivación)
+async function ctSync(){
+  if(!S.ct.ok || !S.db || !epEdita() || S.preview) return;
+  const R=(S.reqs||[]).filter(r=>CT_REQ[r.subReq||r.tipo] && !r._pend).sort((a,b)=>a.ms-b.ms);
+  for(const r of R){ const id='c_'+r.id, cl=CT_REQ[r.subReq||r.tipo], x=S.ct.list.find(y=>y.id===id);
+    if(x){ if(!(x.geo&&x.geo.lat!=null) && r.geo && r.geo.lat!=null && !S.ct.busy.has('g'+id)){ S.ct.busy.add('g'+id); try{ await S.db.doc('catastro/'+id).update({geo:r.geo}); x.geo=r.geo; }catch(_){} } continue; }
+    if(S.ct.busy.has(id) || (!r.cat && depResuelto(r))) continue; S.ct.busy.add(id);
+    const num=Math.max(0,...S.ct.list.filter(y=>y.clase===cl).map(y=>y.num||0))+1, c=r.cat||{};
+    const doc={clase:cl, num, codigo:CT_CL[cl].pre+'-'+p2(num), patente:String(c.patente||'').toUpperCase(), sinPatente:!!c.sinPatente, tipo:c.tipo||'', est:c.est||'', dir:r.dir||'', cuadrante:r.cuadrante||'', fotos:r.fotos||[],
+      ...(r.geo&&r.geo.lat!=null?{geo:r.geo}:{}), obs:r.cat?'':(r.det||''), lista:'aband', abandMs:r.ms, origenReq:r.id, folio:String(r.nro||r.folio||''), creadoMs:Date.now(), por:r.insp||''};
+    try{ await S.db.doc('catastro/'+id).set(doc); S.ct.list.push({id,...doc}); }catch(_){ S.ct.busy.delete(id); } }
+  for(const x of rucosVivos()){ if((x.geo&&x.geo.lat!=null) || S.ct.busy.has('rg'+x.id)) continue; const r=(S.reqs||[]).filter(q=>q.geo && q.geo.lat!=null && rucoDe(q)===x).sort((a,b)=>b.ms-a.ms)[0]; if(!r) continue;
+    S.ct.busy.add('rg'+x.id); try{ await S.db.doc('rucos/'+x.id).update({geo:r.geo}); }catch(_){} }
+}
+const ctKey = (cl,id) => cl+':'+id;
+// notificaciones del ruco (requerimientos ligados + verificaciones "está") agrupadas por ciclo entre retiros
+function rucoCiclos(x){ const key=ctKey('ruco',x.id), ret=[...new Set(x.retirosLog||(x.retiroMs?[x.retiroMs]:[]))].sort((a,b)=>a-b);
+  const ev=[...(S.reqs||[]).filter(r=>r.ruco && rucoDe(r)===x).map(r=>({ms:r.ms, t:'req', txt:String(r.nro||r.folio||'')+' · '+origenTxt(r)})),
+    ...S.ct.tareas.filter(t=>t.ref && t.ref.key===key && t.resp && t.resp.esta==='si').map(t=>({ms:t.resp.ms, t:'ver', txt:'Verificado por '+(t.resp.nom||epNom(t.asig))}))].sort((a,b)=>a.ms-b.ms);
+  const C=[{desde:null, hasta:ret[0]||null, ev:[]}, ...ret.map((m,i)=>({desde:m, hasta:ret[i+1]||null, ev:[]}))];
+  ev.forEach(e=>{ const c=C.filter(c=>c.desde==null || e.ms>=c.desde).pop(); c.ev.push(e); });
+  const act=C[C.length-1], comp=C.slice(1,-1), prom=comp.length?comp.reduce((a,c)=>a+c.ev.length,0)/comp.length:null;
+  const vuelta=C.slice(1).filter(c=>c.ev.length).map(c=>c.ev[0].ms-c.desde), dVuelta=vuelta.length?vuelta.reduce((a,b)=>a+b,0)/vuelta.length:null;
+  return {ret, C, act, n:act.ev.length, ult:ev.length?ev[ev.length-1].ms:null, prom, dVuelta, total:ev.length}; }
+const rucoCont = x => { const c=rucoCiclos(x); return c.ret.length ? `<span class="tag ${c.n?'t-bad':'t-soft'}" title="Notificaciones desde el último retiro">🔁 ${c.n} desde el retiro del ${ddmm(toDateInput(c.ret[c.ret.length-1]))}${c.n&&c.ult?' · última hace '+dias(c.ult):''}</span>` : c.total ? `<span class="tag t-soft">🔁 ${c.total} notificaci${c.total===1?'ón':'ones'}</span>` : ''; };
+const rucoMinFalta = x => { const fotoOk=x.foto || (x.verif&&x.verif.foto) || (S.reqs||[]).some(r=>r.fotos&&r.fotos.length&&rucoDe(r)===x);
+  return [!(String(x.dir||'').trim().length>=4 || (x.geo&&x.geo.lat!=null)) && 'ubicación', !x.tipoRuco && 'tipo de ruco', !x.sem && 'semáforo', !fotoOk && 'foto'].filter(Boolean); };
+
+const ctPath = key => { const [cl,id]=String(key).split(':'); return (cl==='ruco'?'rucos/':'catastro/')+id; };
+function ctItem(key){ const [cl,id]=String(key).split(':');
+  if(cl==='ruco'){ const x=(S.rucos||[]).find(y=>y.id===id); if(!x) return null; const L=(S.reqs||[]).filter(r=>r.fotos&&r.fotos.length&&rucoDe(r)===x).sort((a,b)=>b.ms-a.ms);
+    const tp=RUCO_TIPO.find(t=>t[0]===x.tipoRuco), us=(x.usos||[]).map(u=>(RUCO_USO.find(t=>t[0]===u)||[])[1]).filter(Boolean), np=(x.personas||[]).length;
+    return {key, cl, id, x, codigo:x.codigo, dir:x.dir||'', geo:x.geo&&x.geo.lat!=null?x.geo:null, sem:x.sem||'', foto:(x.verif&&x.verif.foto)||x.foto||(L[0]?L[0].fotos[0]:''), vig:x.estado!=='retirado',
+      det:[tp?tp[1]:'', us.join(', '), (x.estr||1)+' estr.', np?np+' persona'+(np>1?'s':''):''].filter(Boolean).join(' · '), verif:x.verif||null, estado:RUCO_EST[x.estado]||x.estado}; }
+  const x=S.ct.list.find(y=>y.id===id && y.clase===cl); if(!x) return null; const LS=CT_LISTAS[cl].find(l=>l[0]===(x.lista||'aband'))||CT_LISTAS[cl][0];
+  return {key, cl, id, x, codigo:x.codigo, dir:x.dir||'', geo:x.geo&&x.geo.lat!=null?x.geo:null, sem:'', foto:(x.verif&&x.verif.foto)||(x.fotos||[])[0]||'', vig:(x.lista||'aband')==='aband',
+    det:cl==='veh' ? [x.patente?'Patente '+x.patente:x.sinPatente?'Sin patente':'Patente sin registrar', x.est].filter(Boolean).join(' · ') : [x.tipo, x.est].filter(Boolean).join(' · '), verif:x.verif||null, estado:LS[1]}; }
+function epFuncs(){ return ((((S.oi&&S.oi.cfg)||{}).func||{}).esp||[]).map(n=>({email:n, nom:n})); }
+const epNom = e => { if(!e) return '—'; if(!String(e).includes('@')) return e; const N=(S.ct.cfg&&S.ct.cfg.nombres)||[]; return ((N.find(n=>n.email===e)||{}).nom) || String(e).split('@')[0]; };
+const epYo = () => (((S.oi&&S.oi.cfg)||{}).cuentas||{})[S.miId||'yo'] || '';
+const epEsMio = a => !!a && (a===epYo() || (!!S.miEmail && a===S.miEmail));
+const tPend = key => S.ct.tareas.find(t=>t.ref && t.ref.key===key && t.estado==='pend');
+function ctBadges(key){ const it=ctItem(key); if(!it) return ''; const t=tPend(key), v=it.verif;
+  return `${t?`<span class="tag t-blue">Verificación asignada · ${esc(epNom(t.asig))}</span>`:''}${v?`<span class="tag ${v.esta==='si'?'t-ok':'t-bad'}">${v.esta==='si'?'✓ Está':'✗ No está'} · ${dmy(v.ms)}</span>`:''}${S.ct.ruta&&(S.ct.ruta.items||[]).includes(key)?'<span class="tag t-warn">En la ruta</span>':''}`; }
+function ctSelBar(){ if(!opPuede()) return ''; const n=S.ct.sel.size;
+  if(!n) return `<p class="note" style="margin:4px 0 6px">Marca las casillas para <b>asignar una verificación</b> a una funcionaria o <b>agregar a la ruta de retiro</b>.</p>`;
+  const F=epFuncs();
+  return `<div class="ct-selbar"><b>${n} seleccionado${n===1?'':'s'}</b>
+    <select id="ct-asig-f"><option value="">Funcionaria…</option>${F.map(f=>`<option value="${esc(f.email)}" ${S.ct.tf.asig===f.email?'selected':''}>${esc(f.nom)}</option>`).join('')}</select>
+    <input type="text" id="ct-asig-n" placeholder="Nota (opcional)" value="${esc(S.ct.tf.nota||'')}">
+    <button class="btn small primary" data-ct="asignar">Asignar verificación</button><button class="btn small" data-ct="a-ruta">＋ Agregar a la ruta de retiro</button><button class="btn small" data-ct="sel-x">Quitar selección</button>
+    ${F.length?'':'<span class="note col-over" style="flex-basis:100%">Aún no está cargado el equipo de Espacios Públicos: cárgalo en Tareas internas → Equipo.</span>'}</div>`; }
+function ctVerifHist(key){ const L=S.ct.tareas.filter(t=>t.ref&&t.ref.key===key&&t.resp).sort((a,b)=>b.resp.ms-a.resp.ms).slice(0,6); if(!L.length) return '';
+  return `<div class="note" style="margin-top:6px"><b>Verificaciones</b></div><ol class="dep-hist">${L.map(t=>`<li><span class="mono">${fFH(t.resp.ms)}</span><span>${esc(t.resp.nom||epNom(t.asig))} · <b class="${t.resp.esta==='si'?'col-ok':'col-over'}">${t.resp.esta==='si'?'Está':'No está'}</b>${t.resp.nota?' · '+esc(t.resp.nota):''}${t.resp.foto?` · <a href="${blobUrl(t.resp.foto)}" target="_blank" rel="noopener">foto</a>`:''}${t.decision?' · '+esc(t.decision.txt||''):''}</span></li>`).join('')}</ol>`; }
+const ctChk = key => opPuede() ? `<input type="checkbox" class="ct-chk" data-ct-sel="${key}" ${S.ct.sel.has(key)?'checked':''} aria-label="Seleccionar">` : '';
+const ctThumb = (it, ico) => it.foto ? `<img class="ct-th" src="${blobUrl(it.foto)}" alt="" loading="lazy">` : `<span class="ct-th ct-ico">${ico}</span>`;
+/* ---- vehículos y estructuras ---- */
+function ctHtml(cl){ const L=S.ct.list.filter(x=>x.clase===cl), LS=CT_LISTAS[cl], cur=S.ct.lista[cl]||'aband', ed=epEdita();
+  const n=k=>L.filter(x=>(x.lista||'aband')===k).length, col=LS.find(l=>l[0]===cur)||LS[0];
+  const F=L.filter(x=>(x.lista||'aband')===col[0]).sort((a,b)=>(b[col[2]]||b.creadoMs||0)-(a[col[2]]||a.creadoMs||0));
+  const fila=x=>{ const key=ctKey(cl,x.id), ab=S.ct.open===key, it=ctItem(key);
+    return `<div class="cat-f ct-f"><div class="ct-h">${cur==='aband'?ctChk(key):''}<button class="cat-h" data-ct="open" data-k="${key}"><span class="dep-caret">${ab?'▾':'▸'}</span>${ctThumb(it, CT_CL[cl].ico)}<b>${esc(x.codigo)}</b><span class="cat-dir">${esc(x.dir||'—')}<small>${esc(it.det)}</small></span><span class="muted mono" style="font-size:12.5px">${col[3]} ${x[col[2]]?dmy(x[col[2]]):'—'}</span>${ctBadges(key)}</button></div>${ab?ctFicha(cl,x):''}</div>`; };
+  return `<div class="an-kpis op-k">${LS.map(([k,t])=>`<div><b>${n(k)}</b><span>${t.toLowerCase()}</span></div>`).join('')}</div>
+    <div class="cat-bar"><div class="dep-vis" style="margin:0">${LS.map(([k,t])=>`<button data-ct="lista" data-cl="${cl}" data-v="${k}" class="${cur===k?'on':''}">${t} (${n(k)})</button>`).join('')}</div><span class="spacer"></span>${ed?`<button class="btn small" data-ct="nuevo" data-cl="${cl}">＋ Ingreso manual</button>`:''}<button class="btn small" data-ct="xlsx" data-cl="${cl}">Descargar Excel</button></div>
+    ${S.ct.nuevo===cl?ctNuevoHtml(cl):''}
+    ${cur==='aband'?ctSelBar():''}
+    ${F.length?F.map(fila).join(''):`<p class="note">No hay registros en esta lista.${cur==='aband'?` Se agregan solos cuando un inspector ingresa un requerimiento de "${esc(CT_CL[cl].req)}".`:''}</p>`}`; }
+function ctCampos(cl, v, pre){ const op=(L,sel)=>L.map(o=>`<option ${sel===o?'selected':''}>${esc(o)}</option>`).join('');
+  return `${cl==='veh'?`<label>Patente<input type="text" data-${pre}="patente" value="${esc(v('patente',''))}" style="width:110px;text-transform:uppercase" autocomplete="off"></label>`:`<label>Tipo de estructura<select data-${pre}="tipo"><option value="">Elige…</option>${op(ESTR_TIPO, v('tipo',''))}</select></label>`}
+    <label>Estado<select data-${pre}="est"><option value="">Elige…</option>${op(cl==='veh'?VEH_EST:ESTR_EST, v('est',''))}</select></label>
+    <label style="flex:1;min-width:200px">Dirección<input type="text" data-${pre}="dir" value="${esc(v('dir',''))}"></label>`; }
+function ctFicha(cl,x){ const key=ctKey(cl,x.id), ed=epEdita(), puede=opPuede(), F=S.ct.f[key]||{}, v=(k,d)=>F[k]!=null?F[k]:(x[k]!=null?x[k]:d), lst=x.lista||'aband';
+  const LS=CT_LISTAS[cl], r=(S.reqs||[]).find(q=>q.id===x.origenReq), V=cl==='veh'?['Retirado al aparcadero','Retirado por el vecino']:['Retirada al aparcadero','Retirada por el vecino'];
+  const hist=LS.filter(l=>x[l[2]]).map(l=>`<li><span class="mono">${fFH(x[l[2]])}</span><span>${l[3]}${x[l[0]+'Por']?' · '+esc(x[l[0]+'Por']):''}</span></li>`).join('');
+  const mov = !puede ? '' : lst==='aband' ? `<button class="btn small primary" data-ct="mover" data-k="${key}" data-v="retirado">${V[0]}</button><button class="btn small" data-ct="mover" data-k="${key}" data-v="vecino">${V[1]}</button>`
+    : lst==='retirado' ? `<button class="btn small primary" data-ct="mover" data-k="${key}" data-v="aparc">Salió del aparcadero</button><button class="btn small" data-ct="mover" data-k="${key}" data-v="aband">Deshacer</button>`
+    : `<button class="btn small" data-ct="mover" data-k="${key}" data-v="${lst==='aparc'?'retirado':'aband'}">Deshacer</button>`;
+  return `<div class="cat-b" data-ctk="${key}">
+    ${ed?`<div class="op-fl">${ctCampos(cl, v, 'ctf')}<label style="flex:1;min-width:200px">Observación<input type="text" data-ctf="obs" value="${esc(v('obs',''))}"></label><button class="btn small primary" data-ct="guardar" data-k="${key}">Guardar</button></div>`
+      :`<p style="margin:4px 0">${esc(ctItem(key).det)}${x.obs?' · '+esc(x.obs):''}</p>`}
+    ${fotosHtml(x.fotos)}
+    <div class="req-acts ct-acts">${ed?`<label class="btn small ct-up"><input type="file" accept="image/*" data-ct-foto="${key}">${S.ct.up[key]?'Subiendo…':'📷 Agregar foto'}</label><button class="btn small" data-ct="gps" data-k="${key}">📍 Usar mi ubicación</button>`:''}${mapaLink(x.geo)}${mov}</div>
+    ${r?`<p class="note" style="margin:6px 0 0">Ingresó por el requerimiento ${esc(String(r.nro||r.folio||''))} · ${esc(origenTxt(r))}${r.insp?' · '+esc(duo(r.insp,r.cop||'')):''} · ${depEst(r)}</p>`:''}
+    ${hist?`<ol class="dep-hist">${hist}</ol>`:''}${ctVerifHist(key)}</div>`; }
+function ctNuevoHtml(cl){ const f=S.ct.nf, v=(k,d)=>f[k]!=null?f[k]:d, LS=CT_LISTAS[cl], lst=v('lista',S.ct.lista[cl]||'aband');
+  return `<div class="op-box" data-ctn="1"><b>Ingreso manual · ${CT_CL[cl].uno}</b><div class="op-fl">${ctCampos(cl, v, 'ctn')}</div>
+    <div class="op-fl"><label>Lista<select data-ctn="lista">${LS.map(([k,t])=>`<option value="${k}" ${lst===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label><label>Fecha (${esc((LS.find(l=>l[0]===lst)||LS[0])[3].toLowerCase())})<input type="date" data-ctn="fecha" value="${esc(v('fecha',toDateInput(Date.now())))}"></label>${lst!=='aband'?`<label>Fecha en que se detectó (opcional)<input type="date" data-ctn="fAband" value="${esc(v('fAband',''))}"></label>`:''}</div>
+    <div class="req-acts">${fotosHtml(f.foto?[f.foto]:[])}<label class="btn small ct-up"><input type="file" accept="image/*" id="ct-nf-foto">${S.ct.up.nf?'Subiendo…':f.foto?'✓ Foto · cambiar':'📷 Foto'}</label><button class="btn small primary" data-ct="nuevo-ok" data-cl="${cl}">Agregar</button><button class="btn small" data-ct="nuevo-x">Cancelar</button></div></div>`; }
+async function ctExcel(cl){ const L=S.ct.list.filter(x=>x.clase===cl).sort((a,b)=>(a.num||0)-(b.num||0)), LS=CT_LISTAS[cl];
+  const h=[['Código', cl==='veh'?'Patente':'Tipo', 'Estado', 'Dirección', 'Cuadrante', 'Lista', ...LS.map(l=>l[3]), 'Requerimiento', 'Última verificación', 'Resultado', 'Observación']];
+  const rows=L.map(x=>{ const ls=LS.find(l=>l[0]===(x.lista||'aband'))||LS[0]; return [x.codigo, cl==='veh'?(x.patente||(x.sinPatente?'Sin patente':'')):(x.tipo||''), x.est||'', x.dir||'', x.cuadrante||'', ls[1], ...LS.map(l=>x[l[2]]?dmy(x[l[2]]):''), x.folio||'', x.verif?dmy(x.verif.ms):'', x.verif?(x.verif.esta==='si'?'Está':'No está'):'', x.obs||'']; });
+  const bytes=xlsxBytes([{name:cl==='veh'?'Vehículos':'Estructuras', rows:h.concat(rows), widths:[8,13,26,38,14,26,12,12,12,12,14,13,10,30]}]), d=new Date();
+  try{ await S.downloads.save({filename:`Catastro_${cl==='veh'?'vehiculos':'estructuras'}_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }
+  catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); } }
+/* ---- rucos: fichas agrupadas por semáforo ---- */
+function catHtml(){ const C=rucosVivos(), q=S.ct.rq||'vig', ed=epEdita();
+  const RQ=(S.reqs||[]).filter(r=>(r.subReq||r.tipo)===RUCO && r.ruco), sinFicha=RQ.filter(r=>!rucoDe(r) && r.unidad===DEPTOS[0].nombre).length;
+  const cat=C.filter(x=>x.estado==='activo'||x.estado==='reinstalado'), nue=C.filter(x=>x.estado==='nuevo'), ret=C.filter(x=>x.estado==='retirado');
+  const V=q==='vig'?cat:q==='nue'?nue:q==='ret'?ret:C, n=k=>cat.filter(x=>(x.sem||'')===k).length;
+  const CI=C.filter(x=>x.estado!=='nuevo').map(rucoCiclos), pr=CI.filter(c=>c.prom!=null), dv=CI.filter(c=>c.dVuelta!=null);
+  const G=[...SEM.map(s=>[s[0], `${s[1]} · ${s[2].toLowerCase()}`, s[3]]), ['', 'Sin semáforo asignado', '#8a8a8a']];
+  const ficha=x=>{ const key=ctKey('ruco',x.id), ab=S.ct.open===key, it=ctItem(key), falta=x.estado==='nuevo'?rucoMinFalta(x):[];
+    return `<div class="cat-f ct-f ${x.estado}"><div class="ct-h">${x.estado!=='retirado'?ctChk(key):''}<button class="cat-h" data-ct="open" data-k="${key}"><span class="dep-caret">${ab?'▾':'▸'}</span>${semDot(x.sem)}${ctThumb(it,'⛺')}<b>${esc(x.codigo)}</b><span class="cat-dir">${esc(x.dir||'—')}<small>${esc(it.det)}</small></span>${x.estado==='nuevo'?(falta.length?`<span class="tag t-soft">Falta: ${esc(falta.join(', '))}</span>`:'<span class="tag t-ok">Listo para catastrar</span>'):`<span class="tag ${x.estado==='activo'?'t-warn':x.estado==='retirado'?'t-ok':'t-bad'}">${RUCO_EST[x.estado]||x.estado}</span>`}${rucoCont(x)}${ctBadges(key)}</button></div>${ab?rucoFicha(x):''}</div>`; };
+  const lista = q==='vig' ? (V.length?G.map(([k,t,c])=>{ const L=V.filter(x=>(x.sem||'')===k); return L.length?`<div class="op-q" style="color:${c}">● ${esc(t)} · ${L.length}</div>${L.map(ficha).join('')}`:''; }).join(''):'<p class="note">No hay rucos catastrados vigentes.</p>')
+    : V.length ? V.map(ficha).join('') : `<p class="note">${q==='nue'?'No hay rucos nuevos por catastrar. Llegan aquí cuando un inspector reporta un ruco que no está en el catastro.':'No hay rucos en esta lista.'}</p>`;
+  return `<div class="an-kpis op-k"><div><b>${cat.length}</b><span>rucos catastrados vigentes</span></div>${SEM.map(s=>`<div><b style="color:${s[3]}">${n(s[0])}</b><span>${s[1].toLowerCase()} · ${s[2].toLowerCase()}</span></div>`).join('')}<div><b class="${nue.length?'col-over':''}">${nue.length}</b><span>nuevos por catastrar</span></div><div><b>${ret.length}</b><span>retirados</span></div>
+      <div><b>${pr.length?(pr.reduce((a,c)=>a+c.prom,0)/pr.length).toFixed(1).replace('.',','):'—'}</b><span>notificaciones promedio entre retiros</span></div><div><b>${dv.length?fmtDur(dv.reduce((a,c)=>a+c.dVuelta,0)/dv.length):'—'}</b><span>tiempo promedio hasta la 1ª notificación tras un retiro</span></div></div>
+    <div class="cat-bar"><div class="dep-vis" style="margin:0">${[['vig',`Catastrados vigentes (${cat.length})`],['nue',`Nuevos por catastrar (${nue.length})`],['ret',`Retirados (${ret.length})`],['todos','Todos']].map(([k,t])=>`<button data-ct="rq" data-v="${k}" class="${q===k?'on':''}">${t}</button>`).join('')}</div><span class="spacer"></span>${ed?`<button class="btn small" data-ct="nuevo" data-cl="ruco">＋ Ingreso manual</button>`:''}<button class="btn small" data-cat="xlsx">Descargar Excel</button></div>
+    ${S.ct.nuevo==='ruco'?rucoNuevoHtml():''}
+    ${sinFicha?`<p class="note">${sinFicha} reporte${sinFicha===1?'':'s'} de ruco nuevo esperando su ficha (se crea sola en unos segundos).</p>`:''}
+    ${q==='nue'?'<p class="note" style="margin:2px 0 6px">Para pasar un ruco al catastro debe tener <b>ubicación, tipo de ruco, semáforo y foto</b>. Si resulta ser un ruco que ya estaba catastrado, asócialo a esa ficha.</p>':''}
+    ${q!=='ret'?ctSelBar():''}${lista}`; }
+function rucoNuevoHtml(){ const f=S.ct.nf, v=(k,d)=>f[k]!=null?f[k]:d;
+  return `<div class="op-box" data-ctn="1"><b>Ingreso manual de ruco</b><div class="op-fl"><label style="flex:1;min-width:220px">Dirección o referencia<input type="text" data-ctn="dir" value="${esc(v('dir',''))}"></label><label>Cuadrante<input type="text" data-ctn="cuadrante" value="${esc(v('cuadrante',''))}" style="width:120px"></label><label>Estructuras<input type="number" min="1" data-ctn="estr" value="${esc(v('estr',1))}" style="width:80px"></label>
+      <label>Tipo de ruco<select data-ctn="tipoRuco"><option value="">Elige…</option>${RUCO_TIPO.map(([k,t])=>`<option value="${k}" ${v('tipoRuco','')===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+      <label>Semáforo<select data-ctn="sem"><option value="">Elige…</option>${SEM.map(([k,t,d])=>`<option value="${k}" ${v('sem','')===k?'selected':''}>${t} · ${d}</option>`).join('')}</select></label></div>
+    <div class="req-acts">${fotosHtml(f.foto?[f.foto]:[])}<label class="btn small ct-up"><input type="file" accept="image/*" id="ct-nf-foto">${S.ct.up.nf?'Subiendo…':f.foto?'✓ Foto · cambiar':'📷 Foto'}</label><button class="btn small primary" data-ct="nuevo-ok" data-cl="ruco">Agregar</button><button class="btn small" data-ct="nuevo-x">Cancelar</button></div>
+    <p class="note" style="margin:4px 0 0">Si completas ubicación, tipo, semáforo y foto entra directo al catastro; si falta algo queda en "Nuevos por catastrar". Las personas y el uso se completan en la ficha.</p></div>`; }
+function rucoFicha(x){ const key=ctKey('ruco',x.id), ed=epEdita(), F=S.ct.f[key]||(S.ct.f[key]={}), v=(k,d)=>F[k]!==undefined?F[k]:(x[k]!=null?x[k]:d);
+  const P=v('personas',[]), usos=v('usos',[]), sem=v('sem',''), puede=opPuede(), cat=rucosVivos().filter(y=>y.id!==x.id && y.estado!=='nuevo'), otros=rucosVivos().filter(y=>y.id!==x.id), ci=rucoCiclos(x);
+  const L=(S.reqs||[]).filter(r=>(r.subReq||r.tipo)===RUCO && r.ruco && rucoDe(r)===x).sort((a,b)=>a.ms-b.ms);
+  const mover=r=>puede&&otros.length?`<select class="cat-mv" data-cat-mv="${r.id}"><option value="">Mover a otro ruco…</option>${otros.map(y=>`<option value="${y.id}">${esc(y.codigo)} · ${esc(y.dir||'')}</option>`).join('')}</select>`:'';
+  const evHtml=e=>{ const r=e.t==='req'?L.find(q=>q.ms===e.ms):null; return `<li><span class="mono">${fFH(e.ms)}</span><span>${e.t==='ver'?'✔ ':''}${esc(e.txt)}${r?` · ${depEst(r)}${r.fotos&&r.fotos.length?` · <a href="${blobUrl(r.fotos[0])}" target="_blank" rel="noopener">foto</a>`:''} ${mover(r)}`:''}</span></li>`; };
+  const ciclos=`<div class="note" style="margin-top:8px"><b>Notificaciones por ciclo entre retiros</b></div>${ci.C.map((c,i)=>!c.ev.length&&i===0&&ci.ret.length?'':`<div class="rc-ci"><div class="rc-ch">${i===0?(ci.ret.length?'Antes del primer retiro':'Notificaciones'):`Retiro ${i} · ${dmy(c.desde)}`}${c.hasta?` → retiro ${i+1} (${dmy(c.hasta)})`:i?' → hoy':''} · <b>${c.ev.length}</b> notificaci${c.ev.length===1?'ón':'ones'}${i&&c.ev.length?` · volvió a notificarse ${fmtDur(c.ev[0].ms-c.desde)} después`:''}</div>${c.ev.length?`<ol class="dep-hist">${c.ev.map(evHtml).join('')}</ol>`:''}</div>`).join('')}`;
+  if(!ed){ const it=ctItem(key); return `<div class="cat-b"><p style="margin:4px 0">${esc(it.det)}</p>${(x.personas||[]).map(p=>`<div class="note">👤 ${esc(p.nom||'')}${p.rut?' · RUT '+esc(p.rut):''}</div>`).join('')}${mapaLink(x.geo)}${ciclos}${ctVerifHist(key)}</div>`; }
+  const pin=(i,k,lab,ph,w)=>`<label style="${w?'flex:1;min-width:'+w+'px':''}">${lab}<input type="text" data-rf="${k}" data-i="${i}" value="${esc(P[i][k]||'')}" placeholder="${ph||''}"></label>`;
+  const falta=x.estado==='nuevo'?rucoMinFalta(x):[];
+  return `<div class="cat-b rf" data-ctk="${key}">
+    ${x.estado==='nuevo'?`<div class="rc-nuevo"><b>Ruco nuevo por catastrar</b> · ${falta.length?`falta: <b>${esc(falta.join(', '))}</b> (guarda la ficha con esos datos)`:'tiene la información mínima.'}
+      ${puede?`<div class="op-fl" style="margin-top:6px"><button class="btn small primary" data-ct="catastrar" data-k="${key}" ${falta.length?'disabled':''}>Pasar al catastro</button>${cat.length?`<label>¿Ya estaba catastrado? Asociar a<select id="cat-un"><option value="">Elegir ruco…</option>${cat.map(y=>`<option value="${y.id}">${esc(y.codigo)} · ${esc(y.dir||'')}</option>`).join('')}</select></label><button class="btn small" data-cat="unir" data-id="${x.id}">Asociar</button>`:''}</div>`:''}</div>`:''}
+    <div class="rf-sec"><h4>1 · Ubicación del ruco</h4><div class="op-fl"><label style="flex:1;min-width:220px">Dirección o referencia<input type="text" data-rfx="dir" value="${esc(v('dir',''))}"></label><label>Cuadrante<input type="text" data-rfx="cuadrante" value="${esc(v('cuadrante',''))}" style="width:120px"></label><label>Estructuras<input type="number" min="1" data-rfx="estr" value="${esc(v('estr',1))}" style="width:80px"></label></div>
+      <div class="req-acts ct-acts"><button class="btn small" data-ct="gps" data-k="${key}">📍 Usar mi ubicación</button>${mapaLink(x.geo, 'Ver en el mapa')}<label class="btn small ct-up"><input type="file" accept="image/*" data-ct-foto="${key}">${S.ct.up[key]?'Subiendo…':x.foto?'📷 Cambiar foto':'📷 Foto del ruco'}</label>${x.foto?fotosHtml([x.foto]):''}</div></div>
+    <div class="rf-sec"><h4>2 · Personas</h4>${P.map((p,i)=>`<div class="rf-per"><div class="op-fl">${pin(i,'nom','Nombre','',180)}${pin(i,'rut','RUT','12.345.678-9')}${pin(i,'dom','Domicilio (opcional)','Si tiene alguna dirección',180)}</div>
+        <div class="op-fl">${pin(i,'famNom','Contacto de un familiar · nombre','',180)}${pin(i,'famTel','Teléfono del familiar','+56 9…')}<button class="btn small danger-out" data-ct="rf-del" data-k="${key}" data-i="${i}">Quitar</button></div></div>`).join('')}
+      <button class="btn small" data-ct="rf-add" data-k="${key}">＋ Agregar persona</button></div>
+    <div class="rf-sec"><h4>3 · Tipo de ruco</h4><select data-rfx="tipoRuco"><option value="">Elige…</option>${RUCO_TIPO.map(([k,t])=>`<option value="${k}" ${v('tipoRuco','')===k?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+    <div class="rf-sec"><h4>4 · Uso del ruco <small class="muted">(puede ser más de uno)</small></h4><div class="op-fl">${RUCO_USO.map(([k,t])=>`<label class="radio"><input type="checkbox" data-rf-uso="${k}" ${usos.includes(k)?'checked':''}> ${esc(t)}</label>`).join('')}</div></div>
+    <div class="rf-sec"><h4>5 · Semáforo de agresividad</h4><div class="sem-sel">${SEM.map(([k,t,d,c])=>`<button type="button" data-ct="sem" data-k="${key}" data-v="${k}" class="${sem===k?'on':''}" style="--c:${c}"><span class="sem-dot" style="background:${c}"></span><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
+    <div class="op-fl" style="margin-top:8px">${x.estado!=='nuevo'?`<label>Estado<select data-rfx="estado">${['activo','retirado','reinstalado'].map(k=>`<option value="${k}" ${v('estado','activo')===k?'selected':''}>${RUCO_EST[k]}</option>`).join('')}</select></label>`:''}<button class="btn primary" data-ct="rguardar" data-k="${key}">Guardar ficha</button>${x.editadoMs?`<span class="note">Última edición ${fFH(x.editadoMs)}${x.editadoPor?' · '+esc(x.editadoPor):''}</span>`:''}</div>
+    ${ciclos}${ctVerifHist(key)}</div>`; }
+async function catExcel(){
+  const C=rucosVivos(), RQ=(S.reqs||[]).filter(r=>(r.subReq||r.tipo)===RUCO && r.ruco);
+  const h1=[['Código','Dirección','Cuadrante','Estado','Semáforo','Tipo de ruco','Uso','Estructuras','Personas','RUT','Domicilio','Contacto familiar','Requerimientos','Último reporte','Última verificación','Retiros','Último retiro','Notificaciones desde el último retiro','Promedio de notificaciones entre retiros','Tiempo promedio hasta volver a notificarse']];
+  const r1=C.map(x=>{ const L=RQ.filter(r=>rucoDe(r)===x).sort((a,b)=>a.ms-b.ms), u=L.slice(-1)[0], P=x.personas||[], s=semDe(x.sem);
+    return [x.codigo, x.dir||'', x.cuadrante||'', RUCO_EST[x.estado]||x.estado, s?s[1]+' · '+s[2]:'', ((RUCO_TIPO.find(t=>t[0]===x.tipoRuco)||[])[1])||'', (x.usos||[]).map(k=>((RUCO_USO.find(t=>t[0]===k)||[])[1])||k).join(', '), x.estr||1,
+      P.map(p=>p.nom||'').join(' / '), P.map(p=>p.rut||'').join(' / '), P.map(p=>p.dom||'').join(' / '), P.map(p=>[p.famNom,p.famTel].filter(Boolean).join(' ')).join(' / '), L.length, u?dmy(u.ms):'', x.verif?dmy(x.verif.ms)+' · '+(x.verif.esta==='si'?'está':'no está'):'', x.retiros||0, x.retiroMs?dmy(x.retiroMs):'', ...(c=>[c.ret.length?c.n:'', c.prom!=null?+c.prom.toFixed(1):'', c.dVuelta!=null?fmtDur(c.dVuelta):''])(rucoCiclos(x))]; });
+  const h2=[['Código ruco','N° / folio','Fecha','Hora','Origen','Dirección del reporte','Cuadrante','Estructuras','Personas','Estado','Respuesta']];
+  const r2=RQ.slice().sort((a,b)=>a.ms-b.ms).map(r=>{ const x=rucoDe(r); return [x?x.codigo:'(sin ficha)', String(r.nro||r.folio||''), dmy(r.ms), fmtHora(r.ms), origenTxt(r), r.dir||'', r.cuadrante||'', r.ruco.estr||'', r.ruco.pers==='si'?'Sí':r.ruco.pers==='no'?'No':'No se sabe', depResuelto(r)?'Resuelto':r.deptoEstado==='proceso'?'En proceso':'Pendiente', r.deptoNota||'']; });
+  const bytes=xlsxBytes([{name:'Catastro', rows:h1.concat(r1), widths:[8,34,13,12,26,30,36,10,30,14,26,28,12,12,20,8,12,16,16,18]},{name:'Requerimientos', rows:h2.concat(r2), widths:[11,16,11,7,20,38,14,11,10,12,40]}]), d=new Date();
+  try{ await S.downloads.save({filename:`Catastro_rucos_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.xlsx`, data:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}); toast('Archivo guardado.'); }
+  catch(err){ if(err && err.code!=='cancelled' && err.code!=='dismissed') toast('No se pudo descargar el archivo.', true); }
+}
+/* ---- tareas internas ---- */
+// requerimientos de Espacios Públicos asignados a una funcionaria
+const epReqsAsig = () => (S.reqs||[]).filter(r=>r.unidad===DEPTOS[0].nombre && r.epAsig && r.epAsig.nom && !depResuelto(r) && dmIdx(r)<0);
+const epReqResp = r => r.epResp && r.epAsig && r.epResp.ms>=r.epAsig.ms;
+function epAsigHtml(r){ const a=r.epAsig, F=epFuncs(), puede=opPuede() && S.canWrite && !depResuelto(r);
+  const chip = a&&a.nom ? (epReqResp(r) ? `<div class="ep-asig ok">👤 Respondido por ${esc(r.epResp.nom||a.nom)} · ${fFH(r.epResp.ms)}</div>` : `<div class="ep-asig">👤 Asignado a ${esc(a.nom)} · ${ddmm(toDateInput(a.ms))}</div>`) : '';
+  return chip + (puede && F.length ? `<select class="ep-asig-sel" data-ep-asig="${r.id}"><option value="">${a&&a.nom?'Reasignar…':'Asignar a…'}</option>${F.map(f=>`<option value="${esc(f.nom)}">${esc(f.nom)}</option>`).join('')}${a&&a.nom?'<option value="_quitar">Quitar asignación</option>':''}</select>` : ''); }
+const tRefTxt = t => t.ref ? `${CT_CL[t.ref.cl]?CT_CL[t.ref.cl].ico:''} <b>${esc(t.ref.codigo||'')}</b> · ${esc(t.ref.dir||'')}` : '';
+function tarHtml(){ if(epFunc() || S.preview==='esp_func') return misTarHtml();
+  const T=S.ct.tareas, puede=opPuede(), F=epFuncs(), nt=S.ct.nt, RA=epReqsAsig();
+  const rev=T.filter(t=>t.resp && t.resp.esta==='no' && !t.decision && t.ref), pend=T.filter(t=>t.estado==='pend').sort((a,b)=>a.creadoMs-b.creadoMs), hechas=T.filter(t=>t.estado==='hecha').sort((a,b)=>(b.resp?b.resp.ms:0)-(a.resp?a.resp.ms:0));
+  const rqPend=RA.filter(r=>!epReqResp(r)), rqResp=RA.filter(epReqResp);
+  const card=t=>`<div class="tar-c ${t.estado}"><div><span class="tag ${t.tipo==='verif'?'t-blue':'t-soft'}">${t.tipo==='verif'?'Verificación':'Tarea'}</span> ${t.ref?tRefTxt(t):`<b>${esc(t.txt||'')}</b>`}</div>
+      ${t.ref&&t.txt?`<div class="note">${esc(t.txt)}</div>`:''}<div class="note">Asignada a <b>${esc(epNom(t.asig))}</b> · ${fFH(t.creadoMs)} · hace ${dias(t.creadoMs)}</div>
+      ${t.resp?`<div class="tar-r">${t.tipo==='verif'?`<b class="${t.resp.esta==='si'?'col-ok':'col-over'}">${t.resp.esta==='si'?'✓ Está en el lugar':'✗ No está'}</b>`:''}${t.resp.txt?' '+esc(t.resp.txt):''}${t.resp.nota?' · '+esc(t.resp.nota):''} <span class="muted">· ${fFH(t.resp.ms)}</span>${t.resp.foto?fotosHtml([t.resp.foto]):''}${t.decision?`<div class="note">${esc(t.decision.txt)}</div>`:''}</div>`:''}
+      ${puede&&t.estado==='pend'?`<div class="req-acts"><button class="btn small" data-ct="t-anular" data-id="${t.id}">Anular</button></div>`:''}</div>`;
+  const rqCard=r=>`<div class="tar-c"><div><span class="tag t-warn">Requerimiento</span> <b>${esc(String(r.nro||r.folio||''))}</b> · ${esc(r.tipo||'')} · ${esc(r.dir||'')}</div><div class="note">Asignado a <b>${esc(r.epAsig.nom)}</b> · ${fFH(r.epAsig.ms)}</div>
+      ${epReqResp(r)?`<div class="tar-r">👤 ${esc(r.epResp.txt||'')} <span class="muted">· ${fFH(r.epResp.ms)}</span>${r.epResp.foto?fotosHtml([r.epResp.foto]):''}<div class="note">Ciérralo desde Requerimientos → Gestionar.</div></div>`:''}</div>`;
+  const porF={}; [...pend.map(t=>[t.asig,card(t)]), ...rqPend.map(r=>[r.epAsig.nom,rqCard(r)])].forEach(([k,h])=>{ (porF[k]=porF[k]||[]).push(h); });
+  const eq=S.ct.eqDraft!=null?S.ct.eqDraft:F.map(f=>f.nom).join('\n');
+  return `<div class="an-kpis op-k"><div><b>${pend.length+rqPend.length}</b><span>pendientes</span></div><div><b class="${rev.length?'col-over':''}">${rev.length}</b><span>verificaciones por revisar (no está)</span></div><div><b class="${rqResp.length?'col-over':''}">${rqResp.length}</b><span>requerimientos respondidos por cerrar</span></div><div><b>${hechas.filter(t=>t.resp&&t.resp.ms>=Date.now()-7*86400000).length}</b><span>respondidas en 7 días</span></div></div>
+    ${puede?`<div class="op-box"><b>Nueva tarea</b><div class="op-fl"><label style="flex:1;min-width:240px">Qué hay que hacer<input type="text" id="nt-txt" value="${esc(nt.txt||'')}" placeholder="Ej.: visitar a la vecina de Pasaje 3 por reclamo de ruido"></label>
+      <label>Funcionaria<select id="nt-f"><option value="">Elige…</option>${F.map(f=>`<option value="${esc(f.nom)}" ${nt.f===f.nom?'selected':''}>${esc(f.nom)}</option>`).join('')}</select></label><button class="btn small primary" data-ct="t-nueva">Asignar tarea</button></div>
+      <p class="note" style="margin:2px 0 0">Para verificar un ruco, vehículo o estructura márcalo en su catastro y usa "Asignar verificación". Los requerimientos se asignan en Requerimientos con "Asignar a…".</p></div>`:''}
+    ${rev.length?`<div class="panel tar-rev"><h3>Por revisar: no estaban en el lugar</h3>${rev.map(t=>`<div class="tar-c">${tRefTxt(t)} · respondió ${esc(t.resp.nom||epNom(t.asig))} el ${fFH(t.resp.ms)}${t.resp.nota?' · '+esc(t.resp.nota):''}${t.resp.foto?fotosHtml([t.resp.foto]):''}
+      ${puede?`<div class="req-acts">${t.ref.cl==='ruco'?`<button class="btn small primary" data-ct="dec" data-id="${t.id}" data-v="retirado">Marcar ruco retirado</button>`:`<button class="btn small primary" data-ct="dec" data-id="${t.id}" data-v="vecino">Pasar a "Retirado por el propio vecino"</button>`}<button class="btn small" data-ct="dec" data-id="${t.id}" data-v="nada">Dejarlo como está</button></div>`:''}</div>`).join('')}</div>`:''}
+    ${rqResp.length?`<div class="panel tar-rev"><h3>Requerimientos respondidos por funcionarias: revisar y cerrar</h3>${rqResp.map(rqCard).join('')}</div>`:''}
+    <div class="panel"><h3>Pendientes por funcionaria</h3>${Object.keys(porF).length?Object.keys(porF).sort((a,b)=>epNom(a).localeCompare(epNom(b),'es')).map(k=>`<div class="op-q">${esc(epNom(k))} · ${porF[k].length}</div>${porF[k].join('')}`).join(''):'<p class="note">No hay tareas pendientes.</p>'}</div>
+    ${hechas.length?`<details class="req-det"><summary>Respondidas (${hechas.length})</summary>${hechas.slice(0,60).map(card).join('')}</details>`:''}
+    ${puede?`<details class="req-det" ${F.length?'':'open'}><summary>Equipo de Espacios Públicos (${F.length})</summary><p class="note">Un nombre por línea. Es la misma lista de "Mi equipo" de OIRS. Cada funcionaria con cuenta (rol "Funcionario de Espacios Públicos") elige su nombre la primera vez que entra.</p><textarea id="ep-eq" rows="6">${esc(eq)}</textarea><div class="req-acts"><button class="btn small primary" data-ct="eq-ok">Guardar equipo</button></div></details>`:''}`; }
+function misTarHtml(){ const todas=!!S.preview, yo=epYo(), F=epFuncs();
+  if(!todas && !yo) return `<div class="ins-card" style="max-width:460px"><h3>¿Quién eres?</h3><p class="note">Elige tu nombre una sola vez; quedará asociado a tu cuenta.</p>${F.length?`<select id="ep-quien"><option value="">Elige tu nombre…</option>${F.map(f=>`<option>${esc(f.nom)}</option>`).join('')}</select><div class="req-acts"><button class="btn primary" data-ct="quien">Listo</button></div>`:'<p class="note">Tu encargada aún no ha cargado el equipo.</p>'}</div>`;
+  const T=S.ct.tareas.filter(t=>todas || epEsMio(t.asig)), RQ=epReqsAsig().filter(r=>(todas || r.epAsig.nom===yo) && !epReqResp(r));
+  const pend=T.filter(t=>t.estado==='pend').sort((a,b)=>a.creadoMs-b.creadoMs), hechas=T.filter(t=>t.estado==='hecha').sort((a,b)=>b.resp.ms-a.resp.ms);
+  const fotoBtn=(id,obl)=>{ const R=S.ct.resp[id]||{}; return `${R.foto?fotosHtml([R.foto]):''}<label class="foto-btn${obl&&!R.foto?' foto-obl':''}"><input type="file" accept="image/*" capture="environment" data-t-foto="${id}">${S.ct.up['t'+id]?'Subiendo foto…':R.foto?'✓ Foto agregada · cambiar':obl?'📷 Tomar foto':'📷 Foto (opcional)'}</label>`; };
+  const card=t=>{ const it=t.ref?ctItem(t.ref.key):null, R=S.ct.resp[t.id]||{};
+    return `<div class="tar-c mis"><div>${t.tipo==='verif'?`<span class="tag t-blue">Verificar</span> ${tRefTxt(t)}`:`<span class="tag t-soft">Tarea</span> <b>${esc(t.txt||'')}</b>`}</div>
+      ${t.tipo==='verif'&&it?`<div class="note">${esc(it.det)}</div><div class="req-acts">${it.foto?`<a href="${blobUrl(it.foto)}" target="_blank" rel="noopener"><img class="ct-th" src="${blobUrl(it.foto)}" alt=""></a>`:''}${mapaLink(it.geo,'Cómo llegar')}</div>`:''}
+      ${t.tipo==='verif'&&t.txt?`<div class="note">📝 ${esc(t.txt)}</div>`:''}<div class="note">${todas?'Asignada a '+esc(epNom(t.asig))+' · ':''}${fFH(t.creadoMs)}</div>
+      ${t.tipo==='verif'?`<div class="tar-q"><b>¿Está en el lugar?</b><div class="ruco-seg"><button type="button" data-ct="t-esta" data-id="${t.id}" data-v="si" class="${R.esta==='si'?'on':''}">Sí, está</button><button type="button" data-ct="t-esta" data-id="${t.id}" data-v="no" class="${R.esta==='no'?'on':''}">No está</button></div></div>`
+        :`<label>Respuesta<input type="text" data-tr="txt" data-id="${t.id}" value="${esc(R.txt||'')}" placeholder="Qué se hizo"></label>`}
+      ${fotoBtn(t.id, t.tipo==='verif')}${t.tipo==='verif'?`<label>Comentario (opcional)<input type="text" data-tr="nota" data-id="${t.id}" value="${esc(R.nota||'')}"></label>`:''}
+      <button class="btn primary" data-ct="t-enviar" data-id="${t.id}" ${R.env?'disabled':''}>${R.env?'Enviando…':'Enviar'}</button></div>`; };
+  const rqCard=r=>{ const R=S.ct.resp['rq'+r.id]||{}, g=r.geo&&r.geo.lat!=null?r.geo:null;
+    return `<div class="tar-c mis"><div><span class="tag t-warn">Requerimiento</span> <b>${esc(String(r.nro||r.folio||''))}</b> · ${esc(r.tipo||'')}</div><div>📍 ${esc(r.dir||'—')} ${mapaLink(g,'Cómo llegar')}</div><div class="note">${esc(r.det||'')}</div>${fotosHtml(r.fotos)}
+      ${r.nom||r.tel?`<div class="note">Vecino: ${esc(r.nom||'')} ${esc(r.tel||'')}</div>`:''}<div class="note">${todas?'Asignado a '+esc(r.epAsig.nom)+' · ':''}${fFH(r.epAsig.ms)}</div>
+      <label>Respuesta<input type="text" data-tr="txt" data-id="rq${r.id}" value="${esc(R.txt||'')}" placeholder="Qué se hizo o qué encontraste"></label>${fotoBtn('rq'+r.id,false)}
+      <button class="btn primary" data-ct="rq-enviar" data-id="${r.id}" ${R.env?'disabled':''}>${R.env?'Enviando…':'Enviar respuesta'}</button></div>`; };
+  const n=pend.length+RQ.length;
+  return `<h3 style="margin:4px 0 8px">📋 Mis tareas y verificaciones ${n?`<span class="tab-badge">${n}</span>`:''}</h3>
+    ${todas?'<p class="note">Vista previa: se muestran las tareas de todas las funcionarias.</p>':`<p class="note">${esc(yo)}</p>`}
+    ${RQ.map(rqCard).join('')}${pend.map(card).join('')}${n?'':'<p class="note">No tienes tareas pendientes. 👍</p>'}
+    ${hechas.length?`<details class="req-det"><summary>Ya respondidas (${hechas.length})</summary>${hechas.slice(0,30).map(t=>`<div class="tar-c">${t.ref?tRefTxt(t):esc(t.txt||'')} · ${t.tipo==='verif'?(t.resp.esta==='si'?'Está':'No está'):esc(t.resp.txt||'Hecha')} · ${fFH(t.resp.ms)}</div>`).join('')}</details>`:''}`; }
+/* ---- ruta de retiro ---- */
+function rutaHtml(){ const R=S.ct.ruta||{}, K=(R.items||[]).filter(k=>ctItem(k)), puede=opPuede(), lim=Date.now()-15*86400000;
+  const cand=[...rucosVivos().filter(x=>x.estado!=='retirado').map(x=>ctKey('ruco',x.id)), ...S.ct.list.filter(x=>(x.lista||'aband')==='aband').map(x=>ctKey(x.clase,x.id))].filter(k=>!K.includes(k)).map(ctItem).filter(it=>it && it.verif && it.verif.esta==='si' && it.verif.ms>=lim);
+  const nSem=k=>K.map(ctItem).filter(it=>it.sem===k).length;
+  const fila=(k,i)=>{ const it=ctItem(k); return `<div class="rt-f"><b class="rt-n">${i+1}</b>${it.cl==='ruco'?semDot(it.sem):''}${ctThumb(it, CT_CL[it.cl].ico)}<div class="rt-d"><b>${CT_CL[it.cl].ico} ${esc(it.codigo)}</b> · ${esc(it.dir||'—')}<small>${esc(it.det)}${it.verif?` · ${it.verif.esta==='si'?'✓ verificado':'✗ no estaba'} el ${dmy(it.verif.ms)}`:' · sin verificar'}</small></div>
+    ${puede?`<span class="rt-b"><button class="xbtn" data-ct="r-up" data-i="${i}" ${i?'':'disabled'} title="Subir">↑</button><button class="xbtn" data-ct="r-down" data-i="${i}" ${i<K.length-1?'':'disabled'} title="Bajar">↓</button><button class="xbtn" data-ct="r-del" data-i="${i}" title="Quitar">✕</button></span>`:''}</div>`; };
+  return `<div class="an-kpis op-k"><div><b>${K.length}</b><span>puntos en la ruta</span></div>${SEM.map(s=>`<div><b style="color:${s[3]}">${nSem(s[0])}</b><span>rucos ${s[1].toLowerCase()}</span></div>`).join('')}</div>
+    ${nSem('rojo')?'<p class="note col-over">⚠ La ruta incluye rucos en rojo: el retiro solo se hace con Carabineros.</p>':nSem('naranjo')?'<p class="note">La ruta incluye rucos en naranjo: el retiro se hace con patrulla mixta.</p>':''}
+    <div class="op-fl"><label>Fecha del retiro<input type="date" id="rt-fecha" value="${esc(R.fecha||toDateInput(addDays(Date.now(),1)))}" ${puede?'':'disabled'}></label><label style="flex:1;min-width:220px">Observación<input type="text" id="rt-obs" value="${esc(S.ct.tf.rtObs!=null?S.ct.tf.rtObs:(R.obs||''))}" placeholder="Ej.: camión municipal y cuadrilla, apoyo Carabineros 09:00" ${puede?'':'disabled'}></label>
+      ${puede?`<button class="btn small" data-ct="r-obs">Guardar</button>`:''}<span class="spacer"></span><button class="btn small primary" data-ct="r-pdf" ${K.length?'':'disabled'}>📄 Descargar PDF de la ruta</button>${puede&&K.length?`<button class="btn small" data-ct="r-vaciar">Vaciar ruta</button>`:''}</div>
+    ${K.length?`<div class="rt-l">${K.map(fila).join('')}</div>`:'<p class="note">La ruta está vacía. Marca rucos, vehículos o estructuras en sus catastros (o en el mapa) y pulsa "Agregar a la ruta de retiro".</p>'}
+    ${puede&&cand.length?`<div class="panel"><h3>Verificados "está" en los últimos 15 días</h3><div class="req-acts"><button class="btn small" data-ct="r-addall">＋ Agregar todos (${cand.length})</button></div>${cand.map(it=>`<div class="rt-f">${it.cl==='ruco'?semDot(it.sem):''}<div class="rt-d"><b>${CT_CL[it.cl].ico} ${esc(it.codigo)}</b> · ${esc(it.dir)}<small>${esc(it.det)} · verificado el ${dmy(it.verif.ms)}</small></div><button class="btn small" data-ct="r-add1" data-k="${it.key}">＋ Agregar</button></div>`).join('')}</div>`:''}
+    ${R.ms?`<p class="note">Ruta actualizada ${fFH(R.ms)}${R.por?' · '+esc(R.por):''}. La ruta también se ve en el mapa.</p>`:''}`; }
+async function rutaGuardar(cambios){ const R=S.ct.ruta||{}; const nv={items:R.items||[], fecha:R.fecha||toDateInput(addDays(Date.now(),1)), obs:R.obs||'', ...cambios, ms:Date.now(), por:S.miEmail||(S.isOwner?'Coordinación RSV':'Espacios Públicos')};
+  S.ct.ruta=nv; renderDeptos(); try{ await S.db.doc('epCfg/ruta').set(nv); }catch(err){ fail(err); } }
+function rutaPdfHtml(K, R){ const logo=S.cb&&S.cb.logoOsc||'', pags=[]; for(let i=0;i<K.length;i+=5) pags.push(K.slice(i,i+5));
+  const IT=K.map(ctItem), nS=k=>IT.filter(it=>it.sem===k).length, f=R.fecha?dmy(fromDate(R.fecha)):'';
+  return pags.map((P,pi)=>`<div class="bh-pag port hc-pag rt-pdf"><div class="hc-top">${logo?`<img src="${logo}" alt="">`:''}<b>ILUSTRE MUNICIPALIDAD DE SAN RAMÓN<br>DIRECCIÓN DE SEGURIDAD PÚBLICA · DEPTO. ESPACIOS PÚBLICOS</b></div>
+    <h2>RUTA DE RETIRO${f?' · '+f:''}</h2>
+    ${pi===0?`<p class="rt-res"><b>${K.length}</b> puntos · ${IT.filter(it=>it.cl==='ruco').length} rucos (🔴 ${nS('rojo')} · 🟠 ${nS('naranjo')} · 🟢 ${nS('verde')}) · ${IT.filter(it=>it.cl==='veh').length} vehículos · ${IT.filter(it=>it.cl==='estr').length} estructuras${nS('rojo')?'<br><b>Requiere Carabineros (hay rucos en rojo).</b>':nS('naranjo')?'<br><b>Requiere patrulla mixta (hay rucos en naranjo).</b>':''}${R.obs?'<br>Observación: '+esc(R.obs):''}</p>`:''}
+    <table class="hc-t rt-t"><colgroup><col style="width:6%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:13%"><col style="width:21%"></colgroup><thead><tr><th>N°</th><th>Tipo</th><th>Ubicación</th><th>Detalle</th><th>Verificación</th><th>Foto</th></tr></thead><tbody>
+    ${P.map((k,j)=>{ const it=ctItem(k), s=semDe(it.sem); return `<tr><td class="rt-nn">${pi*5+j+1}</td><td><b>${esc(CT_CL[it.cl].uno.toUpperCase())}</b><br>${esc(it.codigo)}${s?`<br><span style="color:${s[3]};font-weight:bold">● ${s[1].toUpperCase()}</span><br><small>${esc(s[2])}</small>`:''}</td><td>${esc(it.dir||'')}${it.geo?`<br><small>${it.geo.lat}, ${it.geo.lng}</small>`:''}</td><td>${esc(it.det)}</td><td>${it.verif?`${it.verif.esta==='si'?'Está':'No estaba'}<br>${dmy(it.verif.ms)}<br><small>${esc(it.verif.nom||'')}</small>`:'Sin verificar'}</td><td class="rt-ft">${it.foto?`<img src="${blobUrl(it.foto)}" crossorigin="anonymous" alt="">`:''}</td></tr>`; }).join('')}</tbody></table>
+    <p class="rt-pie">Página ${pi+1} de ${pags.length} · generado ${fFH(Date.now())}</p></div>`).join(''); }
+/* ---- mapa de Espacios Públicos ---- */
+S.epMap={el:null, lf:null, capa:null, f:{ruco:true, veh:true, estr:true, vig:true, ruta:true}, ajust:false, iniciando:false};
+function epMapItems(){ const f=S.epMap.f, K=[];
+  if(f.ruco) rucosVivos().forEach(x=>K.push(ctKey('ruco',x.id)));
+  S.ct.list.forEach(x=>{ if(f[x.clase]) K.push(ctKey(x.clase,x.id)); });
+  return K.map(ctItem).filter(it=>it && (!f.vig || it.vig)); }
+function epMapHost(){ const h=$('#ep-map-host'); if(!h) return;
+  if(!S.epMap.el){ const d=document.createElement('div'); d.id='ep-map'; d.innerHTML=`<div id="ep-map-ctrl"></div><div id="ep-map-err" class="note col-over" hidden></div><div class="ep-map-wrap"><div id="ep-map-canvas"></div></div><div id="ep-map-sin"></div>`; S.epMap.el=d; }
+  if(S.epMap.el.parentNode!==h) h.appendChild(S.epMap.el);
+  const I=epMapItems(), con=I.filter(it=>it.geo), sin=I.filter(it=>!it.geo), f=S.epMap.f, R=(S.ct.ruta&&S.ct.ruta.items)||[];
+  $('#ep-map-ctrl').innerHTML=`<div class="oi-fbar" style="margin:0 0 6px">${['ruco','veh','estr'].map(k=>`<label class="radio"><input type="checkbox" data-epm="${k}" ${f[k]?'checked':''}> ${CT_CL[k].ico} ${CT_CL[k].nom}</label>`).join('')}
+      <label class="radio"><input type="checkbox" data-epm="vig" ${f.vig?'checked':''}> Solo los que están por retirar</label><label class="radio"><input type="checkbox" data-epm="ruta" ${f.ruta?'checked':''}> Mostrar la ruta de retiro (${R.length})</label></div>
+    <div class="ep-ley">${SEM.map(s=>`<span>${semDot(s[0])} ${s[1]}: ${s[2].toLowerCase()}</span>`).join('')}<span>${semDot('')} ruco sin semáforo</span><span>🚗 vehículo</span><span>🏚️ estructura</span></div>
+    <p class="note" style="margin:4px 0">${con.length} en el mapa · <b class="${sin.length?'col-over':''}">${sin.length}</b> sin ubicación. Toca un punto para ver su ficha${opPuede()?' y seleccionarlo':''}.</p>${ctSelBar()}`;
+  $('#ep-map-sin').innerHTML = sin.length ? `<details class="req-det"><summary>Sin ubicación (${sin.length})</summary>${epEdita()?`<div class="req-acts" style="margin:6px 0"><button class="btn small" data-ct="m-ubicar">Ubicar por dirección (${sin.length})</button></div>`:''}${sin.map(it=>`<div class="note">${CT_CL[it.cl].ico} <b>${esc(it.codigo)}</b> · ${esc(it.dir||'sin dirección')}</div>`).join('')}<p class="note">También se ubican solos cuando una funcionaria verifica en terreno ("Sí, está") o con el botón "📍 Usar mi ubicación" de la ficha.</p></details>` : '';
+  epMapIniciar(); }
+function epMapPopup(it){ const sel=S.ct.sel.has(it.key), s=semDe(it.sem);
+  return `<div style="font-size:12.5px;max-width:240px"><b>${CT_CL[it.cl].ico} ${esc(it.codigo)}</b> · ${esc(it.estado||'')}<br>📍 ${esc(it.dir||'—')}<br>${esc(it.det)}${s?`<br><b style="color:${s[3]}">● ${s[1]}</b> · ${esc(s[2])}`:''}${it.verif?`<br>${it.verif.esta==='si'?'✓ Está':'✗ No estaba'} · ${dmy(it.verif.ms)}`:''}
+    ${it.foto?`<br><img src="${blobUrl(it.foto)}" style="width:100%;max-height:130px;object-fit:cover;border-radius:6px;margin-top:4px" alt="">`:''}
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${opPuede()&&it.vig?`<button class="btn small" data-ct="m-sel" data-k="${it.key}">${sel?'Quitar selección':'Seleccionar'}</button>`:''}<button class="btn small" data-ct="m-ficha" data-k="${it.key}">Ver ficha</button></div></div>`; }
+function epMapDibujar(){ const L0=window.L, mp=S.epMap.lf; if(!L0 || !mp) return; if(S.epMap.capa){ mp.removeLayer(S.epMap.capa); S.epMap.capa=null; }
+  const g=L0.layerGroup(), I=epMapItems().filter(it=>it.geo), B=[];
+  I.forEach(it=>{ const pos=[it.geo.lat,it.geo.lng], sel=S.ct.sel.has(it.key); B.push(pos);
+    if(it.cl==='ruco'){ const s=semDe(it.sem); L0.circleMarker(pos,{radius:sel?11:8, color:sel?'#1d4ed8':'#fff', weight:sel?3:1.5, fillColor:s?s[3]:'#9a9a9a', fillOpacity:.92}).bindPopup(epMapPopup(it)).addTo(g); }
+    else L0.marker(pos,{icon:L0.divIcon({className:'ep-ico'+(sel?' sel':''), html:CT_CL[it.cl].ico, iconSize:[26,26], iconAnchor:[13,13]})}).bindPopup(epMapPopup(it)).addTo(g); });
+  if(S.epMap.f.ruta){ const P=((S.ct.ruta&&S.ct.ruta.items)||[]).map(ctItem).filter(it=>it&&it.geo);
+    if(P.length>1) L0.polyline(P.map(it=>[it.geo.lat,it.geo.lng]),{color:'#1d4ed8', weight:3, dashArray:'6 6', opacity:.85}).addTo(g);
+    P.forEach((it,i)=>{ L0.marker([it.geo.lat,it.geo.lng],{icon:L0.divIcon({className:'ep-rn', html:String(((S.ct.ruta.items||[]).indexOf(it.key))+1), iconSize:[20,20], iconAnchor:[-4,22]}), interactive:false}).addTo(g); }); }
+  S.epMap.capa=g.addTo(mp);
+  if(B.length && !S.epMap.ajust){ try{ mp.fitBounds(L0.latLngBounds(B).pad(0.15),{maxZoom:16}); S.epMap.ajust=true; }catch(_){} } }
+async function epMapIniciar(){ const cv=$('#ep-map-canvas'); if(!cv) return;
+  if(S.epMap.lf){ setTimeout(()=>{ try{ S.epMap.lf.invalidateSize(); }catch(_){} epMapDibujar(); }, 30); return; }
+  if(S.epMap.iniciando) return; S.epMap.iniciando=true;
+  try{ await mapLibs(); }catch(_){ S.epMap.iniciando=false; const e=$('#ep-map-err'); if(e){ e.hidden=false; e.textContent='No se pudo cargar el mapa (OpenStreetMap). En la versión de prueba de claude.ai el mapa no carga; funciona en la app instalada.'; } return; }
+  S.epMap.iniciando=false; if(S.epMap.lf) return epMapDibujar();
+  const mp=window.L.map($('#ep-map-canvas'),{zoomControl:true}).setView([-33.541,-70.643],14);
+  window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mp);
+  S.epMap.lf=mp; setTimeout(()=>{ try{ mp.invalidateSize(); }catch(_){} }, 60); epMapDibujar(); }
+/* ---- eventos ---- */
+document.addEventListener('input', e=>{ const t=e.target; if(!t.closest || !t.closest('#dep-root')) return;
+  const box=t.closest('[data-ctk]'), key=box&&box.dataset.ctk;
+  if(t.dataset.ctf && key){ (S.ct.f[key]=S.ct.f[key]||{})[t.dataset.ctf]=t.value; }
+  if(t.dataset.ctn){ S.ct.nf[t.dataset.ctn]=t.value; }
+  if(t.dataset.rfx && key){ (S.ct.f[key]=S.ct.f[key]||{})[t.dataset.rfx]=t.value; }
+  if(t.dataset.rf && key){ const F=S.ct.f[key], x=(S.rucos||[]).find(y=>'ruco:'+y.id===key); if(F.personas===undefined) F.personas=JSON.parse(JSON.stringify((x&&x.personas)||[])); F.personas[+t.dataset.i][t.dataset.rf]=t.value; }
+  if(t.id==='ct-asig-n') S.ct.tf.nota=t.value; if(t.id==='nt-txt') S.ct.nt.txt=t.value; if(t.id==='rt-obs') S.ct.tf.rtObs=t.value;
+  if(t.dataset.fn) S.ct.fn[t.dataset.fn]=t.value; if(t.id==='ep-eq') S.ct.eqDraft=t.value;
+  if(t.dataset.tr){ (S.ct.resp[t.dataset.id]=S.ct.resp[t.dataset.id]||{})[t.dataset.tr]=t.value; } });
+async function ctSubirFoto(file){ const blob=await comprimirFoto(file); return (await S.assets.upload(blob,{type:'image/jpeg'})).id; }
+document.addEventListener('change', async e=>{ const t=e.target; if(!t.closest || !t.closest('#dep-root')) return;
+  const box=t.closest('[data-ctk]'), key=box&&box.dataset.ctk;
+  if(t.dataset.ctSel!=null){ t.checked?S.ct.sel.add(t.dataset.ctSel):S.ct.sel.delete(t.dataset.ctSel); t.blur(); renderDeptos(); return; }
+  if(t.id==='ep-quien'){ t.blur(); return; }
+  if(t.tagName==='SELECT' && t.dataset.ctf && key){ (S.ct.f[key]=S.ct.f[key]||{})[t.dataset.ctf]=t.value; t.blur(); return; }
+  if(t.tagName==='SELECT' && t.dataset.ctn){ S.ct.nf[t.dataset.ctn]=t.value; t.blur(); if(t.dataset.ctn==='lista') renderDeptos(); return; }
+  if(t.type==='date' && t.dataset.ctn){ S.ct.nf[t.dataset.ctn]=t.value; t.blur(); return; }
+  if(t.tagName==='SELECT' && t.dataset.rfx && key){ (S.ct.f[key]=S.ct.f[key]||{})[t.dataset.rfx]=t.value; t.blur(); return; }
+  if(t.dataset.rfUso && key){ const F=S.ct.f[key]=S.ct.f[key]||{}, x=(S.rucos||[]).find(y=>'ruco:'+y.id===key), U=new Set(F.usos!==undefined?F.usos:((x&&x.usos)||[])); t.checked?U.add(t.dataset.rfUso):U.delete(t.dataset.rfUso); F.usos=RUCO_USO.map(u=>u[0]).filter(k=>U.has(k)); t.blur(); return; }
+  if(t.id==='ct-asig-f'){ S.ct.tf.asig=t.value; t.blur(); return; }
+  if(t.dataset.epAsig && t.value){ const r=(S.reqs||[]).find(x=>x.id===t.dataset.epAsig), v=t.value; t.blur(); if(!r || !opPuede()) return renderDeptos();
+    try{ await S.db.doc('reqs/'+r.id).update(v==='_quitar'?{epAsig:null}:{epAsig:{nom:v, ms:Date.now(), por:S.miEmail||(S.isOwner?'Coordinación RSV':'Espacios Públicos')}, ...(r.deptoEstado!=='proceso'?{deptoEstado:'proceso', ...(r.deptoProcMs?{}:{deptoProcMs:Date.now()})}:{})}); toast(v==='_quitar'?'Asignación quitada.':`Requerimiento asignado a ${v}.`); }catch(err){ fail(err); }
+    return renderDeptos(); } if(t.id==='nt-f'){ S.ct.nt.f=t.value; t.blur(); return; }
+  if(t.id==='rt-fecha' && t.value && opPuede()){ t.blur(); return rutaGuardar({fecha:t.value}); }
+  if(t.dataset.epm){ S.epMap.f[t.dataset.epm]=t.checked; S.epMap.ajust=false; t.blur(); return renderDeptos(); }
+  if(t.type==='file' && t.files && t.files[0] && S.assets){ const file=t.files[0]; t.blur();
+    try{
+      if(t.dataset.ctFoto){ const k=t.dataset.ctFoto; S.ct.up[k]=true; renderDeptos(); const id=await ctSubirFoto(file), it=ctItem(k);
+        if(it.cl==='ruco') await S.db.doc(ctPath(k)).update({foto:id}); else await S.db.doc(ctPath(k)).update({fotos:[...(it.x.fotos||[]), id]}); toast('Foto agregada.'); delete S.ct.up[k]; }
+      if(t.id==='ct-nf-foto'){ S.ct.up.nf=true; renderDeptos(); S.ct.nf.foto=await ctSubirFoto(file); delete S.ct.up.nf; }
+      if(t.dataset.tFoto){ const id=t.dataset.tFoto; S.ct.up['t'+id]=true; renderDeptos(); (S.ct.resp[id]=S.ct.resp[id]||{}).foto=await ctSubirFoto(file); delete S.ct.up['t'+id]; }
+    }catch(err){ S.ct.up={}; toast(fotoErrTxt(err), true); }
+    renderDeptos(); } });
+document.addEventListener('click', async e=>{ const b=e.target.closest && e.target.closest('#dep-root [data-ct]'); if(!b) return; const a=b.dataset.ct, k=b.dataset.k, now=Date.now(), yo=S.miEmail||(S.isOwner?'Coordinación RSV':'Espacios Públicos');
+  if(a==='open'){ S.ct.open=S.ct.open===k?null:k; return renderDeptos(); }
+  if(a==='lista'){ S.ct.lista[b.dataset.cl]=b.dataset.v; S.ct.open=null; return renderDeptos(); }
+  if(a==='rq'){ S.ct.rq=b.dataset.v; S.ct.open=null; return renderDeptos(); }
+  if(a==='nuevo'){ S.ct.nuevo=b.dataset.cl; S.ct.nf={}; if(b.dataset.cl!=='ruco') S.ct.nf.lista=S.ct.lista[b.dataset.cl]||'aband'; return renderDeptos(); } if(a==='nuevo-x'){ S.ct.nuevo=null; return renderDeptos(); }
+  if(a==='xlsx') return ctExcel(b.dataset.cl);
+  if(a==='sel-x'){ S.ct.sel.clear(); renderDeptos(); return S.epMap.lf&&epMapDibujar(); }
+  if(a==='rf-add'){ const F=S.ct.f[k]=S.ct.f[k]||{}, x=(S.rucos||[]).find(y=>'ruco:'+y.id===k); if(F.personas===undefined) F.personas=JSON.parse(JSON.stringify((x&&x.personas)||[])); F.personas.push({}); return renderDeptos(); }
+  if(a==='rf-del'){ const F=S.ct.f[k]=S.ct.f[k]||{}, x=(S.rucos||[]).find(y=>'ruco:'+y.id===k); if(F.personas===undefined) F.personas=JSON.parse(JSON.stringify((x&&x.personas)||[])); F.personas.splice(+b.dataset.i,1); return renderDeptos(); }
+  if(a==='sem'){ const F=S.ct.f[k]=S.ct.f[k]||{}; F.sem=b.dataset.v; return renderDeptos(); }
+  if(a==='t-esta'){ (S.ct.resp[b.dataset.id]=S.ct.resp[b.dataset.id]||{}).esta=b.dataset.v; return renderDeptos(); }
+  if(a==='m-sel'){ S.ct.sel.has(k)?S.ct.sel.delete(k):S.ct.sel.add(k); try{ S.epMap.lf.closePopup(); }catch(_){} renderDeptos(); return epMapDibujar(); }
+  if(a==='m-ficha'){ const cl=k.split(':')[0], it=ctItem(k); S.depVis=cl==='ruco'?'cat':cl; if(cl!=='ruco' && it) S.ct.lista[cl]=it.x.lista||'aband'; if(cl==='ruco' && it) S.ct.rq=it.vig?'vig':'ret'; S.ct.open=k; renderDeptos(); setTimeout(()=>{ const el=document.querySelector(`#dep-root [data-ct="open"][data-k="${k}"]`); el&&el.scrollIntoView({block:'center'}); }, 50); return; }
+  if(a==='r-pdf'){ const R=S.ct.ruta||{}, K=(R.items||[]).filter(x=>ctItem(x)); if(!K.length) return; try{ await cbLogoOscuro(); }catch(_){} return pdfPaginas(rutaPdfHtml(K,R), `Ruta_de_retiro_${R.fecha||toDateInput(now)}.pdf`, 'portrait'); }
+  if(a==='gps'){ b.disabled=true; toast('Buscando tu ubicación…'); const g=await getPos(); if(!g){ b.disabled=false; return toast('No se pudo obtener la ubicación. Revisa que el GPS esté activado.', true); }
+    try{ await S.db.doc(ctPath(k)).update({geo:{...g, src:'gps'}}); toast(`Ubicación guardada (±${g.acc||'?'} m).`); S.epMap.ajust=false; }catch(err){ fail(err); } b.disabled=false; return; }
+  if(a==='quien'){ const v=($('#ep-quien')||{}).value; if(!v) return toast('Elige tu nombre.', true); b.disabled=true; const c=S.oi.cfg||{}; try{ await S.db.doc('oirsCfg/main').set({...c, cuentas:{...(c.cuentas||{}), [S.miId||'yo']:v}}); S.oi.cfg={...c, cuentas:{...(c.cuentas||{}), [S.miId||'yo']:v}}; toast('Listo, '+v+'.'); }catch(err){ fail(err); } return renderDeptos(); }
+  if(a==='rq-enviar'){ const r=(S.reqs||[]).find(z=>z.id===b.dataset.id), R=S.ct.resp['rq'+b.dataset.id]||{}; if(!r) return; if(!(R.txt||'').trim()) return toast('Escribe tu respuesta.', true);
+    R.env=true; renderDeptos(); const nom=epYo()||(r.epAsig&&r.epAsig.nom)||yo;
+    try{ await S.db.doc('reqs/'+r.id).update({epResp:{txt:R.txt.trim(), ...(R.foto?{foto:R.foto}:{}), ms:Date.now(), nom, por:S.miEmail||''}}); delete S.ct.resp['rq'+r.id]; toast('Respuesta enviada a la encargada.'); }catch(err){ R.env=false; fail(err); }
+    return renderDeptos(); }
+  if(a==='t-enviar'){ const t=S.ct.tareas.find(z=>z.id===b.dataset.id), R=S.ct.resp[b.dataset.id]||{}; if(!t) return;
+    if(t.tipo==='verif' && !R.esta) return toast('Indica si está o no está en el lugar.', true);
+    if(t.tipo==='verif' && !R.foto) return toast('Toma una foto del lugar.', true);
+    if(t.tipo!=='verif' && !(R.txt||'').trim() && !R.foto) return toast('Escribe qué se hizo.', true);
+    R.env=true; renderDeptos(); const g=t.tipo==='verif'?await getPos():null, nom=epYo()||(S.miEmail?epNom(S.miEmail):'')||epNom(t.asig)||yo;
+    const resp={ms:Date.now(), por:S.miEmail||yo, nom, ...(R.esta?{esta:R.esta}:{}), ...(R.foto?{foto:R.foto}:{}), ...((R.nota||'').trim()?{nota:R.nota.trim()}:{}), ...((R.txt||'').trim()?{txt:R.txt.trim()}:{}), ...(g?{geo:g}:{})};
+    try{ await S.db.doc('tareasEP/'+t.id).update({estado:'hecha', resp});
+      if(t.ref && ctItem(t.ref.key)) await S.db.doc(ctPath(t.ref.key)).update({verif:{ms:resp.ms, esta:R.esta, foto:R.foto||'', por:resp.por, nom, tarea:t.id}, ...(R.esta==='si'&&g&&!(g.acc>150)?{geo:{...g, src:'gps'}}:{})});
+      delete S.ct.resp[t.id]; toast('Respuesta enviada.'); }catch(err){ R.env=false; fail(err); }
+    return renderDeptos(); }
+  if(!epEdita()) return; b.disabled=true;
+  try{
+    if(a==='guardar'){ const it=ctItem(k), F=S.ct.f[k]||{}, cl=it.cl, upd={};
+      ['patente','tipo','est','dir','obs'].forEach(f=>{ if(F[f]!==undefined) upd[f]=f==='patente'?String(F[f]).trim().toUpperCase():String(F[f]).trim(); });
+      if(upd.dir!==undefined && upd.dir!==it.x.dir && it.x.geo && it.x.geo.src==='dir') upd.geo=null;
+      await S.db.doc(ctPath(k)).update({...upd, editadoMs:now, editadoPor:yo}); delete S.ct.f[k]; toast(`${it.codigo} actualizado.`); }
+    if(a==='nuevo-ok' && b.dataset.cl==='ruco'){ const f=S.ct.nf; if((f.dir||'').trim().length<4) throw {msg:'Escribe la dirección o referencia del ruco.'};
+      const g=await getPos(), base={dir:f.dir.trim(), cuadrante:(f.cuadrante||'').trim(), estr:Math.max(1,+f.estr||1), tipoRuco:f.tipoRuco||'', sem:f.sem||'', ...(f.foto?{foto:f.foto}:{}), ...(g&&!(g.acc>150)?{geo:{...g,src:'gps'}}:{}), creadoMs:now, creadoPor:yo, manual:true};
+      const listo=base.tipoRuco && base.sem && base.foto, id='rm_'+nuevoId();
+      if(listo){ const num=Math.max(0,...S.rucos.map(x=>x.num||0))+1; await S.db.doc('rucos/'+id).set({...base, num, codigo:'R-'+p2(num), estado:'activo', catastroMs:now}); toast(`R-${p2(num)} agregado al catastro.`); }
+      else { const nnum=Math.max(0,...S.rucos.map(x=>x.nnum||0))+1; await S.db.doc('rucos/'+id).set({...base, nnum, codigo:'N-'+p2(nnum), estado:'nuevo'}); S.ct.rq='nue'; toast(`N-${p2(nnum)} quedó en "Nuevos por catastrar".`); }
+      S.ct.nuevo=null; S.ct.nf={}; }
+    else if(a==='nuevo-ok'){ const cl=b.dataset.cl, f=S.ct.nf; if(cl==='veh'?!(f.patente||'').trim():!f.tipo) throw {msg:cl==='veh'?'Escribe la patente.':'Elige el tipo de estructura.'}; if(!f.est) throw {msg:'Elige el estado.'}; if((f.dir||'').trim().length<4) throw {msg:'Escribe la dirección.'};
+      const num=Math.max(0,...S.ct.list.filter(y=>y.clase===cl).map(y=>y.num||0))+1, id=nuevoId(), lst=f.lista||'aband', l=CT_LISTAS[cl].find(z=>z[0]===lst), fms=f.fecha?fromDate(f.fecha)+12*3600000:now, g=lst==='aband'?await getPos():null;
+      const fechas={abandMs:lst==='aband'?fms:(f.fAband?fromDate(f.fAband)+12*3600000:fms)}; if(lst==='retirado'||lst==='aparc') fechas.retiroMs=lst==='retirado'?fms:fechas.abandMs; if(lst==='vecino') fechas.vecinoMs=fms; if(lst==='aparc') fechas.aparcMs=fms;
+      await S.db.doc('catastro/'+id).set({clase:cl, num, codigo:CT_CL[cl].pre+'-'+p2(num), patente:String(f.patente||'').trim().toUpperCase(), tipo:f.tipo||'', est:f.est, dir:f.dir.trim(), cuadrante:'', fotos:f.foto?[f.foto]:[], ...(g&&!(g.acc>150)?{geo:{...g,src:'gps'}}:{}), obs:'', lista:lst, ...fechas, creadoMs:now, por:yo, manual:true}); S.ct.lista[cl]=lst;
+      S.ct.nuevo=null; S.ct.nf={}; toast(`${CT_CL[cl].pre}-${p2(num)} agregado al catastro.`); }
+    if(a==='mover'){ const it=ctItem(k), v=b.dataset.v, LS=CT_LISTAS[it.cl], l=LS.find(z=>z[0]===v);
+      const upd={lista:v}; if(v!=='aband' && !(it.x.lista==='aparc'&&v==='retirado')){ upd[l[2]]=now; upd[v+'Por']=yo; } if(v==='aband'){ upd.retiroMs=null; upd.vecinoMs=null; upd.aparcMs=null; } if(v==='retirado' && it.x.lista==='aparc') upd.aparcMs=null;
+      await S.db.doc(ctPath(k)).update(upd); if(v!=='aband'){ S.ct.sel.delete(k); } toast(`${it.codigo}: ${l[1]}.`); }
+    if(a==='rguardar'){ const x=(S.rucos||[]).find(y=>'ruco:'+y.id===k), F=S.ct.f[k]||{}, st=F.estado!==undefined?F.estado:x.estado;
+      const P=(F.personas!==undefined?F.personas:(x.personas||[])).map(p=>({nom:(p.nom||'').trim(), rut:(p.rut||'').trim(), dom:(p.dom||'').trim(), famNom:(p.famNom||'').trim(), famTel:(p.famTel||'').trim()})).filter(p=>p.nom||p.rut||p.famNom||p.famTel||p.dom);
+      const upd={dir:String(F.dir!==undefined?F.dir:x.dir||'').trim(), cuadrante:String(F.cuadrante!==undefined?F.cuadrante:x.cuadrante||'').trim(), estr:Math.max(1,+(F.estr!==undefined?F.estr:x.estr)||1), personas:P, tipoRuco:F.tipoRuco!==undefined?F.tipoRuco:(x.tipoRuco||''), usos:F.usos!==undefined?F.usos:(x.usos||[]), sem:F.sem!==undefined?F.sem:(x.sem||''), estado:st, editadoMs:now, editadoPor:yo};
+      if(st==='retirado' && x.estado!=='retirado') Object.assign(upd, rucoRetiroUpd(x, now));
+      await S.db.doc('rucos/'+x.id).update(upd); delete S.ct.f[k]; toast(`Ficha ${x.codigo} guardada.`); }
+    if(!opPuede()){ b.disabled=false; return renderDeptos(); }
+    if(a==='catastrar'){ const x=(S.rucos||[]).find(y=>'ruco:'+y.id===k); if(!x) return; const falta=rucoMinFalta(x); if(falta.length) throw {msg:'Falta: '+falta.join(', ')+'. Complétalo y guarda la ficha.'};
+      const num=Math.max(0,...S.rucos.map(y=>y.num||0))+1; await S.db.doc('rucos/'+x.id).update({num, codigo:'R-'+p2(num), codigoProv:x.codigo, estado:'activo', catastroMs:now, catastroPor:yo}); S.ct.rq='vig'; toast(`${x.codigo} pasó al catastro como R-${p2(num)}.`); }
+    if(a==='asignar'){ const f=S.ct.tf.asig, K=[...S.ct.sel].filter(z=>ctItem(z)); if(!f) throw {msg:'Elige la funcionaria.'}; if(!K.length) throw {msg:'No hay nada seleccionado.'}; let n=0, ya=0;
+      for(const z of K){ if(tPend(z)){ ya++; continue; } const it=ctItem(z), id=nuevoId(); await S.db.doc('tareasEP/'+id).set({tipo:'verif', ref:{key:z, cl:it.cl, id:it.id, codigo:it.codigo, dir:it.dir}, txt:(S.ct.tf.nota||'').trim(), asig:f, creadoMs:now, por:yo, estado:'pend'}); n++; }
+      S.ct.sel.clear(); S.ct.tf.nota=''; toast(`${n} verificación${n===1?'':'es'} asignada${n===1?'':'s'} a ${epNom(f)}.${ya?` ${ya} ya tenía${ya===1?'':'n'} una pendiente.`:''}`); }
+    if(a==='a-ruta'){ const R=S.ct.ruta||{}, I=[...(R.items||[])], K=[...S.ct.sel].filter(z=>ctItem(z)&&!I.includes(z)); S.ct.sel.clear(); await rutaGuardar({items:[...I, ...K]}); toast(`${K.length} agregado${K.length===1?'':'s'} a la ruta de retiro.`); }
+    if(a==='r-add1'){ const I=[...((S.ct.ruta||{}).items||[])]; if(!I.includes(k)) I.push(k); await rutaGuardar({items:I}); }
+    if(a==='r-addall'){ const I=[...((S.ct.ruta||{}).items||[])], lim=now-15*86400000; [...rucosVivos().filter(x=>x.estado!=='retirado').map(x=>ctKey('ruco',x.id)), ...S.ct.list.filter(x=>(x.lista||'aband')==='aband').map(x=>ctKey(x.clase,x.id))].forEach(z=>{ const it=ctItem(z); if(it&&it.verif&&it.verif.esta==='si'&&it.verif.ms>=lim&&!I.includes(z)) I.push(z); }); await rutaGuardar({items:I}); }
+    if(a==='r-up'||a==='r-down'||a==='r-del'){ const I=[...((S.ct.ruta||{}).items||[])].filter(z=>ctItem(z)), i=+b.dataset.i; if(a==='r-del') I.splice(i,1); else { const j=a==='r-up'?i-1:i+1; [I[i],I[j]]=[I[j],I[i]]; } await rutaGuardar({items:I}); }
+    if(a==='r-vaciar'){ await rutaGuardar({items:[]}); toast('Ruta vaciada.'); }
+    if(a==='r-obs'){ await rutaGuardar({obs:(S.ct.tf.rtObs!=null?S.ct.tf.rtObs:(S.ct.ruta||{}).obs||'').trim(), fecha:($('#rt-fecha')||{}).value||(S.ct.ruta||{}).fecha}); S.ct.tf.rtObs=null; toast('Ruta guardada.'); }
+    if(a==='t-nueva'){ const nt=S.ct.nt; if((nt.txt||'').trim().length<4) throw {msg:'Escribe la tarea.'}; if(!nt.f) throw {msg:'Elige la funcionaria.'};
+      await S.db.doc('tareasEP/'+nuevoId()).set({tipo:'libre', txt:nt.txt.trim(), asig:nt.f, creadoMs:now, por:yo, estado:'pend'}); S.ct.nt={}; toast(`Tarea asignada a ${epNom(nt.f)}.`); }
+    if(a==='t-anular'){ await S.db.doc('tareasEP/'+b.dataset.id).delete(); toast('Tarea anulada.'); }
+    if(a==='dec'){ const t=S.ct.tareas.find(z=>z.id===b.dataset.id), v=b.dataset.v, it=t&&t.ref&&ctItem(t.ref.key); if(!t) return;
+      let txt='Se dejó como estaba.';
+      if(v==='vecino' && it){ await S.db.doc(ctPath(it.key)).update({lista:'vecino', vecinoMs:now, vecinoPor:yo}); txt='Pasó a "Retirado por el propio vecino".'; }
+      if(v==='retirado' && it){ await S.db.doc(ctPath(it.key)).update(rucoRetiroUpd(it.x, now)); txt='Ruco marcado retirado.'; }
+      await S.db.doc('tareasEP/'+t.id).update({decision:{v, txt, ms:now, por:yo}}); toast(txt); }
+    if(a==='eq-ok'){ const L=[...new Set(String(S.ct.eqDraft!=null?S.ct.eqDraft:epFuncs().map(f=>f.nom).join('\n')).split('\n').map(x=>x.trim()).filter(Boolean))], c=S.oi.cfg||{};
+      await S.db.doc('oirsCfg/main').set({...c, func:{...(c.func||{}), esp:L}, editadoMs:now}); S.oi.cfg={...c, func:{...(c.func||{}), esp:L}}; S.ct.eqDraft=null; toast('Equipo guardado.'); }
+    if(a==='fn-ok'){ const e=b.dataset.e, nom=String(S.ct.fn[e]!=null?S.ct.fn[e]:epNom(e)).trim(), N=((S.ct.cfg&&S.ct.cfg.nombres)||[]).filter(n=>n.email!==e); if(nom) N.push({email:e, nom});
+      await S.db.doc('epCfg/cfg').set({...(S.ct.cfg||{}), nombres:N}); delete S.ct.fn[e]; toast('Nombre guardado.'); }
+    if(a==='m-ubicar'){ const I=epMapItems().filter(it=>!it.geo && (it.dir||'').length>=4); let n=0; toast(`Ubicando ${I.length} por dirección…`);
+      for(const it of I){ const g=await geocodificar(it.dir); if(g){ try{ await S.db.doc(ctPath(it.key)).update({geo:g}); n++; }catch(_){} } await new Promise(r=>setTimeout(r,1100)); }
+      S.epMap.ajust=false; toast(`${n} de ${I.length} ubicados por dirección.`); }
+  }catch(err){ if(err && err.msg) toast(err.msg, true); else fail(err); }
+  b.disabled=false; renderDeptos(); });
+
+// los botones dentro de los globos del mapa (Leaflet corta la propagación de los clics)
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('.leaflet-popup [data-ct]'); if(!b || !b.closest('#ep-map')) return; e.stopPropagation(); const a=b.dataset.ct, k=b.dataset.k;
+  if(a==='m-sel'){ S.ct.sel.has(k)?S.ct.sel.delete(k):S.ct.sel.add(k); try{ S.epMap.lf.closePopup(); }catch(_){} renderDeptos(); return epMapDibujar(); }
+  if(a==='m-ficha'){ const cl=k.split(':')[0], it=ctItem(k); try{ S.epMap.lf.closePopup(); }catch(_){} S.depVis=cl==='ruco'?'cat':cl; if(cl!=='ruco' && it) S.ct.lista[cl]=it.x.lista||'aband'; if(cl==='ruco' && it) S.ct.rq=it.vig?'vig':'ret'; S.ct.open=k; renderDeptos(); setTimeout(()=>{ const el=document.querySelector(`#dep-root [data-ct="open"][data-k="${k}"]`); el&&el.scrollIntoView({block:'center'}); }, 50); } }, true);
+
 function progHtml(act){
   const puede=opPuede(), pend=act.filter(r=>esRetiro(r) && !opDe(r)), now=Date.now(), mes0=startOfDay(new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime());
   const progs=S.ops.filter(o=>o.estado==='programado').sort((a,b)=>a.ms-b.ms), ejec=S.ops.filter(o=>o.estado==='ejecutado').sort((a,b)=>(b.ejecMs||b.ms)-(a.ejecMs||a.ms));
@@ -6711,7 +7120,8 @@ document.addEventListener('click', async e=>{
           : {deptoEstado:'resuelto', deptoResMs:now, estado:'cerrado', cierreMs:now, cierrePor:dep.nombre, deptoNota:nota, deptoPor:por};
         await S.db.doc('reqs/'+id).update(upd); n++; }
       const RX=new Set((o.reqIds||[]).map(reqDe).map(rucoDe).filter(Boolean));
-      for(const x of RX){ try{ await S.db.doc('rucos/'+x.id).update({estado:'retirado', retiroMs:o.ms||now, retiroOp:o.id, retiros:(x.retiros||0)+1}); }catch(_){} }
+      for(const x of RX){ try{ await S.db.doc('rucos/'+x.id).update(rucoRetiroUpd(x, o.ms||now, {retiroOp:o.id})); }catch(_){} }
+      for(const id of o.reqIds||[]){ const c=S.ct.list.find(z=>z.id==='c_'+id); if(c && (c.lista||'aband')==='aband'){ try{ await S.db.doc('catastro/'+c.id).update({lista:'retirado', retiroMs:o.ms||now, retiradoPor:por, retiroOp:o.id}); }catch(_){} } }
       await S.db.doc('operativos/'+o.id).update({estado:'ejecutado', ejecMs:now, ejecPor:por}); toast(`Operativo ejecutado: ${n} retiro${n===1?'':'s'} resuelto${n===1?'':'s'}.`); }
   }catch(err){ if(err && err.msg) toast(err.msg, true); else fail(err); b.disabled=false; }
 });
@@ -6719,14 +7129,17 @@ function renderDeptos(){ renderDeptos0(); try{ if($('#inv-root')) renderInv(); }
 function renderRsvReqs(){ const root=$('#rsv-reqs'); if(!root) return; if(!S.isOwner){ root.innerHTML=''; return; } if($('#view-oirsrsv').hidden) return;
   const ae=document.activeElement; if(ae && ae.closest && ae.closest('#rsv-reqs') && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
   root.innerHTML=depBandHtml(D_RSV, S.reqs||[]); try{ rsvBadge(); }catch(_){} }
+function epVisHtml(){ const T=S.ct.tareas, nT=epFunc()||S.preview==='esp_func' ? T.filter(t=>t.estado==='pend' && (S.preview || epEsMio(t.asig))).length + epReqsAsig().filter(r=>!epReqResp(r) && (S.preview || r.epAsig.nom===epYo())).length : T.filter(t=>t.resp && t.resp.esta==='no' && !t.decision).length + epReqsAsig().filter(epReqResp).length, nR=((S.ct.ruta||{}).items||[]).length, v=S.depVis||'req';
+  return `<div class="dep-vis ep-vis">${[['req','Requerimientos'],['prog','Programación de operativos'],['cat','⛺ Rucos'],['veh','🚗 Vehículos'],['estr','🏚️ Estructuras'],['tar','Tareas internas'+(nT?` <span class="tab-badge">${nT}</span>`:'')],['ruta','Ruta de retiro'+(nR?` (${nR})`:'')],['mapa','🗺 Mapa']].map(([k,t])=>`<button data-dep-vis="${k}" class="${v===k?'on':''}">${t}</button>`).join('')}</div>`; }
 function renderDeptos0(){
   const tab=$('#tab-deptos'); if(tab) tab.hidden=!verDeptos();
   const root=$('#dep-root'); if(!root || !verDeptos() || $('#view-deptos').hidden) return;
   const DL = S.miDepto ? [S.miDepto] : (tieneRol('esp_func') && !S.isOwner && !tieneRol('jefatura') && !tieneRol('directora')) ? [DEPTOS[0]] : DEPTOS;
   const intro=$('#dep-intro'); if(intro) intro.textContent = S.miDepto ? `Requerimientos derivados a ${S.miDepto.nombre}. Toca "Gestionar" para derivarlos a otra dirección, registrar respuestas y cerrarlos.` : 'Requerimientos de la calle derivados a cada departamento de la Dirección de Seguridad Pública.';
   const ae=document.activeElement; if(ae && ae.closest && ae.closest('#dep-root') && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
-  const R=(S.reqs||[]); opSubscribe();
+  const R=(S.reqs||[]); opSubscribe(); if(DL.some(d=>d.id==='esp')){ epSubscribe(); if(epFunc() && !S.epVisIni){ S.epVisIni=true; S.depVis='tar'; S.depBand.esp=true; } }
   root.innerHTML=depReqHtml()+DL.map(d=>depBandHtml(d,R)).join('');
+  if($('#ep-map-host')) try{ epMapHost(); }catch(err){ console.error(err); }
 }
 function depBandHtml(d, R){
     const L0=R.filter(r=>r.unidad===d.nombre && !(d.id==='esp' && dmIdx(r)>=0)), tpDe=r=>r.tipo||'Sin tipo', tSel=d.id==='esp'?(S.depTipo||{})[d.id]||'':'';
@@ -6742,7 +7155,7 @@ function depBandHtml(d, R){
         <td data-l="Tipo"><b>${esc(r.tipo||'')}</b><div class="muted" style="font-size:12px">${esc(origenTxt(r))}</div>${rucoTags(r)?`<div>${rucoTags(r)}</div>`:''}</td>
         <td data-l="Dirección">${esc(r.dir||'')}${r.sinPunto?'<div class="muted" style="font-size:12px">sin punto fijo</div>':''}</td><td data-l="Móvil">${esc(lbl(r.movil||''))}<div class="muted" style="font-size:12px">${esc(r.insp||'')}</div></td>
         <td data-l="Derivado" class="mono">hace ${dias(r.derivMs||r.ms)}</td>
-        <td data-l="Estado">${depEst(r)}${opDe(r)?`<div class="op-chip">Operativo ${esc(opFH(opDe(r)))}</div>`:''}${ult&&!ult.respMs?`<div class="muted" style="font-size:12px">${ult.memo?esc(ult.memo)+' · ':''}hace ${dias(ult.ms)}</div>`:''}</td>
+        <td data-l="Estado">${depEst(r)}${d.id==='esp'?epAsigHtml(r):''}${opDe(r)?`<div class="op-chip">Operativo ${esc(opFH(opDe(r)))}</div>`:''}${ult&&!ult.respMs?`<div class="muted" style="font-size:12px">${ult.memo?esc(ult.memo)+' · ':''}hace ${dias(ult.ms)}</div>`:''}</td>
         <td data-l="Respuesta"><div class="pl-det">${esc(r.deptoNota||((r.dirs||[]).filter(x=>x.respMs).slice(-1)[0]||{}).resp||'')}</div></td>
         <td><button class="btn small" data-act="dp-gest" data-id="${r.id}">${g?'Cerrar':'Gestionar'}</button></td></tr>
         ${g?`<tr class="dep-gest-row"><td colspan="9">${depGestHtml(r)}</td></tr>`:''}`; };
@@ -6751,9 +7164,9 @@ function depBandHtml(d, R){
       <button class="dep-bh" data-dep-band="${d.id}" aria-expanded="${abierta}"><span class="dep-caret">${abierta?'▾':'▸'}</span><b class="dep-nom">${d.corto}</b>
         <span class="dep-kk"><span><b>${pend}</b> pendientes</span><span><b>${proc.length}</b> en proceso</span><span><b>${esp.length}</b> esperando otra dirección</span><span><b>${res.length}</b> resueltos</span><span><b>${tRes.length?fmtDur(prom):'—'}</b> respuesta promedio</span><span><b>${vPend}</b> por verificar</span><span><b>${vOk}</b> confirmados en terreno</span><span class="${vNo?'col-over':''}"><b>${vNo}</b> reabiertos</span><span class="${devN(d.nombre)?'col-over':''}"><b>${devN(d.nombre)}</b> devueltos</span></span></button>
       ${abierta?`<div class="dep-body">
-        ${d.id==='esp'?`<div class="dep-vis"><button data-dep-vis="req" class="${S.depVis!=='prog'&&S.depVis!=='cat'?'on':''}">Requerimientos</button><button data-dep-vis="prog" class="${S.depVis==='prog'?'on':''}">Programación de operativos</button><button data-dep-vis="cat" class="${S.depVis==='cat'?'on':''}">Catastro de rucos</button></div>`:''}
+        ${d.id==='esp'?epVisHtml():''}
         ${d.id==='grd' && verInv() ? (()=>{ const A=grdAlertas(), n=A.bajo.length+A.prest.length; return `<div class="dep-vis"><button data-dep-vis="greq" class="${S.depVisG!=='inv'?'on':''}">Requerimientos</button><button data-dep-vis="inv" class="${S.depVisG==='inv'?'on':''}">📦 Inventario${n?` <span class="tab-badge">${n}</span>`:''}</button></div>`; })() : ''}
-        ${d.id==='grd' && verInv() && S.depVisG==='inv' ? '<div id="inv-root"></div>' : d.id==='esp' && S.depVis==='prog' ? progHtml(act) : d.id==='esp' && S.depVis==='cat' ? catHtml() : `
+        ${d.id==='grd' && verInv() && S.depVisG==='inv' ? '<div id="inv-root"></div>' : d.id==='esp' && S.depVis==='prog' ? progHtml(act) : d.id==='esp' && S.depVis==='cat' ? catHtml() : d.id==='esp' && (S.depVis==='veh'||S.depVis==='estr') ? ctHtml(S.depVis) : d.id==='esp' && S.depVis==='tar' ? tarHtml() : d.id==='esp' && S.depVis==='ruta' ? rutaHtml() : d.id==='esp' && S.depVis==='mapa' ? '<div id="ep-map-host"></div>' : `
         ${TIPOS.length>1?`<div class="dm-tipos">${[['','Todos los tipos',L0.length],...TIPOS.map(([k,c])=>[k,k,c])].map(([k,t,c])=>`<button data-dep-tipo="${esc(k)}" data-dep-id="${d.id}" class="${tSel===k?'on':''}">${esc(t)} <b>${c}</b></button>`).join('')}</div>`:''}
         <p class="note" style="margin:0 0 8px">Recibe: ${esc(d.cat)}${Object.keys(PD).length?` · <b>Esperando respuesta de:</b> ${Object.entries(PD).sort((a,b)=>b[1].max-a[1].max).map(([k,p])=>`${esc(k)} ${p.n} (máx. ${dias(Date.now()-p.max)})`).join(' · ')}`:''}</p>
         ${act.length?`<div class="tablewrap"><table class="dep-t">${head}<tbody>${act.map(fila).join('')}</tbody></table></div>`:'<p class="note">Sin requerimientos abiertos.</p>'}
@@ -6777,7 +7190,7 @@ document.addEventListener('click', async e=>{
   if(b.dataset.act==='dp-gest'){ S.depGest = S.depGest===b.dataset.id ? null : b.dataset.id; renderDeptos(); return; }
   if(!S.canWrite) return;
   const r=(S.reqs||[]).find(x=>x.id===b.dataset.id)||(S.dm.ep||[]).find(x=>x.id===b.dataset.id); if(!r) return; if(!(S.isOwner || (S.miDepto && r.unidad===S.miDepto.nombre) || espFuncDe(r))) return;
-  const now=Date.now(), nota=(S.depNota[r.id]||'').trim(), dep=deptoDe(r.unidad), por=S.miEmail||(S.isOwner?'Coordinación RSV':'');
+  const now=Date.now(), nota=String(S.depNota[r.id]??(r.epResp?r.epResp.txt||'':'')).trim(), dep=deptoDe(r.unidad), por=S.miEmail||(S.isOwner?'Coordinación RSV':'');
   let upd=null, msg='';
   if(b.dataset.act==='dp-dir'){ const dd=S.depDir[r.id]||{}, dir=dd.dir==='_otra'?(dd.otra||'').trim():dd.dir;
     if(!dir) return toast('Elige a qué dirección derivar.', true);
@@ -8209,7 +8622,7 @@ function renderAll(){ try{ const ts=$('#tab-semana'); if(ts) ts.hidden=!verSeman
   S.db.collection('puntos').onSnapshot(s=>{ S.puntos=s.docs.map(d=>({id:d.id,...d.data()})); renderPuntos(); renderInsp(); }, ()=>{});
   S.db.collection('pfCierre').where('ms','>=',Date.now()-40*3600*1000).onSnapshot(s=>{ S.pfCierreSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.pfCierre=aplicarCola('pfCierre',S.pfCierreSrv); renderInsp(); try{ renderTablero(); }catch(_){} }, ()=>{});
   setTimeout(vaciarCola, 3000);
-  S.db.collection('reqs').orderBy('ms','desc').limit(S.rol==='telefono' && !S.isOwner ? 120 : 500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} }, ()=>{});
+  S.db.collection('reqs').orderBy('ms','desc').limit(S.rol==='telefono' && !S.isOwner ? 120 : 500).onSnapshot(s=>{ S.reqsSrv=s.docs.map(d=>({id:d.id,...d.data()})); S.reqs=aplicarCola('reqs',S.reqsSrv); avisarNuevos(); renderReqs(); renderInsp(); if(verPlanilla()) renderPlanilla(); renderDeptos(); renderProgramas(); try{ rucoSync(); }catch(_){} try{ ctSync(); }catch(_){} }, ()=>{});
   rucoSubscribe(); plCfgSubscribe(); itSubscribe(); dpSubscribe(); emSubscribe(); pjSubscribe(); encSubscribe();
   if(!S.acTimer){ S.acTimer=setInterval(()=>autoCierre(), 15*60000); setTimeout(()=>autoCierre(), 20000); }
   if(!S.nroTimer){ nroSubscribe(); S.nroTimer=setInterval(()=>nroAsignar(), 60000); setTimeout(()=>nroAsignar(), 8000); }
