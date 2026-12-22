@@ -6729,8 +6729,9 @@ function renderDeptos0(){
   root.innerHTML=depReqHtml()+DL.map(d=>depBandHtml(d,R)).join('');
 }
 function depBandHtml(d, R){
-    const enDm=d.id==='esp' ? R.filter(r=>r.unidad===d.nombre && dmIdx(r)>=0) : [];
-    const L=R.filter(r=>r.unidad===d.nombre && !(d.id==='esp' && dmIdx(r)>=0)), res=L.filter(depResuelto).sort((a,b)=>(b.cierreMs||0)-(a.cierreMs||0)), act=L.filter(r=>!depResuelto(r)).sort((a,b)=>(a.derivMs||a.ms)-(b.derivMs||b.ms));
+    const L0=R.filter(r=>r.unidad===d.nombre && !(d.id==='esp' && dmIdx(r)>=0)), tpDe=r=>r.tipo||'Sin tipo', tSel=d.id==='esp'?(S.depTipo||{})[d.id]||'':'';
+    const TIPOS=d.id==='esp'?Object.entries(L0.reduce((o,r)=>(o[tpDe(r)]=(o[tpDe(r)]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]):[];
+    const L=tSel?L0.filter(r=>tpDe(r)===tSel):L0, res=L.filter(depResuelto).sort((a,b)=>(b.cierreMs||0)-(a.cierreMs||0)), act=L.filter(r=>!depResuelto(r)).sort((a,b)=>(a.derivMs||a.ms)-(b.derivMs||b.ms));
     const esp=act.filter(r=>dirsPend(r).length), proc=act.filter(r=>!dirsPend(r).length && r.deptoEstado==='proceso'), pend=act.length-esp.length-proc.length;
     const tRes=res.filter(r=>r.deptoResMs||r.cierreMs), prom=tRes.length?tRes.reduce((a,r)=>a+((r.deptoResMs||r.cierreMs)-(r.derivMs||r.ms)),0)/tRes.length:0;
     const vOk=L.filter(r=>r.verif&&r.verif.estado==='ok').length, vNo=L.reduce((a,r)=>a+(r.reab||0),0), vPend=L.filter(r=>r.estado==='verificar').length;
@@ -6753,7 +6754,7 @@ function depBandHtml(d, R){
         ${d.id==='esp'?`<div class="dep-vis"><button data-dep-vis="req" class="${S.depVis!=='prog'&&S.depVis!=='cat'?'on':''}">Requerimientos</button><button data-dep-vis="prog" class="${S.depVis==='prog'?'on':''}">Programación de operativos</button><button data-dep-vis="cat" class="${S.depVis==='cat'?'on':''}">Catastro de rucos</button></div>`:''}
         ${d.id==='grd' && verInv() ? (()=>{ const A=grdAlertas(), n=A.bajo.length+A.prest.length; return `<div class="dep-vis"><button data-dep-vis="greq" class="${S.depVisG!=='inv'?'on':''}">Requerimientos</button><button data-dep-vis="inv" class="${S.depVisG==='inv'?'on':''}">📦 Inventario${n?` <span class="tab-badge">${n}</span>`:''}</button></div>`; })() : ''}
         ${d.id==='grd' && verInv() && S.depVisG==='inv' ? '<div id="inv-root"></div>' : d.id==='esp' && S.depVis==='prog' ? progHtml(act) : d.id==='esp' && S.depVis==='cat' ? catHtml() : `
-        ${enDm.length?`<p class="note" style="margin:0 0 6px">🌳 <b>${enDm.filter(r=>!depResuelto(r)).length}</b> requerimiento${enDm.filter(r=>!depResuelto(r)).length===1?'':'s'} en la pestaña DIMAO (ya no se muestran aquí).</p>`:''}
+        ${TIPOS.length>1?`<div class="dm-tipos">${[['','Todos los tipos',L0.length],...TIPOS.map(([k,c])=>[k,k,c])].map(([k,t,c])=>`<button data-dep-tipo="${esc(k)}" data-dep-id="${d.id}" class="${tSel===k?'on':''}">${esc(t)} <b>${c}</b></button>`).join('')}</div>`:''}
         <p class="note" style="margin:0 0 8px">Recibe: ${esc(d.cat)}${Object.keys(PD).length?` · <b>Esperando respuesta de:</b> ${Object.entries(PD).sort((a,b)=>b[1].max-a[1].max).map(([k,p])=>`${esc(k)} ${p.n} (máx. ${dias(Date.now()-p.max)})`).join(' · ')}`:''}</p>
         ${act.length?`<div class="tablewrap"><table class="dep-t">${head}<tbody>${act.map(fila).join('')}</tbody></table></div>`:'<p class="note">Sin requerimientos abiertos.</p>'}
         ${res.length?`<details class="req-det" ${S.depOpen[d.id]?'open':''} data-dep="${d.id}"><summary>Resueltos (${res.length})</summary><div class="tablewrap"><table class="dep-t">${head}<tbody>${res.map(fila).join('')}</tbody></table></div></details>`:''}`}
@@ -6770,6 +6771,8 @@ document.addEventListener('toggle', e=>{ const d=e.target; if(d.dataset && d.dat
 document.addEventListener('click', async e=>{
   const bb=e.target.closest && e.target.closest('#dep-root [data-dep-band], #rsv-reqs [data-dep-band]');
   if(bb){ const k=bb.dataset.depBand; S.depBand[k]=bb.getAttribute('aria-expanded')!=='true'; renderDeptos(); return; }
+  const bt=e.target.closest && e.target.closest('#dep-root [data-dep-tipo], #rsv-reqs [data-dep-tipo]');
+  if(bt){ S.depTipo=S.depTipo||{}; S.depTipo[bt.dataset.depId]=bt.dataset.depTipo||''; S.depGest=null; renderDeptos(); return; }
   const b=e.target.closest && e.target.closest('#dep-root button[data-act], #rsv-reqs button[data-act]'); if(!b) return;
   if(b.dataset.act==='dp-gest'){ S.depGest = S.depGest===b.dataset.id ? null : b.dataset.id; renderDeptos(); return; }
   if(!S.canWrite) return;
